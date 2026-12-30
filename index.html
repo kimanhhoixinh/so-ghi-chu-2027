@@ -134,7 +134,7 @@ em{font-style:normal}
 #bgrid .over,.board.over{outline:3px dashed var(--red);outline-offset:3px}
 #cwrap{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
 #csvg{display:block;width:100%;height:min(72dvh,760px);cursor:grab}#csvg.keo{cursor:grabbing}
-#csvg text{font:500 13px "Be Vietnam Pro",sans-serif;fill:var(--ink);pointer-events:none}#csvg .hb{font-weight:700;font-size:16px}
+#csvg text{font:500 13px "Be Vietnam Pro",sans-serif;fill:var(--ink);pointer-events:none}#csvg .hb{font-weight:700;font-size:16px;fill:#fffefd}
 #csvg .nut{cursor:pointer}#csvg .nut:hover circle{stroke-width:4}
 .ve{background:var(--ink);color:var(--paper);border:0;border-radius:999px;font-weight:600;padding:0 16px}
 .zoom{position:absolute;right:10px;top:10px;z-index:2;display:flex;gap:6px;flex-direction:column}
@@ -655,7 +655,7 @@ function veSvg(){const L=cnAll(),G=nhomList(L),CX=1050,CY=780,R=G.length>1?500:0
   nut.push(`<g class="nut" data-gr="${esc(n)}" tabindex="0" role="button"><title>${esc(n)}</title><circle cx="${hx}" cy="${hy}" r="${16+Math.min(10,X.length)}" fill="${c}" stroke="#fffefd" stroke-width="3"/><text class="hb" x="${hx}" y="${hy-26-Math.min(10,X.length)}" text-anchor="middle">${esc(n)}</text></g>`)});
  for(const[a,b]of LK0)if(P[a]&&P[b])canh.unshift(`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="#35208a" stroke-width="1.2" opacity=".28" stroke-dasharray="5 4"/>`);
  const sv=$('csvg');sv.setAttribute('viewBox',`${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
- put(sv,canh.join('')+`<circle cx="${CX}" cy="${CY}" r="46" fill="#35208a"/><text class="hb" x="${CX}" y="${CY+5}" text-anchor="middle" fill="#fffefd">Drug delivery</text>`+nut.join(''))}
+ put(sv,canh.join('')+`<circle cx="${CX}" cy="${CY}" r="64" fill="#35208a"/><text class="hb" x="${CX}" y="${CY-4}" text-anchor="middle" fill="#fffefd">Drug</text><text class="hb" x="${CX}" y="${CY+18}" text-anchor="middle" fill="#fffefd">delivery</text>`+nut.join(''))}
 function drawCN(){if(page!=='cn')return;const L=cnAll(),G=nhomList(L);
  for(const b of document.querySelectorAll('.seg [data-cv]'))b.setAttribute('aria-pressed',b.dataset.cv===cXem);
  $('cwrap').hidden=cXem!=='so';$('cmap').hidden=cXem==='so';if(cXem==='so')veSvg();
@@ -851,7 +851,7 @@ $('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style=
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
-const BAN='30/12 16:07';
+const BAN='30/12 16:43';
 $('ver').textContent='Bản '+BAN;
 $('lg').onclick=()=>{const en=LANG!=='en';try{localStorage.setItem('so2027-lang',en?'en':'vi')}catch{}
  if(!en)return location.reload();batLang('en');$('lg').textContent='VI';$('lg').title='Switch to Vietnamese';draw();drawBoard?.();drawCN();drawBao()};
