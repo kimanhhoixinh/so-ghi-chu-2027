@@ -134,6 +134,9 @@ em{font-style:normal}
 #bgrid .over,.board.over{outline:3px dashed var(--red);outline-offset:3px}
 #cwrap{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
 #csvg{display:block;width:100%;height:min(72dvh,760px);cursor:grab}#csvg.keo{cursor:grabbing}
+.tom{margin:8px 0}.tom .nd{white-space:pre-wrap;font-size:14px;line-height:1.55;background:var(--pap,#fff);border-left:3px solid var(--dark,#35208a);padding:6px 10px;margin:6px 0}
+#tlist article{border-top:1px solid #e7d9e4;padding:8px 0}#tlist h3{font-size:15px;margin:0 0 2px}#tlist .tap{font-size:13px;margin:0 0 4px}
+ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{margin:4px 0}
 #csvg text{font:500 13px "Be Vietnam Pro",sans-serif;fill:var(--ink);pointer-events:none}#csvg .hb{font-weight:700;font-size:16px;fill:#fffefd}
 #csvg .nut{cursor:pointer}#csvg .nut:hover circle{stroke-width:4}
 .ve{background:var(--ink);color:var(--paper);border:0;border-radius:999px;font-weight:600;padding:0 16px}
@@ -165,6 +168,7 @@ em{font-style:normal}
 .right{display:flex;gap:8px;align-items:center}.right [aria-pressed=true]{background:var(--red)}.right [aria-pressed=true]:hover{background:var(--red);filter:brightness(1.1)}
 </style><script src="config.js"></script><script src="zip.js"></script>
 <script src="cn.js"></script>
+<script src="nguon.js"></script>
 <script src="cn-en.js"></script>
 <script src="lang.js"></script><script src="google.js"></script></head><body>
 <div id="gate" hidden><div><h1>Sổ ghi chú 2027</h1><div id="gin" hidden><p>Ghi chú, việc cần làm và ảnh minh chứng được lưu trong Google Drive của bạn. Đăng nhập cùng một tài khoản trên điện thoại và máy tính để thấy chung một sổ.</p><p id="gerr" role="alert"></p><button class="main" id="glog">Đăng nhập bằng Google</button><p class="hint">Sổ chỉ thấy các tệp do chính nó tạo trong Drive, và dùng quyền lịch để đặt nhắc việc. Hãy cho phép cả hai. <a href="quyen-rieng-tu.html" style="color:inherit">Quyền riêng tư</a></p></div>
@@ -187,6 +191,7 @@ em{font-style:normal}
  <p class="hint" id="tip">Chạm vào một giờ trống để thêm việc.</p>
  <ul id="list"></ul><p id="empty">Trang này còn trắng. Viết việc đầu tiên ở dòng trên nhé.</p>
  <div class="sec"><label for="note">Ghi chú trong ngày</label><textarea id="note" disabled placeholder="Đang mở…" maxlength="50000"></textarea></div>
+ <div class="sec" id="tsec" hidden><h2 style="font-size:16px">Tóm tắt bài báo của Claude</h2><div id="tlist"></div></div>
  <div class="sec"><div class="row"><h2 style="font-size:16px">Ảnh và tệp của ngày</h2><button class="clip" data-up="">Thêm tệp</button></div>
  <p class="hint">Nhận mọi loại tệp: ảnh, video, PDF, Word, Excel. Tệp được cất trong Google Drive của bạn.</p><div id="dfs" class="fs"></div></div>
 </section></main>
@@ -200,7 +205,7 @@ em{font-style:normal}
 <details id="hpd"><summary id="hps"></summary><form id="hpf"><label for="hp">Liên kết project trên Claude</label><input id="hp" inputmode="url" autocomplete="off" placeholder="https://claude.ai/project/…"><p class="hint" id="hpm">Mở project trên claude.ai rồi sao chép địa chỉ trang. Để trống nếu muốn mở cuộc trò chuyện thường.</p><button class="main">Lưu liên kết</button></form></details><div class="row"><button type="button" id="hc">Đóng</button><a class="main" id="ho" target="_blank" rel="noopener noreferrer">Mở Claude</a></div></dialog>
 <main class="board" id="bao" hidden>
  <div class="bar"><button class="ve" data-ve>← Về sổ ngày</button><h2>Bài báo drug delivery theo tuần</h2><div class="nav row"><button id="btruoc" aria-label="Tuần trước">‹</button><button id="bnay">Tuần này</button><button id="bsau" aria-label="Tuần sau">›</button></div><button class="main" id="bcap">Cập nhật</button><button id="bhoi2">Hỏi Claude về các bài đã chọn</button></div>
- <p id="btuan"></p><p id="bsts" role="status"></p><div class="chips" id="bfil"></div><p><button id="bhoi3">Hỏi Claude tổng hợp cả tuần</button></p><div id="blist"></div>
+ <p id="btuan"></p><p id="bsts" role="status"></p><div class="chips" id="bfil"></div><p class="row"><button id="bhoi3">Hỏi Claude tổng hợp cả tuần</button><button id="bdan3">Dán tổng hợp của Claude</button></p><div id="blist"></div>
  <details id="bset"><summary>Nguồn, tạp chí và nhắc việc</summary>
   <p>Sổ có thể đặt sẵn việc “Đọc bài báo mới” vào 9:00 mỗi sáng thứ hai của năm 2027. Việc này nằm trong sổ như mọi việc khác: tick xong được, và Google Calendar nhắc bạn.</p>
   <button class="big" id="blich"></button><p class="hint" id="bln"></p>
@@ -257,6 +262,9 @@ em{font-style:normal}
 <details><summary>Dùng ứng dụng lịch khác</summary><p>Lưu tệp lịch rồi mở bằng ứng dụng Lịch. Nếu sửa giờ sau đó, hãy lưu lại tệp.</p><div id="ics"><button class="main big" id="i1"></button><button class="big" id="i2"></button></div><p class="hint" id="in" role="status"></p></details>
 <div class="row"><span></span><button id="rc">Đóng</button></div></dialog>
 <div id="bell" role="alertdialog" aria-labelledby="bt" aria-describedby="bw" hidden><p id="bw"></p><h2 id="bt"></h2><button id="bd">Đã xong</button><button id="bs">Nhắc lại sau 10 phút</button><button id="bc">Đóng</button></div>
+<dialog id="tmd" aria-labelledby="tmh"><h2 id="tmh">Dán tóm tắt của Claude</h2><p id="tmb" class="hint"></p>
+<form id="tmf"><textarea id="tmt" rows="12" maxlength="40000" placeholder="Dán nguyên câu trả lời của Claude vào đây…"></textarea>
+<div class="row"><button class="main">Lưu vào sổ</button><button type="button" id="tmx">Xoá tóm tắt</button><button type="button" id="tmc">Đóng</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button>Hoàn tác</button></div>
 <script>
 {
@@ -345,6 +353,7 @@ function drawDay(){const l=lunar(sel),T=tasks(sel);
  if($('edit').open)drawE();
  $('empty').hidden=mode!=='ds'||!!T.length||!ready;
  put($('dfs'),thumbs(S[sel],''));
+drawTom();
  const n=$('note'),v=S[sel]?.note||'';if((n.dataset.d!==sel||document.activeElement!==n)&&n.value!==v)n.value=v;n.dataset.d=sel}
 function go(s,keepHash){if(!ok(s))return;showPage('so');const old=sel;sel=s;draw();if(!keepHash)try{history.replaceState(null,'','#'+s)}catch{}
  if(old.slice(0,7)!==s.slice(0,7)||go.first!==1){go.first=1;const b=$('tabs').querySelector('[aria-current=true]');$('tabs').scrollLeft=b.offsetLeft-$('tabs').offsetLeft-$('tabs').clientWidth/2+b.offsetWidth/2}}
@@ -356,7 +365,7 @@ function find(){const q=plain($('q').value.trim());if(!q)return put($('found'),'
 
 let toastT,undo,gone;
 document.addEventListener('close',e=>{if(e.target.contains($('toast')))document.body.append($('toast'))},true);
-function toast(t,u,end){([...document.querySelectorAll('dialog[open]')].pop()||document.body).append($('toast'));clearTimeout(toastT);gone?.();undo=u;gone=end;$('toast').hidden=false;$('toast').firstElementChild.textContent=t;$('toast').lastElementChild.hidden=!u;toastT=setTimeout(()=>{$('toast').hidden=true;gone?.();gone=undo=null},u?7000:9000)}
+function toast(t,u,end,nhan){([...document.querySelectorAll('dialog[open]')].pop()||document.body).append($('toast'));clearTimeout(toastT);gone?.();undo=u;gone=end;$('toast').hidden=false;$('toast').firstElementChild.textContent=t;$('toast').lastElementChild.textContent=nhan||'Hoàn tác';$('toast').lastElementChild.hidden=!u;toastT=setTimeout(()=>{$('toast').hidden=true;gone?.();gone=undo=null},u?7000:9000)}
 $('toast').lastElementChild.onclick=()=>{clearTimeout(toastT);$('toast').hidden=true;gone=null;undo?.();undo=null};
 const wipe=ids=>()=>{for(const id of ids)So.trash(id).catch(()=>{})};
 const why={offline:'mất mạng',needs_reauth:'cần đăng nhập Google lại',full:'Google Drive đã đầy',api_off:'chưa bật Google Drive API',no_scope:'chưa cho phép dùng Google Drive',busy:'Google đang bận, thử lại sau ít phút'};
@@ -566,15 +575,41 @@ function drawBao(){if(page!=='bao')return;if(document.activeElement!==$('btc'))$
   <h3>${esc(x.t)}</h3><p class="tg">${esc(tacGia(x.ag))}</p>
   <p class="tap">${esc(x.tc||'(không rõ tạp chí)')}${IF?` <span class="if">IF ${IF}</span>`:''} · ${esc(String(x.ng).slice(0,10))}${x.oa?'<span class="oa">Toàn văn miễn phí</span>':''}</p>
   ${x.ab?`<details><summary>Abstract</summary><p class="ab">${esc(x.ab)}</p></details>`:'<p class="ab">Bài này không có abstract công khai.</p>'}
-  <div class="row"><button class="main" data-bq="${esc(x.id)}">Hỏi Claude về bài này</button><button data-bn="${esc(x.id)}">Thêm vào bản đồ công nghệ</button>
+  <div class="row"><button class="main" data-bq="${esc(x.id)}">Hỏi Claude về bài này</button><button data-bt="${esc(x.id)}">${tomCua(nLuu())[tkey(x.id)]?'Sửa tóm tắt đã lưu':'Dán tóm tắt của Claude'}</button><button data-bn="${esc(x.id)}">Thêm vào bản đồ công nghệ</button>
   ${x.tv?`<a href="${esc(x.tv)}" target="_blank" rel="noopener noreferrer">Toàn văn miễn phí</a>`:''}
   ${x.pmcid?`<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/${esc(x.pmcid)}/" target="_blank" rel="noopener noreferrer">Bài và hình trên PMC</a>`:''}
   ${x.doi?`<a href="https://doi.org/${esc(x.doi)}" target="_blank" rel="noopener noreferrer">Bản của tạp chí (DOI)</a>`:''}
   ${x.pmid?`<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(x.pmid)}/" target="_blank" rel="noopener noreferrer">PubMed</a>`:''}
-  <label class="chk"><input type="checkbox" data-br="${esc(x.id)}"${d?' checked':''}>Đã đọc</label>
+  <label class="chk"><input type="checkbox" data-br="${esc(x.id)}"${d?' checked':''}>Đã đọc</label>${tomCua(nLuu())[tkey(x.id)]?`</div><details class="tom"><summary>Tóm tắt của Claude đã lưu vào ngày ${vn(nLuu())}</summary><p class="nd">${esc(tomCua(nLuu())[tkey(x.id)].s)}</p></details><div class="row">`:''}
   <label class="chk"><input type="checkbox" data-bc="${esc(x.id)}">Chọn để hỏi chung</label></div></article>`}).join('')
   ||(baoKho[baoTuan]?`<p>Chưa có bài nào để hiện. <a href="https://europepmc.org/search?query=${encodeURIComponent(baoQuery()[0]||'')}" target="_blank" rel="noopener noreferrer">Mở Europe PMC để tự tìm</a></p>`:'<p>Bấm “Cập nhật ngay” để lấy các bài mới nhất.</p>'))}
 let baoFil='';
+// Tóm tắt do Claude viết, người dùng dán lại: cất vào chính ngày thứ hai đó nên nó nằm trong lịch
+const tomCua=s=>S[s]?.tom||{};
+// Sổ chỉ có năm 2027, nên tuần ngoài năm thì cất vào thứ hai gần nhất trong sổ
+const nLuu=()=>ok(baoTuan)?baoTuan:(baoTuan<'2027-01-01'?'2027-01-04':'2027-12-27');
+// Mã bài có thể chứa dấu gạch chéo, nên cất theo mã rút gọn
+const tkey=id=>id==='tuan'?'tuan':'b'+hashId(String(id));
+let tmId='',tmMeta=null;
+function moTom(id){const x=id==='tuan'?null:baoL().find(y=>y.id===id),cu=tomCua(nLuu())[tkey(id)];
+ tmId=tkey(id);tmMeta=x?{t:x.t,tc:x.tc||'',ng:String(x.ng||'').slice(0,10),lk:x.doi?'https://doi.org/'+x.doi:(x.tv||(x.pmid?'https://pubmed.ncbi.nlm.nih.gov/'+x.pmid+'/':''))}
+  :{t:TA(`Tổng hợp bài báo tuần ${vn(khoang(baoTuan)[0])} – ${vn(khoang(baoTuan)[1])}`,`Weekly summary, ${vn(khoang(baoTuan)[0])} – ${vn(khoang(baoTuan)[1])}`),tc:'',ng:'',lk:''};
+ $('tmb').textContent=TA(`${tmMeta.t} · sẽ lưu vào ngày ${vn(nLuu())}, hiện ngay trong sổ ngày hôm đó.`,`${tmMeta.t} · will be saved to ${vn(nLuu())} and shown in the notebook for that day.`);
+ $('tmt').value=cu?.s||'';$('tmx').hidden=!cu;$('tmd').showModal();$('tmt').focus()}
+$('tmf').onsubmit=e=>{e.preventDefault();const v=$('tmt').value.trim();if(!v)return $('tmt').focus();
+ const d=nLuu();patch(d,{tom:{[tmId]:{...tmMeta,s:v,at:Date.now()}}});$('tmd').close();drawBao();
+ toast(TA(`Đã lưu vào ngày ${vn(d)}.`,`Saved to ${vn(d)}.`),()=>go(d),null,TA('Mở ngày đó','Open that day'))};
+$('tmx').onclick=()=>{const d=nLuu(),cu=tomCua(d)[tmId];patch(d,{tom:{[tmId]:null}});$('tmd').close();drawBao();
+ toast(TA('Đã xoá tóm tắt.','Summary deleted.'),()=>{patch(d,{tom:{[tmId]:cu}});drawBao()})};
+$('tmc').onclick=()=>$('tmd').close();
+$('bdan3').onclick=()=>moTom('tuan');
+function drawTom(){const T=tomCua(sel),K=Object.keys(T).filter(k=>T[k]&&T[k].s);$('tsec').hidden=!K.length;if(!K.length)return;
+ put($('tlist'),K.sort((a,b)=>(T[a].at||0)-(T[b].at||0)).map(k=>`<article><h3>${esc(T[k].t||'(không rõ tên bài)')}</h3>
+  <p class="tap">${esc([T[k].tc,T[k].ng].filter(Boolean).join(' · '))}${T[k].lk?` · <a href="${esc(T[k].lk)}" target="_blank" rel="noopener noreferrer">Mở bài gốc</a>`:''}</p>
+  <details class="tom" open><summary>Tóm tắt của Claude</summary><p class="nd">${esc(T[k].s)}</p></details>
+  <div class="row"><button data-tx="${esc(k)}">Xoá tóm tắt này</button></div></article>`).join(''))}
+$('tlist').onclick=e=>{const k=e.target.closest('button')?.dataset.tx;if(!k)return;const d=sel,cu=tomCua(d)[k];
+ patch(d,{tom:{[k]:null}});toast(TA('Đã xoá tóm tắt.','Summary deleted.'),()=>patch(d,{tom:{[k]:cu}}))};
 const YEU=()=>TA(`Giới hạn bắt buộc: chỉ dùng thông tin có thật trong bài hoặc nguồn bạn chắc chắn. Nếu không mở được toàn văn, hãy nói rõ là chỉ dựa trên abstract. Nếu không tìm được thông tin nào, hãy nói là không tìm được, tuyệt đối không bịa số liệu. Nếu một đề xuất không có cơ sở, hãy nói "không có cơ sở để lựa chọn". Trả lời bằng tiếng Việt.`,`Hard limits: use only information that is really in the paper or in a source you are sure of. If you cannot open the full text, say clearly that you are going on the abstract alone. If you cannot find something, say you could not find it; never invent numbers. If a suggestion has no basis, say "no basis for a choice". Answer in English.`);
 const motBai=x=>[`${TA('Tên bài','Title')}: ${x.t}`,`${TA('Tác giả','Authors')}: ${x.ag}`,`${TA('Tạp chí','Journal')}: ${x.tc}${tcIF(x.tc)?TA(` (IF khoảng ${tcIF(x.tc)} theo JCR 2024, hãy tự kiểm lại)`,` (IF about ${tcIF(x.tc)} per JCR 2024, please check it yourself)`):''}`,`${TA('Ngày xuất bản','Published')}: ${String(x.ng).slice(0,10)}`,x.doi&&`DOI: https://doi.org/${x.doi}`,x.pmcid&&`${TA('Toàn văn miễn phí','Free full text')}: https://www.ncbi.nlm.nih.gov/pmc/articles/${x.pmcid}/`,x.tv&&!x.pmcid&&`${TA('Toàn văn','Full text')}: ${x.tv}`,x.ab&&`Abstract: ${x.ab}`].filter(Boolean).join('\n');
 function hoiBai(ids){const L=baoL().filter(x=>ids.includes(x.id));if(!L.length)return toast('Hãy chọn ít nhất một bài.');
@@ -605,7 +640,7 @@ $('blich').onclick=()=>{const co=chuoiBao();
  if(co.length){const cu=co.map(([a,b])=>[a,S[a].tasks[b]]);patchN(co.map(([a,b])=>[a,{tasks:{[b]:null}}]));drawBao();
   return toast(`Đã bỏ ${co.length} việc đọc báo.`,()=>{patchN(co.map(([a,b],i)=>[a,{tasks:{[b]:cu[i][1]}}]));drawBao()})}
  const n=datLichBao();luuBao({tulap:1});toast(`Đã đặt ${n} việc, mỗi sáng thứ hai lúc 9:00.`)};
-$('bao').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.id==='bhoi3')hoiTuan();else if(b?.dataset.bq)hoiBai([b.dataset.bq]);else if(b?.dataset.bn){const x=baoL().find(y=>y.id===b.dataset.bn);showPage('cn');moCN('',{mo:'Từ bài: '+x.t,nguon:x.doi?'https://doi.org/'+x.doi:x.tv||''})}else if(b&&'bf'in b.dataset){baoFil=b.dataset.bf;drawBao()}});
+$('bao').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.id==='bhoi3')hoiTuan();else if(b?.dataset.bq)hoiBai([b.dataset.bq]);else if(b?.dataset.bt)moTom(b.dataset.bt);else if(b?.dataset.bn){const x=baoL().find(y=>y.id===b.dataset.bn);showPage('cn');moCN('',{mo:'Từ bài: '+x.t,nguon:x.doi?'https://doi.org/'+x.doi:x.tv||''})}else if(b&&'bf'in b.dataset){baoFil=b.dataset.bf;drawBao()}});
 $('bao').addEventListener('change',e=>{const id=e.target.dataset.br;if(!id)return;const k='b'+hashId(id);baoR={...baoR,[k]:e.target.checked||null};db?.doc('bao/'+k).set(e.target.checked?{d:1,at:Date.now()}:null).catch(()=>{});drawBao()});
 
 // Bản đồ công nghệ: danh sách khởi đầu nằm trong mã, chỉ phần người dùng sửa mới lưu vào Drive
@@ -666,13 +701,18 @@ function drawCN(){if(page!=='cn')return;const L=cnAll(),G=nhomList(L);
   return`<section class="nhanh"><h3><button data-gr="${esc(n)}" style="padding:0 6px;font:inherit">${esc(n)}</button> <b>${X.length}</b></h3><div class="o">${X.map(y=>`<button data-k="${esc(y.id)}" data-cn="${esc(y.id)}" class="${y.goc?'':'mine'}" title="${esc([y.mo,y.nam,y.nguon].filter(Boolean).join(' · ')||'Chạm để ghi thêm')}">${esc(y.ten)}${y.nam?`<i>${esc(y.nam)}</i>`:''}${y.mo?'<i>•</i>':''}</button>`).join('')}<button class="them" data-cadd="${esc(n)}">+ Thêm vào nhóm này</button></div></section>`}).join(''))}
 function moCN(id,pre){const x=id?cnAll().find(y=>y.id===id):null;if(x&&!pre)return moTech(x);moSua(id,pre)}
 let tX=null;
+// Nguồn trích dẫn: Claude ghi theo hiểu biết, mỗi mục kèm liên kết tra trên PubMed
+const pmLink=t=>'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent('"'+t+'"');
+function veNguon(k){const L=(typeof NG0!=='undefined'&&NG0[k])||[];if(!L.length)return '';
+ return `<h3>${TA('Nguồn','Sources')}</h3><ol class="ngl">${L.map(([a,j,y,t])=>`<li>${esc(a)}. <i>${esc(t)}</i>. <b>${esc(j)}</b> ${y}. <a href="${pmLink(t)}" target="_blank" rel="noopener noreferrer">${TA('Tra trên PubMed','Check on PubMed')}</a></li>`).join('')}</ol>
+ <p class="hint">${TA('Claude ghi theo hiểu biết đến 2026, ưu tiên tạp chí IF > 5 và các bài mốc. Chưa máy nào kiểm hộ: hãy bấm liên kết để xác nhận trước khi trích dẫn.','Written by Claude from its own knowledge up to 2026, favouring journals with IF > 5 and landmark papers. Nothing has checked these automatically: open the link and confirm before you cite.')}</p>`}
 function moTech(x){tX=x;const g=tInfo(x);
  $('tdh').textContent=x.ten;$('tdn').textContent=x.nhom+' · '+(g.sua?'bạn đã sửa phần này':g.soan?'nội dung do Claude soạn, hãy tự kiểm':'bạn tự thêm');
  put($('tv'),(g.mo?`<p>${esc(g.mo)}</p>`:'<p class="hint">Chưa có mô tả. Bấm “Sửa” để viết.</p>')
   +(dong(g.uu).length?`<h3>Ưu điểm</h3><ul>${dong(g.uu).map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:'')
   +(dong(g.nhuoc).length?`<h3>Nhược điểm</h3><ul>${dong(g.nhuoc).map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:'')
   +(g.ud?`<h3>Ứng dụng đến đâu</h3><p>${esc(g.ud)}</p>`:'')
-  +(x.mo?`<h3>Ghi chú của bạn</h3><p>${esc(x.mo)}</p>`:'')
+  +(x.mo?`<h3>Ghi chú của bạn</h3><p>${esc(x.mo)}</p>`:'')+veNguon(x.ten)
   +((x.nam||x.nguon)?`<p class="nho">${x.nam?'Năm '+esc(x.nam):''}${x.nam&&x.nguon?' · ':''}${x.nguon?(/^https?:/.test(x.nguon)?`<a href="${esc(x.nguon)}" target="_blank" rel="noopener noreferrer">Nguồn</a>`:esc(x.nguon)):''}</p>`:''));
  if(!$('tdlg').open)$('tdlg').showModal()}
 $('tdong').onclick=()=>$('tdlg').close();
@@ -706,7 +746,7 @@ function moNhom(n){gN=n;const g=gInfo(n),L=cnAll().filter(x=>x.nhom===n),ri=CN[g
   +(dong(g.uu).length?`<h3>Ưu điểm</h3><ul>${dong(g.uu).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')
   +(dong(g.nhuoc).length?`<h3>Nhược điểm</h3><ul>${dong(g.nhuoc).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')
   +(g.ud?`<h3>Ứng dụng đến đâu</h3><p>${esc(g.ud)}</p>`:'')
-  +`<h3>Công nghệ trong nhóm</h3><div class="ch">${L.map(x=>`<button data-cn="${esc(x.id)}">${esc(x.ten)}</button>`).join('')||'<span class="hint">Chưa có mục nào.</span>'}</div>`);
+  +veNguon(n)+`<h3>Công nghệ trong nhóm</h3><div class="ch">${L.map(x=>`<button data-cn="${esc(x.id)}">${esc(x.ten)}</button>`).join('')||'<span class="hint">Chưa có mục nào.</span>'}</div>`);
  $('gf').hidden=true;$('gnut').hidden=false;if(!$('gdlg').open)$('gdlg').showModal()}
 $('gsua').onclick=()=>{const g=gInfo(gN);$('gmo').value=g.mo||'';$('guu').value=g.uu||'';$('gnh').value=g.nhuoc||'';$('gud').value=g.ud||'';$('gf').hidden=false;$('gnut').hidden=true;$('gmo').focus()};
 $('ghuy').onclick=()=>{$('gf').hidden=true;$('gnut').hidden=false};
@@ -851,7 +891,7 @@ $('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style=
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
-const BAN='30/12 16:43';
+const BAN='30/12 17:15';
 $('ver').textContent='Bản '+BAN;
 $('lg').onclick=()=>{const en=LANG!=='en';try{localStorage.setItem('so2027-lang',en?'en':'vi')}catch{}
  if(!en)return location.reload();batLang('en');$('lg').textContent='VI';$('lg').title='Switch to Vietnamese';draw();drawBoard?.();drawCN();drawBao()};
@@ -878,6 +918,7 @@ $('df').onchange=async e=>{const z=e.target.files[0];if(!z)return;if(!ready)retu
     if([...So.regs.keys()].some(k=>k.startsWith('days/')&&k.split('/')[3]===id))continue;
     (o.tasks||={})[id]={...t,files:await move(t.files)};nT++}
    const fl=await move(d.files);for(const k in fl)if(!So.regs.has(P0+'files/'+k))(o.files||={})[k]=fl[k];
+   for(const[id,v]of Object.entries(d.tom||{}))if(v&&v.s&&!So.regs.has(P0+'tom/'+id))(o.tom||={})[id]=v;
    const n=String(d.note||'').trim(),n0=S[s]?.note||'';if(n&&!n0.includes(n))o.note=n0?n0+'\n\n'+n:d.note;
    // Ghi mã sự kiện lịch trước việc, để không tạo thêm sự kiện mới cho việc đã có trên lịch
    const c={};for(const id in o.tasks||{}){const x=X.cal?.[id];if(x?.ev&&!So.regs.has('cal/'+id))c['cal/'+id]={ev:String(x.ev),sig:String(x.sig)}}if(Object.keys(c).length)await So.write(c);

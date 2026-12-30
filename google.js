@@ -88,7 +88,9 @@ const So = (() => {
       if (p[2] === 'tasks') {
         if (p.length === 4 || t <= dead(p.slice(0, 4).join('/'))) continue;
         const o = (d.tasks ||= {})[p[3]] ||= {}; if (p[4] === 'files') (o.files ||= {})[p[5]] = v; else o[p[4]] = v;
-      } else if (p[2] === 'files') (d.files ||= {})[p[3]] = v; else d[p[2]] = v;
+      } else if (p[2] === 'files') (d.files ||= {})[p[3]] = v;
+      else if (p[2] === 'tom') { if (v !== null) (d.tom ||= {})[p[3]] = v; }
+      else d[p[2]] = v;
     }
     // Phần sót lại của việc đã xoá ở máy khác thì không hiện
     for (const d of Object.values(V.days)) for (const id in d.tasks) if (!d.tasks[id].at || typeof d.tasks[id].text !== 'string') delete d.tasks[id];
@@ -99,7 +101,7 @@ const So = (() => {
   if (chan) chan.onmessage = async () => { if (idb) { await loadLocal(); emit(); } };
 
   const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
-  function flat(k, v, out) { if (isObj(v) && !/\/files\/[^/]+$/.test(k)) for (const x in v) flat(k + '/' + x, v[x], out); else out[k] = v; }
+  function flat(k, v, out) { if (isObj(v) && !/\/(files|tom)\/[^/]+$/.test(k)) for (const x in v) flat(k + '/' + x, v[x], out); else out[k] = v; }
   async function write(o) {              // o: {đường dẫn: giá trị}
     const t = clock = Math.max(Date.now(), clock + 1), by = {};
     for (const k in o) (by[shardOf(k)] ||= {})[k] = [o[k], t];
