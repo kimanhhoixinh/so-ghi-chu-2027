@@ -68,7 +68,8 @@ label{font-weight:600;font-size:15px}
 #list .kh [type=checkbox]{width:20px;height:20px;margin:4px 2px 4px 6px;flex:none;border-color:currentColor;background-color:transparent}#list .kh [type=checkbox]:checked{background-color:var(--red);border-color:var(--red)}
 .kh>.nd{flex:1;align-self:stretch;min-height:0;padding:3px 6px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;border-radius:0;overflow:hidden}.kh>.nd:hover{background:none}.kh:hover{filter:brightness(1.12)}
 .nd s{font:20px/22px var(--hand);overflow-wrap:anywhere;overflow:hidden;flex:0 1 auto}.nd small{font:500 13px/17px "Be Vietnam Pro",sans-serif;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kh.nho .nd{flex-direction:row;gap:8px;justify-content:flex-start}.kh.nho s{white-space:nowrap;text-overflow:ellipsis}.kh.nho small{line-height:22px;white-space:nowrap}.kh.hep.nho small{display:none}
-.kh>.clip{background:none;border:0;padding:0 10px;min-height:40px;color:inherit}.kh>.clip:hover{background:#fff3}.kh.nho>.clip,.kh.hep>.clip{display:none}
+.kh>.clip{background:none;border:0;padding:0 10px;min-height:40px;color:inherit}.kh>.clip:hover{background:#fff3}
+.kh.nho>.clip{padding:0 5px;min-height:26px}.kh.nho>.clip svg{width:15px;height:15px}.kh.hep>.clip{display:none}
 .kh.done{background:var(--pink);color:var(--ink)}.kh .rs{position:absolute;left:0;right:0;bottom:0;height:7px;cursor:ns-resize}.kh.keo{opacity:.85;z-index:3;box-shadow:0 6px 18px #0007;cursor:grabbing}.kh.moi{pointer-events:none;padding:3px 8px;font:600 14px/20px "Be Vietnam Pro",sans-serif}
 .gio{position:absolute;left:0;right:0;height:2px;background:var(--red);box-shadow:0 0 0 1px var(--paper);z-index:2;pointer-events:none}.gio::before{content:"";position:absolute;left:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--red)}
 fieldset{border:1.5px solid var(--line);border-radius:8px;margin:12px 0;padding:0 12px}legend{font-weight:600;font-size:15px;padding:0 4px}#erw{margin-top:4px}#hpd summary{min-height:44px;align-content:center;cursor:pointer;font-weight:600;font-size:15px}#efs{margin-top:14px}#efs .fs{margin-bottom:8px}#efs .fs button,#efs .fs span{width:84px;height:84px}#hx{max-height:32dvh;overflow:auto;background:var(--faint);padding:4px 10px;border-radius:8px;margin:0 0 8px}#hx .chk{align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}#hx .chk:first-child{border:0}#hx .chk>span{white-space:pre-wrap;overflow-wrap:anywhere}#hx .chk input{flex:none}
@@ -134,6 +135,10 @@ em{font-style:normal}
 #bgrid .over,.board.over{outline:3px dashed var(--red);outline-offset:3px}
 #cwrap{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
 #csvg{display:block;width:100%;height:min(72dvh,760px);cursor:grab}#csvg.keo{cursor:grabbing}
+.vui{border:1.5px solid var(--line);border-left:6px solid #e0629a;border-radius:12px;padding:9px 13px;margin:0 0 10px}
+.vui h2{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:0 0 4px}
+.vui #vtx{margin:0 0 6px;font-size:16px;line-height:1.45}.vui .loai{font-weight:700}
+.vui .row{margin:0;gap:8px}.vui a{font-size:14px}
 .qt{background:var(--pink);border-radius:10px;padding:8px 12px;margin:8px 0 10px;font-size:15px;line-height:1.5;font-style:italic}
 .qt button{font-style:normal;border:none;background:none;cursor:pointer;font-size:16px;padding:2px 6px;min-height:auto}
 .mood{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
@@ -144,12 +149,26 @@ em{font-style:normal}
 #tds .v{font-weight:700;margin-left:auto}#tds .v.chi{color:var(--red)}#tds .xo{border:none;background:none;cursor:pointer;color:var(--soft);font-size:18px;padding:0 6px}
 #ttot{font-weight:700;margin:6px 0 2px}#tf input{min-width:0}#tf #tsot{max-width:150px}
 .vi{font-size:13px;color:var(--soft);margin:6px 0 0}.vi.kh{color:var(--red);font-weight:600}
+.tg6{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:10px 0}
+.tg6 .o6{border:1.5px solid var(--line);border-left-width:6px;border-radius:12px;padding:9px 12px;background:var(--paper)}
+.tg6 .o6 h4{margin:0 0 5px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);display:flex;gap:6px;align-items:center}
+.tg6 .o6 h4 b{font-size:17px}
+.tg6 .o6 ul{margin:0;padding-left:17px}.tg6 .o6 li{margin:2px 0;font-size:15px;line-height:1.45}
+.tg6 .o6 p{margin:0;font-size:15px;line-height:1.45}
+.tg6 .cn{border-left-color:#5b45c8}.tg6 .moi{border-left-color:#1d9a6c}.tg6 .uu{border-left-color:#2d7ad6}
+.tg6 .nhuoc{border-left-color:#c7442f}.tg6 .kq{border-left-color:#c58a00}.tg6 .de{border-left-color:#8a3fb0}.tg6 .ghi{border-left-color:#777}
+.tg6 .o6.rong{opacity:.55}
+.ga{margin:8px 0}.ga img{max-width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.ga figcaption{font-size:13px;color:var(--soft);margin-top:3px}
+.abd summary{font-weight:600;cursor:pointer}
+#tmo label{display:block;font-weight:600;margin:9px 0 3px;font-size:15px}
+#tmo textarea{width:100%;min-height:54px}
 .tn{background:var(--pink);border-radius:8px;padding:8px 11px;margin:8px 0}
 .tn p{margin:3px 0;font-size:14px;line-height:1.5}.tn .muc{font-size:15px;font-weight:600}
 .tn ul{margin:4px 0;padding-left:18px;font-size:14px;line-height:1.5}.tn li{margin:2px 0}
 .tn b{font-weight:600}.tn .cn span{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1px 9px;margin:3px 5px 0 0;font-size:13px}
 .tn .nho{font-size:12px;color:var(--soft);margin-top:6px}
-#blist.gon .bai .ab,#blist.gon .bai details,#blist.gon .bai .tg,#blist.gon .bai .row a{display:none}
+#blist.gon .bai .ab,#blist.gon .bai .ga,#blist.gon .bai .tg6,#blist.gon .bai details,#blist.gon .bai .tg,#blist.gon .bai .row a{display:none}
 .tom{margin:8px 0}.tom .nd{white-space:pre-wrap;font-size:14px;line-height:1.55;background:var(--pap,#fff);border-left:3px solid var(--dark,#35208a);padding:6px 10px;margin:6px 0}
 #tlist article{border-top:1px solid #e7d9e4;padding:8px 0}#tlist h3{font-size:15px;margin:0 0 2px}#tlist .tap{font-size:13px;margin:0 0 4px}
 ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{margin:4px 0}
@@ -186,6 +205,7 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
 <script src="cn.js"></script>
 <script src="tomtat.js"></script>
 <script src="quote.js"></script>
+<script src="vui.js"></script>
 <script src="nguon.js"></script>
 <script src="cn-en.js"></script>
 <script src="lang.js"></script><script src="google.js"></script></head><body>
@@ -205,6 +225,9 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
  <div class="head"><div id="num"></div><div><h2 id="wd"></h2><p id="lun"></p><p id="fes"></p></div>
  <div class="nav row"><button id="prev" aria-label="Ngày trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Ngày sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  <p id="quote" class="qt"><span id="qtx"></span> <button type="button" id="qmoi" title="Câu khác" aria-label="Câu khác">↻</button></p>
+ <div id="vui" class="vui"><h2>Hôm nay đừng bỏ lỡ</h2><p id="vtx"></p>
+  <p class="row"><a id="vlk" target="_blank" rel="noopener noreferrer" hidden>Tìm thử</a><button type="button" id="vmoi">Gợi ý khác</button><button type="button" id="vhoi">Hỏi Claude trend tuần này</button></p>
+  <p class="hint" id="vghi"></p></div>
  <div class="seg" role="group" aria-label="Cách xem"><button id="vh1" data-v="gio">Theo giờ</button><button id="vh2" data-v="ds">Danh sách</button><button id="rb">Nhắc việc</button></div>
  <form id="add"><input id="new" aria-label="Việc cần làm" placeholder="Viết việc cần làm…" maxlength="1000" autocomplete="off" enterkeyhint="done"><input id="nt" type="time" aria-label="Giờ bắt đầu, có thể để trống" title="Giờ bắt đầu"><span>đến</span><input id="ne" type="time" aria-label="Giờ kết thúc, có thể để trống" title="Giờ kết thúc"><button class="main">Thêm</button></form>
  <p class="hint" id="tip">Chạm vào một giờ trống để thêm việc.</p>
@@ -228,7 +251,8 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
 <label for="hq">Câu hỏi của bạn</label><textarea id="hq" maxlength="1500" style="min-height:76px"></textarea>
 <label class="chk"><input type="checkbox" id="hk"><span id="hkl"></span></label><div id="hx"></div>
 <p class="hint" id="hm" role="status"></p>
-<details id="hpd"><summary id="hps"></summary><form id="hpf"><label for="hp">Liên kết project trên Claude</label><input id="hp" inputmode="url" autocomplete="off" placeholder="https://claude.ai/project/…"><p class="hint" id="hpm">Mở project trên claude.ai rồi sao chép địa chỉ trang. Để trống nếu muốn mở cuộc trò chuyện thường.</p><button class="main">Lưu liên kết</button></form></details><div class="row"><button type="button" id="hc">Đóng</button><span><button type="button" id="hsao">Sao chép câu hỏi</button> <a class="main" id="ho" target="_blank" rel="noopener noreferrer">Mở Claude</a></span></div></dialog>
+<details id="hpd"><summary id="hps"></summary><form id="hpf"><label for="hp">Liên kết project trên Claude</label><input id="hp" inputmode="url" autocomplete="off" placeholder="https://claude.ai/project/…"><p class="hint" id="hpm">Mở project trên claude.ai rồi sao chép địa chỉ trang. Để trống nếu muốn mở cuộc trò chuyện thường.</p><button class="main">Lưu liên kết</button></form></details><p class="hint" id="hb2">Bước 1: bấm <b>Sao chép câu hỏi</b>. Bước 2: bấm <b>Mở Claude</b> rồi dán vào ô chat (máy tính: Ctrl+V hoặc ⌘V · điện thoại: bấm giữ rồi chọn Dán).</p>
+<div class="row"><button type="button" id="hc">Đóng</button><span><button type="button" class="main" id="hsao">Sao chép câu hỏi</button> <a class="main" id="ho" target="_blank" rel="noopener noreferrer">Mở Claude</a></span></div></dialog>
 <main class="board" id="bao" hidden>
  <div class="bar"><button class="ve" data-ve>← Về sổ ngày</button><h2>Bài báo drug delivery theo tuần</h2><div class="nav row"><button id="btruoc" aria-label="Tuần trước">‹</button><button id="bnay">Tuần này</button><button id="bsau" aria-label="Tuần sau">›</button></div><button class="main" id="bcap">Cập nhật</button><button id="bhoi2">Hỏi Claude về các bài đã chọn</button></div>
  <p id="btuan"></p><p id="bsts" role="status"></p><p><button id="bkhac" hidden></button></p><div class="chips" id="bfil"></div><p class="row"><button id="bhoi3">Hỏi Claude tổng hợp cả tuần</button><button id="bdan3">Dán tổng hợp của Claude</button><button id="bgon">Xem gọn</button></p><div id="blist"></div>
@@ -240,7 +264,7 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
   <div class="row"><button type="button" id="btcm">Khôi phục danh sách mặc định</button><button class="main" type="button" id="btcs">Lưu cài đặt</button></div><p class="hint" id="bsm" role="status"></p></details>
 </main>
 <main class="board" id="cn" hidden>
- <div class="bar"><button class="ve" data-ve>← Về sổ ngày</button><h2>Bản đồ công nghệ drug delivery</h2><div class="seg" role="group" aria-label="Cách xem"><button id="cv1" data-cv="so">Sơ đồ</button><button id="cv2" data-cv="ds">Danh sách</button></div><button class="main" id="cnew">Thêm công nghệ</button><button id="choi">Hỏi Claude còn thiếu gì</button><p id="csum"></p></div>
+ <div class="bar"><button class="ve" data-ve>← Về sổ ngày</button><h2>Nano y học tiên tiến và dẫn thuốc trúng đích</h2><div class="seg" role="group" aria-label="Cách xem"><button id="cv1" data-cv="so">Sơ đồ</button><button id="cv2" data-cv="ds">Danh sách</button></div><button class="main" id="cnew">Thêm công nghệ</button><button id="choi">Hỏi Claude còn thiếu gì</button><p id="csum"></p></div>
  <p class="hint">Chạm vào vòng tròn lớn để xem mô tả, ưu nhược điểm và mức ứng dụng của nhóm; chạm vòng nhỏ để xem và sửa từng công nghệ. Nội dung khởi đầu do Claude soạn theo hiểu biết đến năm 2026, có thể thiếu hoặc đã cũ, bạn nên tự kiểm trước khi dùng cho báo cáo.</p>
  <div id="cwrap"><div class="zoom"><button id="cz1" aria-label="Phóng to">+</button><button id="cz2" aria-label="Thu nhỏ">−</button><button id="cz0">Vừa màn hình</button></div><svg id="csvg" role="img" aria-label="Sơ đồ mạng các công nghệ drug delivery"></svg></div>
  <div id="cmap"></div></main>
@@ -281,17 +305,24 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
 <dialog id="dt" aria-labelledby="dh"><h2 id="dh">Dữ liệu của sổ</h2><p id="dw"></p>
 <h3>Chuyển từ sổ cũ hoặc khôi phục</h3><p>Chọn tệp .zip đã lưu từ sổ cũ hoặc bản sao lưu. Những gì đang có trong sổ này không bị ghi đè.</p><button class="big" id="di">Chọn tệp .zip</button><input id="df" type="file" accept=".zip,application/zip" hidden>
 <h3>Sao lưu</h3><p>Lưu toàn bộ sổ và các tệp minh chứng thành một tệp .zip trên máy.</p><button class="big" id="ds">Tạo bản sao lưu</button><p class="hint" id="dm" role="status"></p>
+<h3>Widget trên iPhone</h3><p>iPhone không cho trang web tự tạo widget. Cách làm được: cài ứng dụng <b>Scriptable</b> (miễn phí), dán tệp <code>widget-iphone.js</code> trong sổ vào đó, rồi thêm widget Scriptable ra Màn hình chính hoặc Màn hình khoá. Widget hiện ngày, số ngày còn lại của năm và câu động viên; bấm vào là mở sổ. Nó không đọc được việc trong Google Drive, vì widget không đăng nhập được.</p>
+<a class="big" id="dwg" href="widget-iphone.js" download>Tải tệp widget-iphone.js</a>
 <h3>Phiên bản</h3><p id="dv"></p><button class="big" id="dup">Kiểm tra bản mới</button><p class="hint" id="dum" role="status"></p>
 <div class="row"><button class="del" id="dl">Đăng xuất</button><button id="dc">Đóng</button></div></dialog>
 <dialog id="rem" aria-labelledby="rh"><h2 id="rh">Nhắc việc</h2>
 <h3>Khi đang mở sổ</h3><p>Đến giờ, sổ hiện thông báo và kêu chuông.</p><label class="chk"><input type="checkbox" id="snd" checked>Kêu chuông</label><button class="big" id="try">Nghe thử chuông</button>
+<h3>Việc đặt sẵn mỗi ngày</h3><p>Sổ có thể đặt sẵn việc “Lập to-do list hôm nay” vào 8:00 sáng mỗi ngày của năm 2027.</p>
+<button class="big" id="tdlich"></button><label class="chk"><input type="checkbox" id="tdcal">Đưa việc này sang Google Calendar nữa (365 sự kiện mỗi năm)</label><p class="hint" id="tdln"></p>
 <h3>Khi đã đóng sổ</h3><p>Việc có giờ được tự đưa sang Google Calendar để điện thoại báo. Sửa giờ, tick xong hoặc xoá trong sổ thì lịch đổi theo khi sổ đang mở.</p><label class="chk"><input type="checkbox" id="gon" checked>Tự đưa sang Google Calendar</label><p id="gs" role="status"></p>
 <details><summary>Dùng ứng dụng lịch khác</summary><p>Lưu tệp lịch rồi mở bằng ứng dụng Lịch. Nếu sửa giờ sau đó, hãy lưu lại tệp.</p><div id="ics"><button class="main big" id="i1"></button><button class="big" id="i2"></button></div><p class="hint" id="in" role="status"></p></details>
 <div class="row"><span></span><button id="rc">Đóng</button></div></dialog>
 <div id="bell" role="alertdialog" aria-labelledby="bt" aria-describedby="bw" hidden><p id="bw"></p><h2 id="bt"></h2><button id="bd">Đã xong</button><button id="bs">Nhắc lại sau 10 phút</button><button id="bc">Đóng</button></div>
-<dialog id="tmd" aria-labelledby="tmh"><h2 id="tmh">Dán tóm tắt của Claude</h2><p id="tmb" class="hint"></p>
-<form id="tmf"><textarea id="tmt" rows="12" maxlength="40000" placeholder="Dán nguyên câu trả lời của Claude vào đây…"></textarea>
-<div class="row"><button class="main">Lưu vào sổ</button><button type="button" id="tmx">Xoá tóm tắt</button><button type="button" id="tmc">Đóng</button></div></form></dialog>
+<dialog id="tmd" aria-labelledby="tmh"><h2 id="tmh">Tóm tắt bài báo</h2><p id="tmb" class="hint"></p>
+<form id="tmf"><details id="tmraw"><summary>Dán nguyên câu trả lời của Claude vào đây rồi tách tự động</summary>
+ <textarea id="tmt" rows="8" maxlength="40000" placeholder="Dán nguyên câu trả lời của Claude vào đây…"></textarea>
+ <p class="row"><button type="button" class="main" id="tmtach">Tách vào các ô bên dưới</button><span class="hint" id="tmtm"></span></p></details>
+ <div id="tmo"></div>
+<div class="row"><button class="main" id="tmok">Lưu vào sổ</button><button type="button" id="tmx">Xoá tóm tắt</button><button type="button" id="tmc">Đóng</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button>Hoàn tác</button></div>
 <script>
 {
@@ -380,7 +411,7 @@ function drawDay(){const l=lunar(sel),T=tasks(sel);
  if($('edit').open)drawE();
  $('empty').hidden=mode!=='ds'||!!T.length||!ready;
  put($('dfs'),thumbs(S[sel],''));
-drawTom();drawMood();drawQuote();drawTien();
+drawTom();drawMood();drawQuote();drawVui();drawTien();
  const n=$('note'),v=S[sel]?.note||'';if((n.dataset.d!==sel||document.activeElement!==n)&&n.value!==v)n.value=v;n.dataset.d=sel}
 function go(s,keepHash){if(!ok(s))return;showPage('so');const old=sel;sel=s;draw();if(!keepHash)try{history.replaceState(null,'','#'+s)}catch{}
  if(old.slice(0,7)!==s.slice(0,7)||go.first!==1){go.first=1;const b=$('tabs').querySelector('[aria-current=true]');$('tabs').scrollLeft=b.offsetLeft-$('tabs').offsetLeft-$('tabs').clientWidth/2+b.offsetWidth/2}}
@@ -577,9 +608,10 @@ $('bgrid').addEventListener('dragstart',e=>{drag=e.target.closest('[data-b]')?.d
 $('board').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.b)openCard(b.dataset.b);else if(b&&'loc'in b.dataset){loc=b.dataset.loc;drawBoard()}});
 
 // Báo khoa học: lấy bài mới từ Europe PMC, không cần Claude và không cần khoá nào
-const TC0=[['Nature Reviews Drug Discovery',122,'g'],['Nature Reviews Materials',79,'g'],['Nature Nanotechnology',38,'g'],['Nature Materials',37,'g'],['Nature Biomedical Engineering',26,'g'],['Advanced Materials',27,'g'],['Bioactive Materials',18,'g'],['Advanced Functional Materials',18.5,'g'],['Angewandte Chemie International Edition',16,'g'],['ACS Nano',15.8,'g'],['Advanced Drug Delivery Reviews',15.2,'c'],['Nature Communications',14.7,'g'],['Acta Pharmaceutica Sinica B',14.7,'g'],['Journal of the American Chemical Society',14.4,'g'],['Chemical Engineering Journal',13.3,'g'],['Nano Today',13.2,'g'],['Small',13,'g'],['Biomaterials',12.8,'g'],['Theranostics',12.4,'g'],['Molecular Therapy',12.1,'g'],['Science Advances',11.7,'g'],['Carbohydrate Polymers',10.7,'g'],['Journal of Nanobiotechnology',10.6,'g'],['Journal of Controlled Release',10.5,'c'],['Advanced Healthcare Materials',10,'g'],['Asian Journal of Pharmaceutical Sciences',10,'c'],['Proceedings of the National Academy of Sciences',9.4,'g'],['Materials Today Bio',8.7,'g'],['Biomaterials Science',6.6,'g'],['Drug Discovery Today',6.5,'g'],['Drug Delivery and Translational Research',5.4,'c'],['International Journal of Pharmaceutics',5.3,'c'],['Expert Opinion on Drug Delivery',5,'c']];
+const TC0=[['Nature Reviews Drug Discovery',122,'g'],['Nature Reviews Materials',79,'g'],['Nature Nanotechnology',38,'g'],['Nature Materials',37,'g'],['Nature Biomedical Engineering',26,'g'],['Advanced Materials',27,'g'],['Bioactive Materials',18,'g'],['Advanced Functional Materials',18.5,'g'],['Angewandte Chemie International Edition',16,'g'],['ACS Nano',15.8,'g'],['Advanced Drug Delivery Reviews',15.2,'c'],['Nature Communications',14.7,'g'],['Acta Pharmaceutica Sinica B',14.7,'g'],['Journal of the American Chemical Society',14.4,'g'],['Chemical Engineering Journal',13.3,'g'],['Nano Today',13.2,'g'],['Small',13,'g'],['Biomaterials',12.8,'g'],['Theranostics',12.4,'g'],['Molecular Therapy',12.1,'g'],['Science Advances',11.7,'g'],['Carbohydrate Polymers',10.7,'g'],['Journal of Nanobiotechnology',10.6,'g'],['Journal of Controlled Release',10.5,'c']];
 const KW='("drug delivery" OR "drug carrier" OR "delivery system" OR nanomedicine OR liposome OR "lipid nanoparticle" OR nanoparticle OR nanocarrier OR micelle OR hydrogel OR microneedle OR microsphere OR "controlled release" OR "sustained release" OR "targeted delivery" OR encapsulation OR "drug loading" OR prodrug OR "antibody-drug conjugate" OR siRNA OR "gene delivery" OR transdermal OR "oral bioavailability" OR biodistribution OR pharmacokinetics OR formulation)';
 const EPMC='https://www.ebi.ac.uk/europepmc/webservices/rest/search';
+const EPMCB='https://www.ebi.ac.uk/europepmc/webservices/rest';
 let BAO={},baoR={},baoBusy=false,baoKho={},baoTuan='';
 const tuanCua=x=>{const d=D(x);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)};
 const khoang=t=>[iso(new Date(+D(t)-7*864e5)),iso(new Date(+D(t)-864e5))];
@@ -629,16 +661,38 @@ function drawBao(){if(page!=='bao')return;if(document.activeElement!==$('btc'))$
   <h3>${esc(x.t)}</h3>
   <p class="tap">${esc(x.tc||'(không rõ tạp chí)')}${IF?` <span class="if">IF ${IF}</span>`:''} · ${esc(String(x.ng).slice(0,10))}${x.oa?'<span class="oa">Toàn văn miễn phí</span>':''}</p>
   ${vi(x)}
-  ${x.ab?`<p class="ab nd">${esc(x.ab)}</p>`:'<p class="ab">Bài này không có abstract công khai.</p>'}
+  ${hinhBai(x)}
+  ${x.ab?`<details class="abd ab"><summary>Abstract</summary><p class="nd">${esc(x.ab)}</p></details>`:'<p class="ab">Bài này không có abstract công khai.</p>'}
   <details><summary>Tác giả</summary><p class="tg">${esc(tacGia(x.ag))}</p></details>
   <div class="row"><button class="main" data-bq="${esc(x.id)}">Hỏi Claude về bài này</button><button data-bt="${esc(x.id)}">${tomCua(nLuu())[tkey(x.id)]?'Sửa tóm tắt đã lưu':'Dán tóm tắt của Claude'}</button><button data-bn="${esc(x.id)}">Thêm vào bản đồ công nghệ</button>
   ${x.tv?`<a href="${esc(x.tv)}" target="_blank" rel="noopener noreferrer">Toàn văn miễn phí</a>`:''}
   ${x.pmcid?`<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/${esc(x.pmcid)}/" target="_blank" rel="noopener noreferrer">Bài và hình trên PMC</a>`:''}
   ${x.doi?`<a href="https://doi.org/${esc(x.doi)}" target="_blank" rel="noopener noreferrer">Bản của tạp chí (DOI)</a>`:''}
   ${x.pmid?`<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(x.pmid)}/" target="_blank" rel="noopener noreferrer">PubMed</a>`:''}
-  <label class="chk"><input type="checkbox" data-br="${esc(x.id)}"${d?' checked':''}>Đã đọc</label>${tomCua(nLuu())[tkey(x.id)]?`</div><details class="tom"><summary>Tóm tắt của Claude đã lưu vào ngày ${vn(nLuu())}</summary><p class="nd">${esc(tomCua(nLuu())[tkey(x.id)].s)}</p></details><div class="row">`:''}
+  <label class="chk"><input type="checkbox" data-br="${esc(x.id)}"${d?' checked':''}>Đã đọc</label>${tomCua(nLuu())[tkey(x.id)]?`</div><details class="tom" open><summary>${esc(TA('Tóm tắt đã lưu vào ngày ','Summary saved to '))}${vn(nLuu())}</summary>${veTomHinh(tomCua(nLuu())[tkey(x.id)])}</details><div class="row">`:''}
   <label class="chk"><input type="checkbox" data-bc="${esc(x.id)}">Chọn để hỏi chung</label></div></article>`}).join('')
-  ||(baoKho[baoTuan]?`<p>Chưa có bài nào để hiện. <a href="https://europepmc.org/search?query=${encodeURIComponent(baoQuery()[0]||'')}" target="_blank" rel="noopener noreferrer">Mở Europe PMC để tự tìm</a></p>`:'<p>Bấm “Cập nhật ngay” để lấy các bài mới nhất.</p>'))}
+  ||(baoKho[baoTuan]?`<p>Chưa có bài nào để hiện. <a href="https://europepmc.org/search?query=${encodeURIComponent(baoQuery()[0]||'')}" target="_blank" rel="noopener noreferrer">Mở Europe PMC để tự tìm</a></p>`:'<p>Bấm “Cập nhật ngay” để lấy các bài mới nhất.</p>'));hinhCho()}
+// Hình của bài: lấy hình đầu tiên trong toàn văn mở của Europe PMC.
+// Chưa thử được với máy chủ thật trong lúc làm, nên hỏng thì chỉ lặng lẽ hiện liên kết.
+let gaKho={};try{gaKho=JSON.parse(localStorage.getItem('so2027-ga')||'{}')}catch{}
+const gaLuu=()=>{try{localStorage.setItem('so2027-ga',JSON.stringify(gaKho))}catch{}};
+const PMCFIG=p=>'https://www.ncbi.nlm.nih.gov/pmc/articles/'+p+'/#figures';
+function hinhBai(x){if(!x.pmcid)return '';const g=gaKho[x.pmcid];
+ if(g&&g.u)return `<figure class="ga"><a href="${esc(PMCFIG(x.pmcid))}" target="_blank" rel="noopener noreferrer"><img src="${esc(g.u)}" alt="${esc(TA('Hình đầu tiên của bài','First figure of the paper'))}" loading="lazy"></a><figcaption>${esc(g.c||TA('Hình trong bài, lấy từ Europe PMC','Figure from the paper, via Europe PMC'))}</figcaption></figure>`;
+ if(g&&g.no)return `<p class="ga hint"><a href="${esc(PMCFIG(x.pmcid))}" target="_blank" rel="noopener noreferrer">${esc(TA('Xem hình của bài trên PMC','See the figures on PMC'))}</a></p>`;
+ return `<p class="ga hint" data-ga="${esc(x.pmcid)}"></p>`}
+async function layHinh(pmcid){if(gaKho[pmcid])return;gaKho[pmcid]={no:1};
+ try{const r=await fetch(`${EPMCB}/${encodeURIComponent(pmcid)}/fullTextXML`);if(!r.ok)throw 0;
+  const t=await r.text(),figs=[...t.matchAll(/<fig\b[\s\S]*?<\/fig>/g)].map(m=>m[0]);
+  const uu=figs.find(f=>/graphical abstract|scheme 1|t[óo]m t[ắa]t b[ằa]ng h[ìi]nh/i.test(f))||figs[0];
+  const h=uu&&uu.match(/xlink:href="([^"]+)"/),cap=uu&&uu.match(/<caption>([\s\S]*?)<\/caption>/);
+  if(h){const ten=h[1].replace(/\.(jpg|png|gif|tif)$/i,'');
+   gaKho[pmcid]={u:`https://europepmc.org/articles/${pmcid}/bin/${ten}.jpg`,
+    c:cap?String(cap[1]).replace(/<[^>]+>/g,'').trim().slice(0,160):''}}}
+ catch{}
+ gaLuu();drawBao()}
+function hinhCho(){const L=[...document.querySelectorAll('[data-ga]')].slice(0,8);
+ for(const e of L){const p=e.dataset.ga;e.removeAttribute('data-ga');layHinh(p)}}
 let baoFil='',baoGon=false,baoHet=false;try{baoGon=localStorage.getItem('so2027-bao-gon')==='1'}catch{}
 $('bkhac').onclick=()=>{baoHet=!baoHet;drawBao()};
 $('bgon').onclick=()=>{baoGon=!baoGon;try{localStorage.setItem('so2027-bao-gon',baoGon?'1':'0')}catch{};drawBao()};
@@ -648,14 +702,56 @@ const tomCua=s=>S[s]?.tom||{};
 const nLuu=()=>ok(baoTuan)?baoTuan:(baoTuan<'2027-01-01'?'2027-01-04':'2027-12-27');
 // Mã bài có thể chứa dấu gạch chéo, nên cất theo mã rút gọn
 const tkey=id=>id==='tuan'?'tuan':'b'+hashId(String(id));
+
+// Các mục của một tóm tắt: tự điền hoặc tách từ câu trả lời của Claude
+const MUC=[['cn','🧪','Công nghệ dùng','Technology used'],['moi','💡','Phát hiện mới','New finding'],
+ ['uu','👍','Ưu điểm','Strengths'],['nhuoc','👎','Nhược điểm','Weaknesses'],
+ ['kq','📊','Kết quả thử tác dụng','Efficacy results'],['de','🧭','Đề xuất cải thiện','Suggested improvements'],
+ ['tin','🔎','Dựa trên','Based on'],['ghi','✍️','Ghi chú của tôi','My own notes']];
+const MUCRX=[['cn',/^(c[ôo]ng ngh[ệe]( s[ửu] d[ụu]ng| d[ùu]ng)?|technolog(y|ies)|delivery system)$/i],
+ ['moi',/^(ph[áa]t hi[ệe]n m[ớo]i|[đd]i[ểe]m m[ớo]i|new finding[s]?|key finding[s]?|novelty)$/i],
+ ['uu',/^([ưu]u [đd]i[ểe]m|[ưu]u|strength[s]?|advantage[s]?|pros)$/i],
+ ['nhuoc',/^(nh[ưu][ợo]c [đd]i[ểe]m|h[ạa]n ch[ếe]|nh[ưu][ợo]c|weakness(es)?|limitation[s]?|cons)$/i],
+ ['kq',/^(k[ếe]t qu[ảa]( th[ửu] t[áa]c d[ụu]ng| th[ửu] nghi[ệe]m)?|hi[ệe]u qu[ảa]|efficacy( results)?|result[s]?)$/i],
+ ['de',/^([đd][ềe] xu[ấa]t( c[ảa]i thi[ệe]n)?|c[ảa]i thi[ệe]n|suggest(ed|ion)?( improvements?)?|improvements?|next steps?)$/i],
+ ['tin',/^([đd][ộo] tin|c[ơo] s[ởo]|d[ựu]a tr[êe]n|confidence|basis|source)$/i],
+ ['ghi',/^(ghi ch[úu]( c[ủu]a t[ôo]i)?|my notes?|notes?)$/i]];
+function tachTom(t){const o={},L=String(t||'').split('\n');let k='';
+ const sach=x=>x.replace(/[*_`#]/g,'').replace(/^\s*[-–—•\d.)\s]+/,'').trim();
+ for(const raw of L){const d=raw.replace(/[*_`#]/g,'').trim();
+  const m=d.match(/^\s*[-–—•]?\s*(?:\d+[.)]\s*)?([^:：]{2,40})\s*[:：]\s*(.*)$/);
+  if(m){const ten=m[1].trim().replace(/\s+/g,' '),hit=MUCRX.find(([,rx])=>rx.test(ten));
+   if(hit){k=hit[0];o[k]=(m[2]||'').trim();continue}}
+  if(!k)continue;
+  const v=sach(raw);if(!v)continue;o[k]=(o[k]?o[k]+'\n':'')+v}
+ for(const x in o)o[x]=String(o[x]).trim();
+ return o}
+const coTom=o=>MUC.some(([k])=>String(o?.[k]||'').trim());
+function veTomHinh(o){if(!coTom(o))return o?.s?`<p class="nd">${esc(o.s)}</p>`:'';
+ const oneLine=k=>k==='cn'||k==='moi'||k==='tin';
+ return `<div class="tg6">`+MUC.filter(([k])=>String(o[k]||'').trim()).map(([k,ic,vi,en])=>{
+  const v=String(o[k]).trim(),D=v.split('\n').map(x=>x.trim()).filter(Boolean);
+  return `<div class="o6 ${k}"><h4><b>${ic}</b> ${esc(TA(vi,en))}</h4>`
+   +(oneLine(k)||D.length<2?`<p class="nd">${esc(D.join(' '))}</p>`:`<ul>${D.map(x=>`<li class="nd">${esc(x)}</li>`).join('')}</ul>`)
+   +`</div>`}).join('')+`</div>`
+   +(o.s?`<details class="tnguyen"><summary>${esc(TA('Xem nguyên văn Claude trả lời','See Claude’s full answer'))}</summary><p class="nd">${esc(o.s)}</p></details>`:'')}
 let tmId='',tmMeta=null;
+const veOTom=o=>{put($('tmo'),MUC.map(([k,ic,vi,en])=>`<label for="tm_${k}">${ic} ${esc(TA(vi,en))}</label><textarea id="tm_${k}" rows="${k==='cn'||k==='moi'||k==='tin'?2:3}" maxlength="4000"></textarea>`).join(''));
+ for(const[k]of MUC)$('tm_'+k).value=o?.[k]||''};
+const layOTom=()=>{const o={};for(const[k]of MUC){const v=$('tm_'+k).value.trim();if(v)o[k]=v}return o};
 function moTom(id){const x=id==='tuan'?null:baoL().find(y=>y.id===id),cu=tomCua(nLuu())[tkey(id)];
  tmId=tkey(id);tmMeta=x?{t:x.t,tc:x.tc||'',ng:String(x.ng||'').slice(0,10),lk:x.doi?'https://doi.org/'+x.doi:(x.tv||(x.pmid?'https://pubmed.ncbi.nlm.nih.gov/'+x.pmid+'/':''))}
   :{t:TA(`Tổng hợp bài báo tuần ${vn(khoang(baoTuan)[0])} – ${vn(khoang(baoTuan)[1])}`,`Weekly summary, ${vn(khoang(baoTuan)[0])} – ${vn(khoang(baoTuan)[1])}`),tc:'',ng:'',lk:''};
  $('tmb').textContent=TA(`${tmMeta.t} · sẽ lưu vào ngày ${vn(nLuu())}, hiện ngay trong sổ ngày hôm đó.`,`${tmMeta.t} · will be saved to ${vn(nLuu())} and shown in the notebook for that day.`);
- $('tmt').value=cu?.s||'';$('tmx').hidden=!cu;$('tmd').showModal();$('tmt').focus()}
-$('tmf').onsubmit=e=>{e.preventDefault();const v=$('tmt').value.trim();if(!v)return $('tmt').focus();
- const d=nLuu();patch(d,{tom:{[tmId]:{...tmMeta,s:v,at:Date.now()}}});$('tmd').close();drawBao();
+ $('tmt').value=cu?.s||'';veOTom(cu);$('tmtm').textContent='';$('tmraw').open=!coTom(cu);$('tmx').hidden=!cu;$('tmd').showModal();
+ (coTom(cu)?$('tm_cn'):$('tmt')).focus()}
+$('tmtach').onclick=()=>{const o=tachTom($('tmt').value);const n=Object.keys(o).length;
+ if(!n)return $('tmtm').textContent=TA('Chưa nhận ra mục nào. Bạn điền tay vào các ô bên dưới nhé.','No sections recognised. Please fill the boxes below by hand.');
+ for(const[k]of MUC)if(o[k])$('tm_'+k).value=o[k];
+ $('tmtm').textContent=TA(`Đã tách được ${n} mục. Xem lại rồi bấm Lưu.`,`Split into ${n} sections. Check them, then save.`)};
+$('tmf').onsubmit=e=>{e.preventDefault();const v=$('tmt').value.trim(),o=layOTom();
+ if(!v&&!Object.keys(o).length){$('tmraw').open=true;return $('tmt').focus()}
+ const d=nLuu();patch(d,{tom:{[tmId]:{...tmMeta,...o,s:v,at:Date.now()}}});$('tmd').close();drawBao();
  toast(TA(`Đã lưu vào ngày ${vn(d)}.`,`Saved to ${vn(d)}.`),()=>go(d),null,TA('Mở ngày đó','Open that day'))};
 $('tmx').onclick=()=>{const d=nLuu(),cu=tomCua(d)[tmId];patch(d,{tom:{[tmId]:null}});$('tmd').close();drawBao();
  toast(TA('Đã xoá tóm tắt.','Summary deleted.'),()=>{patch(d,{tom:{[tmId]:cu}});drawBao()})};
@@ -679,6 +775,20 @@ function drawQuote(){const hom=S[shift(sel,-1)]?.mood||0,kho=hom&&hom<=2?'an':ho
  const i=(bam(sel+kho)+(qBu[sel]||0))%L.length,[t,ai]=L[i];
  $('qtx').textContent='“'+t+'”'+(ai?' — '+ai:'');}
 $('qmoi').onclick=()=>{qBu[sel]=(qBu[sel]||0)+1;drawQuote()};
+// Mỗi ngày một gợi ý cho vui. Do Claude soạn sẵn, không phải trend trực tiếp hôm nay.
+let vBu={};
+function drawVui(){if(typeof VUI==='undefined'||!VUI.length)return;
+ const i=(bam('v'+sel)+(vBu[sel]||0))%VUI.length,[ic,ten,mvi,men,q]=VUI[i],L=VUI_LOAI[ic]||['',''];
+ $('vtx').innerHTML=`<span class="loai">${ic} ${esc(TA(L[0],L[1]))}:</span> <b class="nd">${esc(ten)}</b> — <span>${esc(TA(mvi,men))}</span>`;
+ const a=$('vlk');a.hidden=!q;if(q){a.href='https://www.google.com/search?q='+encodeURIComponent(q);a.textContent=TA('Tìm thử','Look it up')}
+ $('vghi').textContent=TA('Gợi ý do Claude soạn sẵn theo hiểu biết đến giữa 2026, không phải trend trực tiếp của hôm nay.','Suggestions written in advance by Claude up to mid-2026, not today’s live trends.')}
+$('vmoi').onclick=()=>{vBu[sel]=(vBu[sel]||0)+1;drawVui()};
+$('vhoi').onclick=()=>moHoi(null,TA(`Hôm nay là ngày ${vn(sel)}/2027. Tôi là nhà nghiên cứu drug delivery, hay ngồi lab cả ngày và muốn biết mình đang bỏ lỡ điều gì vui ngoài kia.
+Hãy gợi ý cho tôi 5 thứ đáng xem, nghe hoặc thử trong tuần này: phim hoặc phim bộ mới, nhạc đang được nghe nhiều, một trend mạng mà giới trẻ đang thích, một thứ vui ở Việt Nam, và một việc nhỏ cho bản thân.
+Mỗi thứ viết 1–2 câu, nói rõ vì sao nó vui, và nếu bạn không chắc nó còn mới thì nói thẳng là không chắc. Đừng bịa tên phim, bài hát hay sự kiện không có thật.`,
+`Today is ${vn(sel)}/2027. I am a drug delivery researcher who sits in the lab all day and wants to know what fun I am missing.
+Suggest 5 things worth watching, hearing or trying this week: a new film or series, music people are listening to, an internet trend young people like, something fun in Vietnam, and one small thing for myself.
+One or two sentences each, say why it is fun, and if you are not sure it is current, say so plainly. Never invent a film, song or event.`));
 // Thu chi: nhập 50k, 1tr, 1.200.000 đều hiểu
 function tienSo(v){const t=String(v||'').toLowerCase().replace(/\s/g,'').replace(/đ|vnd/g,'');
  const m=t.match(/^([\d.,]+)(k|tr|m|triệu|nghìn|ngan)?$/);if(!m)return NaN;
@@ -699,14 +809,38 @@ function drawTien(){const L=tienCua(sel);let thu=0,chi=0;for(const[,v]of L)v.k==
  $('ttot').textContent=L.length?TA(`Hôm nay: thu ${tienChu(thu)}, chi ${tienChu(chi)}, còn ${tienChu(thu-chi)}.`,`Today: in ${tienChu(thu)}, out ${tienChu(chi)}, net ${tienChu(thu-chi)}.`):'';
  const pre=sel.slice(0,8-1),[T,C]=congThang(sel.slice(0,7));
  $('tthang').textContent=(T||C)?TA(`Cả tháng ${+sel.slice(5,7)}: thu ${tienChu(T)}, chi ${tienChu(C)}, còn ${tienChu(T-C)}.`,`Month ${+sel.slice(5,7)}: in ${tienChu(T)}, out ${tienChu(C)}, net ${tienChu(T-C)}.`):TA('Chưa ghi khoản nào trong tháng này.','No entries this month yet.');}
-function drawTom(){const T=tomCua(sel),K=Object.keys(T).filter(k=>T[k]&&T[k].s);$('tsec').hidden=!K.length;if(!K.length)return;
+function drawTom(){const T=tomCua(sel),K=Object.keys(T).filter(k=>T[k]&&(T[k].s||coTom(T[k])));$('tsec').hidden=!K.length;if(!K.length)return;
  put($('tlist'),K.sort((a,b)=>(T[a].at||0)-(T[b].at||0)).map(k=>`<article><h3>${esc(T[k].t||'(không rõ tên bài)')}</h3>
   <p class="tap">${esc([T[k].tc,T[k].ng].filter(Boolean).join(' · '))}${T[k].lk?` · <a href="${esc(T[k].lk)}" target="_blank" rel="noopener noreferrer">Mở bài gốc</a>`:''}</p>
-  <details class="tom" open><summary>Tóm tắt của Claude</summary><p class="nd">${esc(T[k].s)}</p></details>
+  <details class="tom" open><summary>${esc(TA('Tóm tắt bài báo','Paper summary'))}</summary>${veTomHinh(T[k])}</details>
   <div class="row"><button data-tx="${esc(k)}">Xoá tóm tắt này</button></div></article>`).join(''))}
 $('tlist').onclick=e=>{const k=e.target.closest('button')?.dataset.tx;if(!k)return;const d=sel,cu=tomCua(d)[k];
  patch(d,{tom:{[k]:null}});toast(TA('Đã xoá tóm tắt.','Summary deleted.'),()=>patch(d,{tom:{[k]:cu}}))};
 const YEU=()=>TA(`Giới hạn bắt buộc: chỉ dùng thông tin có thật trong bài hoặc nguồn bạn chắc chắn. Nếu không mở được toàn văn, hãy nói rõ là chỉ dựa trên abstract. Nếu không tìm được thông tin nào, hãy nói là không tìm được, tuyệt đối không bịa số liệu. Nếu một đề xuất không có cơ sở, hãy nói "không có cơ sở để lựa chọn". Trả lời bằng tiếng Việt.`,`Hard limits: use only information that is really in the paper or in a source you are sure of. If you cannot open the full text, say clearly that you are going on the abstract alone. If you cannot find something, say you could not find it; never invent numbers. If a suggestion has no basis, say "no basis for a choice". Answer in English.`);
+const KHUON=()=>TA(`Trình bày thật ngắn, theo đúng khuôn dưới đây, không viết đoạn văn dài. Mỗi mục nhiều nhất 3 gạch đầu dòng, mỗi gạch nhiều nhất 20 chữ. Giữ nguyên tên các mục:
+CÔNG NGHỆ: …
+PHÁT HIỆN MỚI: …
+ƯU ĐIỂM:
+- …
+NHƯỢC ĐIỂM:
+- …
+KẾT QUẢ THỬ TÁC DỤNG:
+- …
+ĐỀ XUẤT CẢI THIỆN:
+- … (cơ sở: …)
+ĐỘ TIN: chỉ đọc abstract, hay đã đọc toàn văn`,
+`Answer very briefly, in exactly this shape, no long paragraphs. At most 3 bullets per section, at most 20 words each. Keep the section names:
+TECHNOLOGY: …
+NEW FINDING: …
+STRENGTHS:
+- …
+WEAKNESSES:
+- …
+EFFICACY RESULTS:
+- …
+SUGGESTED IMPROVEMENTS:
+- … (basis: …)
+CONFIDENCE: abstract only, or full text read`);
 const motBai=x=>[`${TA('Tên bài','Title')}: ${x.t}`,`${TA('Tác giả','Authors')}: ${x.ag}`,`${TA('Tạp chí','Journal')}: ${x.tc}${tcIF(x.tc)?TA(` (IF khoảng ${tcIF(x.tc)} theo JCR 2024, hãy tự kiểm lại)`,` (IF about ${tcIF(x.tc)} per JCR 2024, please check it yourself)`):''}`,`${TA('Ngày xuất bản','Published')}: ${String(x.ng).slice(0,10)}`,x.doi&&`DOI: https://doi.org/${x.doi}`,x.pmcid&&`${TA('Toàn văn miễn phí','Free full text')}: https://www.ncbi.nlm.nih.gov/pmc/articles/${x.pmcid}/`,x.tv&&!x.pmcid&&`${TA('Toàn văn','Full text')}: ${x.tv}`,x.ab&&`Abstract: ${x.ab}`].filter(Boolean).join('\n');
 function hoiBai(ids){const L=baoL().filter(x=>ids.includes(x.id));if(!L.length)return toast('Hãy chọn ít nhất một bài.');
  const mot=L.length===1,q=TA(`Tôi là nhà nghiên cứu drug delivery, cần cập nhật nhanh và không bị lỗi thời, nhưng rất bận nên cần bạn tổng hợp giúp.
@@ -717,25 +851,56 @@ Read the ${mot?'paper':`${L.length} papers`} below. Open the full text at the li
 For each paper give: title, authors, journal and impact factor, publication date, a summary of the abstract, the drug delivery technology used, the new finding, the strengths and weaknesses of the method, the efficacy results (in vitro, in vivo, the key numbers), and your suggestions for improvement together with the basis for each suggestion.`)+`
 ${YEU()}
 
+${KHUON()}
+
 ${L.map(motBai).join('\n\n---\n\n')}`;
  moHoi(null,q)}
 $('bcap').onclick=()=>layBao(1);
 $('bhoi2').onclick=()=>hoiBai([...document.querySelectorAll('[data-bc]:checked')].map(x=>x.dataset.bc));
 const hoiTuan=()=>{const B=baoL();if(!B.length)return toast('Tuần này chưa có bài nào.');hoiBai(B.slice(0,12).map(x=>x.id))};
 $('btcm').onclick=()=>{$('btc').value=tcText(TC0);$('bsm').textContent='Đã điền lại danh sách mặc định. Bấm Lưu cài đặt để giữ.'};
-$('btcs').onclick=()=>{baoKho={};luuBao({tc:tcParse($('btc').value)},'Đã lưu cài đặt.');layBao(1)};
+$('btcs').onclick=()=>{baoKho={};luuBao({tc:tcParse($('btc').value),tcv:3},'Đã lưu cài đặt.');layBao(1)};
 async function luuBao(o,msg){BAO={...BAO,...o};drawBao();try{await db.doc('settings/bao').set(BAO);if(msg)$('bsm').textContent=msg}catch{$('bsm').textContent='Chưa lưu được cài đặt.'}}
 // Đặt việc đọc báo vào sổ: một chuỗi việc lặp hằng tuần, giống mọi việc khác
 // Vài tạp chí đăng đủ thứ, không riêng drug delivery: chuyển chúng sang chế độ lọc từ khoá
+const IFMIN=10;
 const RONG=['bioactive materials','acs nano','acta pharmaceutica sinica b','nano today','small','biomaterials','theranostics','molecular therapy','journal of nanobiotechnology','advanced healthcare materials','materials today bio','biomaterials science','drug discovery today'];
-function doiRong(){if(!BAO.tc||!BAO.tc.length||BAO.tcv===2)return;
+function boThap(){if(!BAO.tc||!BAO.tc.length||BAO.tcv>=3)return;
+ const L=BAO.tc.filter(x=>!(Array.isArray(x)&&+x[1]<=IFMIN)),bo=BAO.tc.length-L.length;
+ baoKho={};luuBao({tc:L,tcv:3});
+ if(bo)toast(TA(`Đã bỏ ${bo} tạp chí có IF từ ${IFMIN} trở xuống khỏi danh sách.`,`Removed ${bo} journals with IF ${IFMIN} or below.`))}
+function doiRong(){if(!BAO.tc||!BAO.tc.length||BAO.tcv>=2)return boThap();
  const L=BAO.tc.map(x=>Array.isArray(x)&&x[2]==='c'&&RONG.includes(String(x[0]).toLowerCase().trim())?[x[0],x[1],'g']:x);
- const doi=L.some((x,i)=>x!==BAO.tc[i]);baoKho={};luuBao({tc:L,tcv:2});if(doi)toast('Đã chỉnh danh sách tạp chí: vài tạp chí đăng đủ thứ nay chỉ lấy bài có từ khoá drug delivery.');}
-const RID_BAO='r-bao-khoa-hoc';
+ const doi=L.some((x,i)=>x!==BAO.tc[i]);baoKho={};luuBao({tc:L,tcv:2});if(doi)toast('Đã chỉnh danh sách tạp chí: vài tạp chí đăng đủ thứ nay chỉ lấy bài có từ khoá drug delivery.');
+ boThap()}
+const RID_BAO='r-bao-khoa-hoc',RID_TODO='r-to-do-moi-sang';
+const chuoiTodo=()=>Object.keys(S).flatMap(s=>Object.entries(S[s].tasks||{}).filter(([,t])=>t&&t.rid===RID_TODO).map(([id])=>[s,id]));
+const todoCal=()=>{try{return localStorage.getItem('so2027-todo-cal')==='1'}catch{return false}};
+// Việc 8:00 mỗi sáng. Chỉ tạo trước 7 ngày rồi mỗi lần mở sổ lại nối thêm,
+// để không phải ghi 365 bản ghi vào Drive ngay lần đầu.
+const TODO_TRUOC=7;
+function datLichTodo(){const dau=ok(today())?today():'2027-01-01';
+ const het=(()=>{const d=D(dau);d.setDate(d.getDate()+TODO_TRUOC);return ok(iso(d))?iso(d):'2027-12-31'})();
+ const co=new Set(chuoiTodo().map(([s])=>s));
+ const L=lanRa(dau,'d',het).filter(x=>!co.has(x));
+ if(L.length)patchN(L.map(x=>[x,{tasks:{['todo'+hashId(x)]:{...mk(TA('Lập to-do list hôm nay','Write today’s to-do list'),'08:00','08:15'),rem:0,nocal:todoCal()?0:1,rid:RID_TODO,rep:'d|2027-12-31'}}}]));
+ return L.length}
+$('tdcal').onclick=()=>{const b=$('tdcal').checked;try{localStorage.setItem('so2027-todo-cal',b?'1':'0')}catch{}
+ const co=chuoiTodo();if(co.length){patchN(co.map(([a,i])=>[a,{tasks:{[i]:{...S[a].tasks[i],nocal:b?0:1}}}]));
+  toast(b?TA('Việc lập to-do list sẽ được đưa sang Google Calendar.','The daily to-do task will go to Google Calendar.'):TA('Đã bỏ việc lập to-do list khỏi Google Calendar.','The daily to-do task will stay out of Google Calendar.'))}};
+function veTodo(){const co=chuoiTodo().length;$('tdcal').checked=todoCal();
+ $('tdlich').textContent=co?TA(`Bỏ việc lập to-do list (${co} lần)`,`Remove the daily to-do task (${co})`):TA('Đặt việc lập to-do list 8:00 mỗi sáng','Add a daily to-do task at 8:00');
+ $('tdln').textContent=co?TA(`Mỗi sáng 8:00 sổ nhắc bạn ngồi xuống viết việc trong ngày. Sổ tạo trước ${TODO_TRUOC} ngày và tự nối thêm mỗi lần bạn mở.`,`Every day at 8:00 the notebook reminds you to plan the day. It fills ${TODO_TRUOC} days ahead and tops up each time you open it.`):''}
+$('tdlich').onclick=()=>{const co=chuoiTodo();
+ if(co.length){const cu=co.map(([a,b])=>[a,S[a].tasks[b]]);patchN(co.map(([a,b])=>[a,{tasks:{[b]:null}}]));luuBao({todo:0,todoTat:1});veTodo();
+  return toast(TA(`Đã bỏ ${co.length} việc lập to-do list.`,`Removed ${co.length} to-do tasks.`),()=>{patchN(co.map(([a,b],i)=>[a,{tasks:{[b]:cu[i][1]}}]));luuBao({todo:1,todoTat:0});veTodo()})}
+ const n=datLichTodo();luuBao({todo:1,todoTat:0});veTodo();toast(TA(`Đã đặt ${n} việc, 8:00 mỗi sáng.`,`Added ${n} tasks at 8:00 every day.`))};
+function tuDatTodo(){if(!ready||BAO.todoTat)return;const n=datLichTodo();if(!BAO.todo)luuBao({todo:1});veTodo();
+ if(n&&!BAO.todo)toast(TA(`Đã đặt sẵn việc “Lập to-do list hôm nay”, 8:00 mỗi sáng.`,`Added a daily task “Write today’s to-do list” at 8:00.`),()=>{const co=chuoiTodo();patchN(co.map(([a,b])=>[a,{tasks:{[b]:null}}]));luuBao({todo:0,todoTat:1});veTodo()})}
 const chuoiBao=()=>Object.keys(S).flatMap(s=>Object.entries(S[s].tasks||{}).filter(([,t])=>t&&t.rid===RID_BAO).map(([id])=>[s,id]));
 function datLichBao(){const d=D(today());d.setDate(d.getDate()+((8-d.getDay())%7||7));const dau=ok(iso(d))?iso(d):'2027-01-04',L=lanRa(dau,'w','2027-12-31');
  patchN(L.map(x=>[x,{tasks:{['bao'+hashId(x)]:{...mk('Đọc bài báo mới về drug delivery','09:00','09:30'),rem:0,bao:1,rid:RID_BAO,rep:'w|2027-12-31'}}}]));drawBao();return L.length}
-function tuDatLich(){if(!ready||BAO.tulap||chuoiBao().length)return;const n=datLichBao();luuBao({tulap:1});
+function tuDatLich(){setTimeout(()=>{if(ready)tuDatTodo()},4000);if(!ready||BAO.tulap||chuoiBao().length)return;const n=datLichBao();luuBao({tulap:1});
  toast(`Đã đặt sẵn ${n} việc đọc báo, 9:00 mỗi sáng thứ hai.`,()=>{const co=chuoiBao();patchN(co.map(([a,b])=>[a,{tasks:{[b]:null}}]));drawBao()})}
 $('blich').onclick=()=>{const co=chuoiBao();
  if(co.length){const cu=co.map(([a,b])=>[a,S[a].tasks[b]]);patchN(co.map(([a,b])=>[a,{tasks:{[b]:null}}]));drawBao();
@@ -791,7 +956,7 @@ function veSvg(){const L=cnAll(),G=nhomList(L),CX=1050,CY=780,R=G.length>1?500:0
   nut.push(`<g class="nut" data-gr="${esc(n)}" tabindex="0" role="button"><title>${esc(n)}</title><circle cx="${hx}" cy="${hy}" r="${16+Math.min(10,X.length)}" fill="${c}" stroke="#fffefd" stroke-width="3"/><text class="hb" x="${hx}" y="${hy-26-Math.min(10,X.length)}" text-anchor="middle">${esc(LANG==='en'?ten(n):n)}</text></g>`)});
  for(const[a,b]of LK0)if(P[a]&&P[b])canh.unshift(`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="#35208a" stroke-width="1.2" opacity=".28" stroke-dasharray="5 4"/>`);
  const sv=$('csvg');sv.setAttribute('viewBox',`${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
- put(sv,canh.join('')+`<circle cx="${CX}" cy="${CY}" r="64" fill="#35208a"/><text class="hc" x="${CX}" y="${CY-4}" text-anchor="middle">Drug</text><text class="hc" x="${CX}" y="${CY+18}" text-anchor="middle">delivery</text>`+nut.join(''))}
+ put(sv,canh.join('')+`<circle cx="${CX}" cy="${CY}" r="64" fill="#35208a"/><text class="hc" x="${CX}" y="${CY-12}" text-anchor="middle">${TA('Nano','Nano-')}</text><text class="hc" x="${CX}" y="${CY+6}" text-anchor="middle">${TA('y học','medicine')}</text><text class="hc" x="${CX}" y="${CY+24}" text-anchor="middle">${TA('trúng đích','targeting')}</text>`+nut.join(''))}
 function drawCN(){if(page!=='cn')return;const L=cnAll(),G=nhomList(L);
  for(const b of document.querySelectorAll('.seg [data-cv]'))b.setAttribute('aria-pressed',b.dataset.cv===cXem);
  $('cwrap').hidden=cXem!=='so';$('cmap').hidden=cXem==='so';if(cXem==='so')veSvg();
@@ -806,7 +971,7 @@ let tX=null;
 const pmLink=t=>'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent('"'+t+'"');
 function veNguon(k){const L=(typeof NG0!=='undefined'&&NG0[k])||[];if(!L.length)return '';
  return `<h3>${TA('Nguồn','Sources')}</h3><ol class="ngl">${L.map(([a,j,y,t])=>`<li>${esc(a)}. <i>${esc(t)}</i>. <b>${esc(j)}</b> ${y}. <a href="${pmLink(t)}" target="_blank" rel="noopener noreferrer">${TA('Tra trên PubMed','Check on PubMed')}</a></li>`).join('')}</ol>
- <p class="hint">${TA('Claude ghi theo hiểu biết đến 2026, ưu tiên tạp chí IF > 5 và các bài mốc. Chưa máy nào kiểm hộ: hãy bấm liên kết để xác nhận trước khi trích dẫn.','Written by Claude from its own knowledge up to 2026, favouring journals with IF > 5 and landmark papers. Nothing has checked these automatically: open the link and confirm before you cite.')}</p>`}
+ <p class="hint">${TA('Claude ghi theo hiểu biết đến 2026, ưu tiên tạp chí IF > 10 và các bài mốc. Chưa máy nào kiểm hộ: hãy bấm liên kết để xác nhận trước khi trích dẫn.','Written by Claude from its own knowledge up to 2026, favouring journals with IF > 5 and landmark papers. Nothing has checked these automatically: open the link and confirm before you cite.')}</p>`}
 function moTech(x){tX=x;const g=tInfo(x);
  $('tdh').textContent=x.ten;$('tdn').textContent=x.nhom+' · '+(g.sua?'bạn đã sửa phần này':g.soan?'nội dung do Claude soạn, hãy tự kiểm':'bạn tự thêm');
  put($('tv'),(g.mo?`<p>${esc(g.mo)}</p>`:'<p class="hint">Chưa có mô tả. Bấm “Sửa” để viết.</p>')
@@ -842,14 +1007,14 @@ Hãy viết giúp tôi, ngắn gọn và đúng sự thật, theo đúng bốn m
 2. Ưu điểm: mỗi ý một dòng.
 3. Nhược điểm: mỗi ý một dòng.
 4. Ứng dụng đến đâu: đã có sản phẩm được phê duyệt chưa, hay mới ở thử nghiệm lâm sàng hoặc tiền lâm sàng, kèm năm.
-Sau đó ghi thêm 2–3 nguồn tham khảo (tác giả, tạp chí IF trên 5, năm, tên bài).`,
+Sau đó ghi thêm 2–3 nguồn tham khảo (tác giả, tạp chí IF trên 10, năm, tên bài).`,
 `I am a drug delivery researcher adding the technology "${t}"${nh?` (group ${nh})`:''} to my technology map.
 Please write the following four sections for me, short and factual, so I can paste them back into my notebook:
 1. Description: 2-3 sentences on the core mechanism.
 2. Strengths: one per line.
 3. Weaknesses: one per line.
 4. How far it has got: approved products, or clinical or preclinical stage, with years.
-Then add 2-3 references (authors, journal with IF above 5, year, title).`)+`
+Then add 2-3 references (authors, journal with IF above 10, year, title).`)+`
 ${YEU()}`)};
 const luuCN=(id,v)=>{CN={...CN,[id]:v};drawCN();if($('tdlg').open&&tX&&tX.id===id&&v)moTech(cnAll().find(y=>y.id===id)||tX);return db?.doc('cn/'+id).set(v).catch(()=>toast('Chưa lưu được vào Drive. Hãy thử lại.'))};
 $('cf').onsubmit=e=>{const ten=$('cten').value.trim(),nhom=$('cnhom').value.trim();if(!ten||!nhom){e.preventDefault();return $(ten?'cnhom':'cten').focus()}
@@ -928,13 +1093,22 @@ function cauHoi(){const C=[...$('hx').querySelectorAll('input')],L=kemL.filter((
  $('ho').href=dai?g:u;$('hm').textContent=pj?'Câu hỏi được sao chép sẵn. Khi project mở ra, nếu ô chat trống thì hãy dán vào.':dai?`Câu hỏi dài ${t.length.toLocaleString('vi')} ký tự nên không gửi kèm đường dẫn được: hãy bấm “Sao chép câu hỏi” trước, rồi mở Claude và dán vào.`:'Câu hỏi cũng được sao chép. Nếu Claude mở ra mà ô chat trống, hãy dán vào.';return t}
 function moHoi(id,san){kemL=san?[]:kem();kemT=onBoard?TA('Vision board năm 2027 của tôi:','My 2027 vision board:'):TA(`Sổ của tôi ngày ${vn(sel)}/2027:`,`My notebook, ${vn(sel)}/2027:`);$('hq').value=san||'';$('hk').disabled=!kemL.length;
  $('hx').innerHTML=kemL.map(([i,t])=>`<label class="chk"><input type="checkbox"${!id||id===i?' checked':''}><span>${esc(t)}</span></label>`).join('');$('hx').hidden=!kemL.length;$('hq').style.minHeight=san?'160px':'';
- $('hg').innerHTML=(san?[]:GOI[id?'viec':onBoard?'bang':'ngay']).map(x=>`<button type="button">${x}</button>`).join('');$('hp').value=pj?'https://claude.ai/project/'+pj:'';vePj();cauHoi();$('hd').showModal();$('hx').querySelector('input:checked')?.scrollIntoView({block:'nearest'})}
+ $('hg').innerHTML=(san?[]:GOI[id?'viec':onBoard?'bang':'ngay']).map(x=>`<button type="button">${x}</button>`).join('');$('hp').value=pj?'https://claude.ai/project/'+pj:'';vePj();cauHoi();quenSao();$('hd').showModal();$('hx').querySelector('input:checked')?.scrollIntoView({block:'nearest'})}
 $('hoi').onclick=()=>moHoi();$('ehoi').onclick=()=>moHoi(E[1]);$('hx').onchange=cauHoi;$('hk').onchange=()=>{for(const x of $('hx').querySelectorAll('input'))x.checked=$('hk').checked;cauHoi()};
-$('hg').onclick=e=>{if(e.target.matches('button')){$('hq').value=e.target.textContent;cauHoi()}};$('hq').oninput=cauHoi;$('hc').onclick=()=>$('hd').close();
-$('hsao').onclick=async()=>{const t=cauHoi();if(!$('hq').value.trim()){$('hm').textContent='Hãy viết câu hỏi hoặc chọn một gợi ý.';return $('hq').focus()}
- try{await navigator.clipboard.writeText(t);$('hm').textContent=`Đã sao chép ${t.length.toLocaleString('vi')} ký tự. Mở Claude rồi dán vào ô chat.`}
- catch{$('hq').focus();$('hq').select();$('hm').textContent='Trình duyệt không cho sổ tự sao chép. Câu hỏi đã được bôi đen sẵn, bạn bấm giữ rồi chọn Copy.'}};
-$('ho').onclick=e=>{const t=cauHoi();if(!$('hq').value.trim()){e.preventDefault();$('hm').textContent='Hãy viết câu hỏi hoặc chọn một gợi ý.';return $('hq').focus()}navigator.clipboard?.writeText(t).catch(()=>{});setTimeout(()=>$('hd').close(),300)};
+const quenSao=()=>{daSao=false;$('hsao').textContent=TA('Sao chép câu hỏi','Copy the question')};
+$('hg').onclick=e=>{if(e.target.matches('button')){$('hq').value=e.target.textContent;cauHoi();quenSao()}};$('hq').oninput=()=>{cauHoi();quenSao()};$('hc').onclick=()=>$('hd').close();
+let daSao=false;
+async function saoChep(){const t=cauHoi();
+ if(!$('hq').value.trim()){$('hm').textContent=TA('Hãy viết câu hỏi hoặc chọn một gợi ý.','Please write a question or pick a suggestion.');$('hq').focus();return false}
+ try{await navigator.clipboard.writeText(t);daSao=true;$('hsao').textContent=TA('✓ Đã sao chép','✓ Copied');
+  $('hm').textContent=TA(`Đã sao chép ${t.length.toLocaleString('vi')} ký tự. Giờ bấm “Mở Claude” rồi dán vào ô chat.`,`Copied ${t.length.toLocaleString('en')} characters. Now press “Open Claude” and paste into the chat box.`);return true}
+ catch{$('hq').focus();$('hq').select();
+  daSao=true;$('hm').textContent=TA('Trình duyệt không cho sổ tự sao chép. Câu hỏi đã được bôi đen sẵn: bấm giữ rồi chọn Copy, sau đó bấm “Mở Claude” và dán.','Your browser blocked copying. The question is selected: copy it by hand, then press “Open Claude” and paste.');return false}}
+$('hsao').onclick=saoChep;
+$('ho').onclick=e=>{const t=cauHoi();
+ if(!$('hq').value.trim()){e.preventDefault();$('hm').textContent=TA('Hãy viết câu hỏi hoặc chọn một gợi ý.','Please write a question or pick a suggestion.');return $('hq').focus()}
+ if(!daSao){e.preventDefault();saoChep().then(ok=>{if(ok)$('hm').textContent=TA('Đã sao chép xong. Bấm “Mở Claude” lần nữa để sang Claude rồi dán vào ô chat.','Copied. Press “Open Claude” again, then paste into the chat box.')});return}
+ navigator.clipboard?.writeText(t).catch(()=>{});setTimeout(()=>$('hd').close(),300)};
 
 // Nhắc việc khi trang đang mở. Việc đã báo được nhớ trên từng máy
 $('etm').oninput=$('een').oninput=()=>$('etm').setCustomValidity('');
@@ -966,7 +1140,7 @@ const sig=(s,t)=>JSON.stringify([s,t.time,t.end||'',t.text,!!t.done,+t.rem||0]);
 const ends=(s,t)=>{if(t.end)return(t.end<t.time?shift(s,1):s)+'T'+t.end+':00';const d=new Date(at(s,t.time)+18e5);return iso(d)+'T'+p2(d.getHours())+':'+p2(d.getMinutes())+':00'};
 const body=(s,id,t)=>{const o={summary:(t.done?TA('Đã xong: ','Done: '):'')+t.text,startTime:s+'T'+t.time+':00',endTime:ends(s,t),timeZone:gtz(),description:TA('Từ Sổ ghi chú 2027. Mã: ','From the 2027 Notebook. Code: ')+id};
  return{summary:o.summary,description:o.description,start:{dateTime:o.startTime,timeZone:o.timeZone},end:{dateTime:o.endTime,timeZone:o.timeZone},reminders:{useDefault:false,overrides:t.done||t.rem<0?[]:[{method:'popup',minutes:+t.rem||0}]}}};
-function plan(){const T={},J=[];for(const s in S)for(const[id,t]of tasks(s))if(t.time)T[id]=[s,t];
+function plan(){const T={},J=[];for(const s in S)for(const[id,t]of tasks(s))if(t.time&&!t.nocal)T[id]=[s,t];
  for(const id in cal)if(!T[id])J.push({id,rec:cal[id]});
  for(const id in T){const[s,t]=T[id],rec=cal[id];if(rec?rec.sig!==sig(s,t):!t.done&&new Date(ends(s,t))>Date.now()&&(!t.rid||D(s)-Date.now()<120*864e5))J.push({id,s,t,rec})}
  return J}
@@ -998,7 +1172,7 @@ function fold(l){let o='',n=0;for(const c of l){const b=new TextEncoder().encode
 function ics(A){const u=new Date().toISOString().replace(/[-:]|\.\d+/g,''),f=(s,h)=>s.replace(/-/g,'')+'T'+h.replace(':','')+'00',q=Math.floor(Date.now()/1000);
  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//So ghi chu 2027//VI','CALSCALE:GREGORIAN','METHOD:PUBLISH',...A.flatMap(([s,id,t])=>['BEGIN:VEVENT','UID:'+id+'@so-ghi-chu-2027','SEQUENCE:'+q,'DTSTAMP:'+u,'DTSTART:'+f(s,t.time),...(t.end?['DTEND:'+f(t.end<t.time?shift(s,1):s,t.end)]:[]),'SUMMARY:'+z(t.text),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+z(t.text),`TRIGGER:${t.rem?'-':''}PT${+t.rem||0}M`,'END:VALARM','END:VEVENT']),'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'}
 $('rb').onclick=()=>{const a=upcoming(0).length,b=upcoming(1).length;$('i1').textContent=`Lưu lịch ngày ${vn(sel)} (${a} việc)`;$('i1').disabled=!a;$('i2').textContent=`Lưu lịch từ nay đến hết năm (${b} việc)`;$('i2').disabled=!b;
- $('in').textContent=b?'':'Chưa có việc nào sắp tới được đặt giờ.';$('rem').showModal()};
+ $('in').textContent=b?'':'Chưa có việc nào sắp tới được đặt giờ.';veTodo();$('rem').showModal()};
 const out=all=>()=>{saveAs(new Blob([ics(upcoming(all))],{type:'text/calendar'}),all?'so-2027-lich.ics':`so-2027-${sel}.ics`);$('in').textContent='Đã lưu. Mở tệp vừa lưu và chọn thêm vào Lịch.'};
 $('i1').onclick=out(0);$('i2').onclick=out(1);$('rc').onclick=()=>$('rem').close();$('try').onclick=()=>{wake();setTimeout(chime,150)};
 $('snd').onchange=()=>{try{localStorage.setItem('so2027-chuong',$('snd').checked?'1':'0')}catch{}};
@@ -1012,10 +1186,10 @@ $('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style=
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
-const BAN='30/12 19:11';
+const BAN='31/12 00:47';
 $('ver').textContent='Bản '+BAN;
 $('lg').onclick=()=>{const en=LANG!=='en';try{localStorage.setItem('so2027-lang',en?'en':'vi')}catch{}
- if(!en)return location.reload();batLang('en');veMood();$('lg').textContent='VI';$('lg').title='Switch to Vietnamese';draw();drawBoard?.();drawCN();drawBao()};
+ if(!en)return location.reload();batLang('en');veMood();drawVui();$('lg').textContent='VI';$('lg').title='Switch to Vietnamese';draw();drawBoard?.();drawCN();drawBao()};
 try{if(localStorage.getItem('so2027-lang')==='en'){batLang('en');$('lg').textContent='VI'}}catch{}
 $('dup').onclick=async()=>{$('dum').textContent='Đang kiểm tra…';try{for(const k of await caches.keys())await caches.delete(k);const r=await self.navigator.serviceWorker?.getRegistration();await r?.update();location.reload(true)}catch(e){$('dum').textContent='Không kiểm tra được: '+e.message}};
 $('db').onclick=()=>{$('dv').textContent='Bản của sổ bạn đang mở: '+BAN;$('dw').textContent=`Đang lưu trong Google Drive của ${So.user?.email||''}, thư mục "Sổ ghi chú 2027".`;dsay('');$('dt').showModal()};

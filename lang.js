@@ -4,7 +4,10 @@ const VI = {
 // Đầu sổ và điều hướng
 'Sổ ghi chú 2027':'2027 Notebook','Vision board':'Vision board','Báo khoa học':'Papers','Công nghệ':'Technologies',
 'Hỏi Claude':'Ask Claude','Dữ liệu':'Data','← Về sổ ngày':'← Back to the day','Bấm lần nữa để về sổ ngày':'Press again to go back to the day',
-'Các tháng':'Months','Hôm nay':'Today','Ngày trước':'Previous day','Ngày':'Day','chủ nhật':'Sunday','thứ bảy':'Saturday','thứ sáu':'Friday','thứ năm':'Thursday','thứ tư':'Wednesday','thứ ba':'Tuesday','thứ hai':'Monday','rất vui':'very happy','khá ổn':'quite good','bình thường':'ordinary','hơi buồn':'a bit low','rất nặng nề':'very heavy',
+'Các tháng':'Months','Hôm nay':'Today','Ngày trước':'Previous day',"Ngày":"Day",'Đưa việc này sang Google Calendar nữa (365 sự kiện mỗi năm)':'Also send this task to Google Calendar (365 events a year)','Việc đặt sẵn mỗi ngày':'A task set for every day','Hôm nay đừng bỏ lỡ':'Don’t miss this today','Gợi ý khác':'Another suggestion',
+'Hỏi Claude trend tuần này':'Ask Claude what is trending this week','Sao chép câu hỏi':'Copy the question','Tách vào các ô bên dưới':'Split into the boxes below',
+'Lưu vào sổ':'Save to the notebook','Xoá tóm tắt':'Delete summary','Tóm tắt bài báo':'Paper summary',
+'Dán nguyên câu trả lời của Claude vào đây rồi tách tự động':'Paste Claude’s whole answer here and split it automatically','chủ nhật':'Sunday','thứ bảy':'Saturday','thứ sáu':'Friday','thứ năm':'Thursday','thứ tư':'Wednesday','thứ ba':'Tuesday','thứ hai':'Monday','rất vui':'very happy','khá ổn':'quite good','bình thường':'ordinary','hơi buồn':'a bit low','rất nặng nề':'very heavy',
 'Hôm nay bạn thấy thế nào?':'How did today feel?','Thu chi trong ngày':'Money in and out today',
 'Thu':'In','Chi':'Out','Câu khác':'Another line','Thu hay chi':'In or out',
 'Số tiền, ví dụ 50k':'Amount, e.g. 50k','Ghi chú, ví dụ cà phê':'Note, e.g. coffee','Số tiền':'Amount',
@@ -108,7 +111,7 @@ const VI = {
 'Mỗi thứ hai sổ sẽ có sẵn việc này, bấm vào việc rồi chọn “Xem bài của tuần trước”.':'Every Monday this task is waiting in the notebook; tap it to see last week’s papers.',
 'Sổ có thể đặt sẵn việc “Đọc bài báo mới” vào 9:00 mỗi sáng thứ hai của năm 2027. Việc này nằm trong sổ như mọi việc khác: tick xong được, và Google Calendar nhắc bạn.':'The notebook can put a “Read new papers” task at 9:00 every Monday of 2027. It sits in the notebook like any other task: you tick it off, and Google Calendar reminds you.',
 // Bản đồ công nghệ
-'Bản đồ công nghệ drug delivery':'Drug delivery technology map','Sơ đồ':'Map','Cách xem':'View','Thêm công nghệ':'Add a technology',
+'Nano y học tiên tiến và dẫn thuốc trúng đích':'Advanced Nanomedicine and Targeted Drug Delivery','Bản đồ công nghệ drug delivery':'Drug delivery technology map','Sơ đồ':'Map','Cách xem':'View','Thêm công nghệ':'Add a technology',
 'Công nghệ mới':'New technology','Sửa công nghệ':'Edit technology','Tên công nghệ':'Technology name','Nhóm':'Group',
 'Ghi chú, ví dụ thuốc hoặc ưu nhược điểm':'Your note, for example a drug or a pro and con','Năm':'Year','Nguồn (liên kết hoặc DOI)':'Source (link or DOI)',
 'Mô tả ngắn':'Short description','Ưu điểm':'Strengths','Nhược điểm':'Weaknesses','Ứng dụng đến đâu':'How far it has got',
@@ -248,7 +251,7 @@ function ten(x){const k=String(x).trim();return (typeof TEN_EN!=='undefined'&&TE
 // Chạy trên màn hình
 let LANG='vi';
 // Những chỗ chứa chữ của người dùng thì không dịch
-const BO='#qtx,.nd,.txt,#note,#found,.bai h3,.bai .ab,[data-b],[data-bai] h3,#bcau,#hx span,textarea,input';
+const BO='#qtx,#vtx,.nd,.txt,#note,#found,.bai h3,.bai .ab,[data-b],[data-bai] h3,#bcau,#hx span,textarea,input';
 const ATT=['placeholder','title','aria-label'];
 // Chỉ dịch mỗi chỗ một lần: nếu không, một bản dịch chứa lại chữ gốc sẽ chạy vòng vô tận
 const DAXONG=new WeakMap();
