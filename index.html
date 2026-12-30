@@ -132,6 +132,14 @@ em{font-style:normal}
 #bgrid em{position:absolute;top:14px;right:14px;background:var(--red);color:var(--paper);font-weight:600;font-size:14px;padding:3px 10px;border-radius:20px;box-shadow:0 0 0 2px var(--paper)}
 #bgrid .cho{aspect-ratio:1;display:grid;place-items:center;background:var(--pink);border-radius:3px;font:16px/1.4 inherit;padding:12px;-webkit-line-clamp:none}
 #bgrid .over,.board.over{outline:3px dashed var(--red);outline-offset:3px}
+#cmap{display:grid;gap:16px}#csum{font-weight:600}
+.nhanh{background:var(--paper);border:1.5px solid var(--line);border-left:8px solid var(--cover);border-radius:12px;padding:12px 14px}
+.nhanh h3{margin:0 0 8px;font-size:17px;display:flex;gap:8px;align-items:center}.nhanh h3 b{font-weight:500;font-size:14px;color:var(--soft)}
+.nhanh .o{display:flex;flex-wrap:wrap;gap:8px}
+.o button{background:var(--faint);border:1.5px solid var(--line);border-radius:999px;font-size:15px;padding:0 14px;text-align:left;max-width:100%;overflow-wrap:anywhere}
+.o button:hover{background:var(--pink)}.o .them{border-style:dashed;color:var(--soft)}.o .mine{background:var(--cover);color:#fff;border-color:var(--cover)}.o .mine:hover{filter:brightness(1.15);background:var(--cover)}
+.o i{font-style:normal;opacity:.7;font-size:13px;margin-left:6px}
+@media(min-width:900px){#cmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #blist{display:grid;gap:14px}#bsts{font-weight:600;min-height:24px}
 .bai{background:var(--paper);border:1.5px solid var(--line);border-left:6px solid var(--cover);border-radius:10px;padding:14px 16px}
 .bai.doc{border-left-color:var(--soft);opacity:.75}.bai h3{margin:0 0 6px;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
@@ -148,7 +156,7 @@ em{font-style:normal}
 <div id="gate" hidden><div><h1>Sổ ghi chú 2027</h1><div id="gin" hidden><p>Ghi chú, việc cần làm và ảnh minh chứng được lưu trong Google Drive của bạn. Đăng nhập cùng một tài khoản trên điện thoại và máy tính để thấy chung một sổ.</p><p id="gerr" role="alert"></p><button class="main" id="glog">Đăng nhập bằng Google</button><p class="hint">Sổ chỉ thấy các tệp do chính nó tạo trong Drive, và dùng quyền lịch để đặt nhắc việc. Hãy cho phép cả hai. <a href="quyen-rieng-tu.html" style="color:inherit">Quyền riêng tư</a></p></div>
 <div id="gset" hidden><p><b>Còn một bước cài đặt.</b> Tạo Client ID trong Google Cloud với hai địa chỉ dưới đây, rồi điền mã đó vào tệp config.js.</p><p>Authorized JavaScript origins</p><code id="go"></code><p>Authorized redirect URIs</p><code id="gr"></code></div></div></div>
 <div class="wrap">
-<header><div><h1>Sổ ghi chú 2027</h1><p id="year"></p></div><div class="right"><div><div id="state" role="status">Đang mở sổ…</div><div id="cst" role="status"></div></div><button class="main" id="vb">Vision board</button><button class="main" id="nbao">Báo khoa học</button><button class="main" id="hoi">Hỏi Claude</button><button class="main" id="db">Dữ liệu</button></div></header>
+<header><div><h1>Sổ ghi chú 2027</h1><p id="year"></p></div><div class="right"><div><div id="state" role="status">Đang mở sổ…</div><div id="cst" role="status"></div></div><button class="main" id="vb">Vision board</button><button class="main" id="nbao">Báo khoa học</button><button class="main" id="ncn">Công nghệ</button><button class="main" id="hoi">Hỏi Claude</button><button class="main" id="db">Dữ liệu</button></div></header>
 <nav id="tabs" aria-label="Các tháng"></nav>
 <main class="book">
 <section class="left">
@@ -186,6 +194,16 @@ em{font-style:normal}
   <textarea id="btc" spellcheck="false" style="min-height:180px;font-size:14px"></textarea>
   <div class="row"><button type="button" id="btcm">Khôi phục danh sách mặc định</button><button class="main" type="button" id="btcs">Lưu cài đặt</button></div><p class="hint" id="bsm" role="status"></p></details>
 </main>
+<main class="board" id="cn" hidden>
+ <div class="bar"><h2>Bản đồ công nghệ drug delivery</h2><button class="main" id="cnew">Thêm công nghệ</button><button id="choi">Hỏi Claude còn thiếu gì</button><p id="csum"></p></div>
+ <p class="hint">Danh sách khởi đầu do Claude soạn, có thể thiếu hoặc chưa chuẩn. Chạm vào một ô để sửa, xoá hoặc ghi thêm. Mỗi khi gặp công nghệ mới, hãy thêm vào để bản đồ rộng dần.</p>
+ <div id="cmap"></div></main>
+<dialog id="cdlg" aria-labelledby="cdh"><form method="dialog" id="cf"><h2 id="cdh">Công nghệ</h2>
+ <label for="cten">Tên công nghệ</label><input id="cten" maxlength="120" required>
+ <label for="cnhom">Nhóm</label><input id="cnhom" list="cnl" maxlength="80" required><datalist id="cnl"></datalist>
+ <label for="cmo">Ghi chú, ví dụ thuốc hoặc ưu nhược điểm</label><textarea id="cmo" maxlength="600"></textarea>
+ <div class="two"><div><label for="cnam">Năm</label><input id="cnam" inputmode="numeric" maxlength="9"></div><div><label for="cng">Nguồn (liên kết hoặc DOI)</label><input id="cng" maxlength="300"></div></div>
+ <div class="row"><button type="button" class="del" id="cxoa">Xoá</button><span><button type="button" id="chuy">Huỷ</button> <button class="main">Lưu</button></span></div></form></dialog>
 <input id="bpick" type="file" accept="image/*" multiple hidden>
 <dialog id="bdlg" aria-labelledby="bdh"><form method="dialog" id="bf"><h2 id="bdh"></h2><img id="bimg" alt=""><label for="btxt" id="blb"></label><textarea id="btxt" maxlength="300"></textarea>
 <label for="bmang">Lĩnh vực</label><select id="bmang"></select><div id="bmw" style="margin-top:12px"><label>Màu thẻ</label><div class="mau" id="bmau"></div></div>
@@ -430,14 +448,14 @@ setInterval(()=>{if(draw.t!==today()){draw.t=today();draw()}else if(sel===today(
 
 // Vision board: mỗi thẻ là một bản ghi board/<mã>; câu của năm là board/cau
 let B={},onBoard=false,page='so',drag='',loc='',bE=null;
-const TEN={bang:'Vision board',bao:'Báo khoa học'},BAM={bang:'vb',bao:'nbao'},HASH={bang:'vision-board',bao:'bao-khoa-hoc'};
+const TEN={bang:'Vision board',bao:'Báo khoa học',cn:'Công nghệ'},BAM={bang:'vb',bao:'nbao',cn:'ncn'},HASH={bang:'vision-board',bao:'bao-khoa-hoc',cn:'cong-nghe'};
 const cards=()=>Object.entries(B).filter(([k,v])=>k!=='cau'&&v&&v.at).sort((a,b)=>(a[1].o-b[1].o)||(a[0]<b[0]?-1:1));
 const putCard=(id,v)=>{B={...B,[id]:v};drawBoard();return db?.doc('board/'+id).set(v).catch(()=>toast('Chưa lưu được thẻ này vào máy. Hãy thử lại.'))};
 const last=()=>Math.max(0,...cards().map(x=>x[1].o||0))+1;
 function showPage(p){if(page===p)return;page=p;onBoard=p==='bang';
  document.querySelector('.book').hidden=$('tabs').hidden=p!=='so';
  for(const k in TEN){$(k==='bang'?'board':k).hidden=p!==k;$(BAM[k]).setAttribute('aria-pressed',p===k);$(BAM[k]).title=p===k?'Bấm lần nữa để về sổ ngày':''}
- if(p==='bang')drawBoard();if(p==='bao'){drawBao();if(!baoDone&&!baoBusy)layBao()}scrollTo(0,0)}
+ if(p==='bang')drawBoard();if(p==='cn')drawCN();if(p==='bao'){drawBao();if(!baoDone&&!baoBusy)layBao()}scrollTo(0,0)}
 const showBoard=on=>showPage(on?'bang':'so');
 for(const k in TEN)$(BAM[k]).onclick=()=>{if(page===k)return go(sel);showPage(k);try{history.replaceState(null,'','#'+HASH[k])}catch{}};
 function drawBoard(){if(!onBoard)return;const C=cards(),has=MANG.filter(m=>C.some(x=>x[1].mang===m));if(loc&&!has.includes(loc))loc='';
@@ -507,7 +525,7 @@ function drawBao(){if(page!=='bao')return;$('bnhac').checked=!!BAO.nhac;$('bngay
   <h3>${esc(x.t)}</h3><p class="tg">${esc(tacGia(x.ag))}</p>
   <p class="tap">${esc(x.tc||'(không rõ tạp chí)')}${IF?` <span class="if">IF ${IF}</span>`:''} · ${esc(String(x.ng).slice(0,10))}${x.oa?'<span class="oa">Toàn văn miễn phí</span>':''}</p>
   ${x.ab?`<details><summary>Abstract</summary><p class="ab">${esc(x.ab)}</p></details>`:'<p class="ab">Bài này không có abstract công khai.</p>'}
-  <div class="row"><button class="main" data-bq="${esc(x.id)}">Hỏi Claude về bài này</button>
+  <div class="row"><button class="main" data-bq="${esc(x.id)}">Hỏi Claude về bài này</button><button data-bn="${esc(x.id)}">Thêm vào bản đồ công nghệ</button>
   ${x.tv?`<a href="${esc(x.tv)}" target="_blank" rel="noopener noreferrer">Toàn văn miễn phí</a>`:''}
   ${x.pmcid?`<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/${esc(x.pmcid)}/" target="_blank" rel="noopener noreferrer">Bài và hình trên PMC</a>`:''}
   ${x.doi?`<a href="https://doi.org/${esc(x.doi)}" target="_blank" rel="noopener noreferrer">Bản của tạp chí (DOI)</a>`:''}
@@ -540,8 +558,48 @@ $('bnhac').onchange=async()=>{const on=$('bnhac').checked;
    await luuBao({nhac:true,ev},'Đã đặt nhắc 9:00 sáng thứ hai hằng tuần trong Google Calendar.')}
   else{if(BAO.ev)await So.calDel(BAO.ev);await luuBao({nhac:false},'Đã bỏ nhắc hằng tuần.')}}
  catch{$('bnhac').checked=!on;$('bsm').textContent='Chưa đặt được nhắc việc. Kiểm tra mạng rồi thử lại.'}};
-$('bao').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.bq)hoiBai([b.dataset.bq]);else if(b&&'bf'in b.dataset){baoFil=b.dataset.bf;drawBao()}});
+$('bao').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.bq)hoiBai([b.dataset.bq]);else if(b?.dataset.bn){const x=baoL.find(y=>y.id===b.dataset.bn);showPage('cn');moCN('',{mo:'Từ bài: '+x.t,nguon:x.doi?'https://doi.org/'+x.doi:x.tv||''})}else if(b&&'bf'in b.dataset){baoFil=b.dataset.bf;drawBao()}});
 $('bao').addEventListener('change',e=>{const id=e.target.dataset.br;if(!id)return;const k='b'+hashId(id);baoR={...baoR,[k]:e.target.checked||null};db?.doc('bao/'+k).set(e.target.checked?{d:1,at:Date.now()}:null).catch(()=>{});drawBao()});
+
+// Bản đồ công nghệ: danh sách khởi đầu nằm trong mã, chỉ phần người dùng sửa mới lưu vào Drive
+const CN0=[['Hạt nano lipid',['Liposome','Liposome gắn PEG (stealth)','LNP – hạt nano lipid cho mRNA','Hạt lipid rắn (SLN)','Chất mang lipid cấu trúc nano (NLC)','Niosome','Ethosome và transfersome','Túi ngoại bào và exosome','Nhũ tương nano']],
+['Hạt nano polymer',['Hạt nano PLGA','Micelle polymer','Dendrimer','Nanogel','Polymersome','Liên hợp polymer–thuốc (PEG hoá)','Hạt nano chitosan','Nanocapsule','Hạt nano albumin (nab)']],
+['Vật liệu vô cơ',['Silica xốp trung bình (MSN)','Hạt nano vàng','Oxit sắt từ','Khung cơ kim (MOF)','Ống nano carbon và graphene','Chấm lượng tử','Calcium phosphate','Hydroxyapatit']],
+['Nhắm đích sinh học',['Liên hợp kháng thể–thuốc (ADC)','Liên hợp peptide–thuốc','Aptamer','Phối tử nhắm đích (folate, transferrin, RGD)','Nguỵ trang màng tế bào','Vector virus (AAV, lentivirus)','Vi khuẩn và phage mang thuốc','Lồng protein (ferritin)','Liên hợp GalNAc cho siRNA']],
+['Cấy ghép và tại chỗ',['Hydrogel tiêm','Gel tạo tại chỗ (in situ)','Que cấy giải phóng kéo dài','Vi cầu PLGA tiêm bắp','Stent phủ thuốc','Bóng nong phủ thuốc','Màng và wafer đặt tại khối u','Bơm truyền cấy ghép']],
+['Qua da và niêm mạc',['Miếng dán qua da','Kim siêu nhỏ tan được','Kim siêu nhỏ rỗng và phủ thuốc','Điện di thuốc (iontophoresis)','Siêu âm dẫn thuốc (sonophoresis)','Xịt mũi','Ngậm dưới lưỡi và niêm mạc miệng','Đặt trực tràng, âm đạo','Nhỏ và cấy ghép tại mắt']],
+['Đường uống',['Viên giải phóng kéo dài','Bao tan trong ruột','Bơm thẩm thấu (OROS)','Hệ tự nhũ hoá (SEDDS, SNEDDS)','Phân tán rắn','Chất tăng hấp thu peptide (SNAC)','Hệ lưu giữ dạ dày','Phức hợp cyclodextrin','Viên in 3D']],
+['Đường hô hấp',['Bình xịt định liều (MDI)','Bột hít (DPI)','Máy khí dung','Hạt nano hít','Liposome hít']],
+['Đáp ứng kích thích',['Nhạy pH','Nhạy nhiệt','Nhạy enzyme','Nhạy oxy hoá khử (GSH)','Nhạy ánh sáng','Siêu âm hội tụ và vi bọt','Dẫn hướng bằng từ trường','Tiền thuốc hoạt hoá tại đích','Giải phóng theo nhịp sinh học']],
+['Đang lên',['Robot siêu nhỏ','Chip cấy điều khiển liều','Thiết bị vi lỏng bào chế','Dẫn thuốc qua hàng rào máu não bằng siêu âm','Chỉnh sửa gen ex vivo rồi truyền lại','Công thức do AI thiết kế']]];
+let CN={},cE=null;
+const cnSeed=()=>CN0.flatMap(([nhom,L])=>L.map(ten=>({id:'s'+hashId(nhom+'|'+ten),ten,nhom,goc:1})));
+function cnAll(){const out=[];for(const x of cnSeed()){const o=CN[x.id];if(o===null||o===undefined&&false)continue;out.push(o?{...x,...o,id:x.id}:x)}
+ for(const id in CN){const o=CN[id];if(!o||id.startsWith('s'))continue;out.push({...o,id})}
+ return out.filter(x=>x&&x.ten&&!x.bo)}
+function drawCN(){if(page!=='cn')return;const L=cnAll(),G=[];
+ for(const[n]of CN0)if(L.some(x=>x.nhom===n))G.push(n);
+ for(const x of L)if(!G.includes(x.nhom))G.push(x.nhom);
+ $('csum').textContent=`${L.length} công nghệ trong ${G.length} nhóm`;
+ $('cnl').innerHTML=G.map(n=>`<option value="${esc(n)}">`).join('');
+ put($('cmap'),G.map(n=>{const X=L.filter(y=>y.nhom===n).sort((a,b)=>(a.goc?0:1)-(b.goc?0:1)||(a.at||0)-(b.at||0));
+  return`<section class="nhanh"><h3>${esc(n)} <b>${X.length}</b></h3><div class="o">${X.map(y=>`<button data-k="${esc(y.id)}" data-cn="${esc(y.id)}" class="${y.goc?'':'mine'}" title="${esc([y.mo,y.nam,y.nguon].filter(Boolean).join(' · ')||'Chạm để ghi thêm')}">${esc(y.ten)}${y.nam?`<i>${esc(y.nam)}</i>`:''}${y.mo?'<i>•</i>':''}</button>`).join('')}<button class="them" data-cadd="${esc(n)}">+ Thêm vào nhóm này</button></div></section>`}).join(''))}
+function moCN(id,pre){const x=id?cnAll().find(y=>y.id===id):null;cE={id,goc:!!x?.goc};
+ $('cdh').textContent=id?'Sửa công nghệ':'Công nghệ mới';$('cten').value=x?.ten||pre?.ten||'';$('cnhom').value=x?.nhom||pre?.nhom||'';$('cmo').value=x?.mo||pre?.mo||'';$('cnam').value=x?.nam||'';$('cng').value=x?.nguon||pre?.nguon||'';
+ $('cxoa').hidden=!id;$('cdlg').showModal();if(!id)$('cten').focus()}
+const luuCN=(id,v)=>{CN={...CN,[id]:v};drawCN();return db?.doc('cn/'+id).set(v).catch(()=>toast('Chưa lưu được vào Drive. Hãy thử lại.'))};
+$('cf').onsubmit=e=>{const ten=$('cten').value.trim(),nhom=$('cnhom').value.trim();if(!ten||!nhom){e.preventDefault();return $(ten?'cnhom':'cten').focus()}
+ const id=cE.id||'c'+uid(),cu=cE.id?cnAll().find(y=>y.id===cE.id):null;
+ luuCN(id,{ten,nhom,mo:$('cmo').value.trim(),nam:$('cnam').value.trim(),nguon:$('cng').value.trim(),at:cu?.at||Date.now(),...(cE.goc?{goc:1}:{})})};
+$('cxoa').onclick=()=>{const{id,goc}=cE,cu=CN[id];$('cdlg').close();luuCN(id,goc?{bo:1}:null);toast('Đã bỏ khỏi bản đồ.',()=>luuCN(id,cu??null))};
+$('chuy').onclick=()=>$('cdlg').close();$('cnew').onclick=()=>moCN('');
+$('cmap').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cn)moCN(b.dataset.cn);else if(b.dataset.cadd)moCN('',{nhom:b.dataset.cadd})};
+$('choi').onclick=()=>{const L=cnAll();moHoi(null,`Tôi là nhà nghiên cứu drug delivery. Dưới đây là bản đồ công nghệ drug delivery tôi đang có, gồm ${L.length} mục.
+Hãy cho biết: bản đồ này còn thiếu công nghệ nào đáng kể (nhất là những hướng mới vài năm gần đây), mục nào tôi phân nhóm chưa hợp lý, và mục nào đã lỗi thời. Với mỗi công nghệ bạn đề xuất thêm, ghi: tên, nhóm nên xếp vào, một câu mô tả, năm xuất hiện và một nguồn tham khảo cụ thể.
+${YEU}
+
+${CN0.map(([n])=>n+': '+L.filter(x=>x.nhom===n).map(x=>x.ten).join(', ')).join('\n')}
+${L.filter(x=>!CN0.some(c=>c[0]===x.nhom)).map(x=>x.nhom+': '+x.ten).join('\n')}`)};
 
 // Hỏi Claude: chỉ soạn sẵn câu hỏi rồi mở claude.ai. Sổ không giữ khoá nào và không tự gửi gì đi
 const GOI={ngay:['Sắp xếp giúp tôi những việc này cho hợp lý','Chia việc lớn nhất thành các bước nhỏ','Nhận xét ngày của tôi và gợi ý cho ngày mai'],bang:['Biến các mục tiêu này thành kế hoạch từng tháng','Tôi nên bắt đầu từ mục tiêu nào?','Gợi ý việc nhỏ mỗi ngày để đạt các mục tiêu này']};
@@ -681,6 +739,7 @@ const idle=()=>!document.querySelector('dialog[open]')&&!$('new').value&&!Object
  So.status(x=>{So.dirty=x.dirty;need=!x.valid&&x.online;
   msg=!x.online?(x.dirty?'Đã lưu trên máy, sẽ gửi khi có mạng':'Đang không có mạng'):!x.valid?(x.dirty?'Đã lưu trên máy. Đăng nhập để gửi lên Drive.':'Phiên Google đã hết hạn.')
    :x.err&&x.err!=='needs_reauth'?'Đã lưu trên máy, chưa gửi lên Drive: '+(why[x.err]||'có lỗi, sẽ tự thử lại')+'.':x.dirty?'Đang gửi lên Google Drive…':!x.pulled?'Đang mở sổ…':'Đã lưu vào Google Drive';if(So.error&&need)msg=So.error;state()});
+ db.collection('cn').onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();CN=n;drawCN()});
  db.doc('settings/bao').onSnapshot(d=>{const v=d.exists&&d.data();if(v&&typeof v==='object'){BAO={...BAO,...v};drawBao()}});
  db.collection('bao').onSnapshot(q=>{const n={};for(const d of q.docs)if(d.data())n[d.id]=1;baoR=n;drawBao()});
  db.doc('settings/claude').onSnapshot(d=>{const x=d.exists&&d.data()?.pj;pj=/^[\w-]{8,80}$/.test(x)?x:''});
