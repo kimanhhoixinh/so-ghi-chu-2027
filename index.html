@@ -106,7 +106,7 @@ dialog textarea{min-height:96px;margin:4px 0 12px}
 #show img,#show video{display:block;max-width:100%;max-height:66dvh;margin:auto}
 a.main{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;text-decoration:none}
 .del{color:var(--red);font-weight:600}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#22143f;color:#fff;border-radius:10px;padding:8px 16px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);z-index:5}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#22143f;color:#fff;border-radius:10px;padding:8px 16px;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);z-index:5;pointer-events:none}#toast button{pointer-events:auto}
 #toast button{color:#ffb9c8;font-weight:600;flex:none}#toast button:hover{background:#432a72}
 @media(max-width:820px){
 .wrap{padding-inline:10px}.book{grid-template-columns:minmax(0,1fr);border-width:6px}
@@ -139,7 +139,9 @@ em{font-style:normal}
 .ve{background:var(--ink);color:var(--paper);border:0;border-radius:999px;font-weight:600;padding:0 16px}
 .zoom{position:absolute;right:10px;top:10px;z-index:2;display:flex;gap:6px;flex-direction:column}
 .zoom button{background:var(--paper);border:1.5px solid var(--line);min-height:40px;font-weight:700;border-radius:8px;font-size:15px}
-#gv h3{font-size:16px;margin:14px 0 4px}#gv ul{margin:0;padding-left:20px}#gv li,#gv p{margin:2px 0}
+#gv h3,#tv h3{font-size:16px;margin:14px 0 4px}#gv ul,#tv ul{margin:0;padding-left:20px}#gv li,#gv p,#tv li,#tv p{margin:2px 0}
+#tv .nho{color:var(--mute);font-size:14px}
+#tv a{color:var(--ink)}
 #gv .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#gv .ch button{background:var(--faint);border:1.5px solid var(--line);border-radius:999px;font-size:14px;padding:0 12px;min-height:38px}
 #cmap{display:grid;gap:16px}#csum{font-weight:600}
 .nhanh{background:var(--paper);border:1.5px solid var(--line);border-left:8px solid var(--cover);border-radius:12px;padding:12px 14px}
@@ -161,7 +163,8 @@ em{font-style:normal}
 #bdlg img{display:block;max-width:100%;max-height:24dvh;margin:0 auto 12px}#bdlg textarea{min-height:76px}.mau{display:flex;gap:8px;margin:6px 0 12px}.mau button{width:44px;padding:0;border:2px solid var(--line)}.mau [aria-pressed=true]{outline:3px solid var(--red);outline-offset:2px}
 @media(max-width:600px){#bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#bgrid span{font-size:18px}.right{flex-wrap:wrap}.right>:not(button){flex-basis:100%}.bar p{margin:0;width:100%}}
 .right{display:flex;gap:8px;align-items:center}.right [aria-pressed=true]{background:var(--red)}.right [aria-pressed=true]:hover{background:var(--red);filter:brightness(1.1)}
-</style><script src="config.js"></script><script src="zip.js"></script><script src="google.js"></script></head><body>
+</style><script src="config.js"></script><script src="zip.js"></script>
+<script src="cn.js"></script><script src="google.js"></script></head><body>
 <div id="gate" hidden><div><h1>Sổ ghi chú 2027</h1><div id="gin" hidden><p>Ghi chú, việc cần làm và ảnh minh chứng được lưu trong Google Drive của bạn. Đăng nhập cùng một tài khoản trên điện thoại và máy tính để thấy chung một sổ.</p><p id="gerr" role="alert"></p><button class="main" id="glog">Đăng nhập bằng Google</button><p class="hint">Sổ chỉ thấy các tệp do chính nó tạo trong Drive, và dùng quyền lịch để đặt nhắc việc. Hãy cho phép cả hai. <a href="quyen-rieng-tu.html" style="color:inherit">Quyền riêng tư</a></p></div>
 <div id="gset" hidden><p><b>Còn một bước cài đặt.</b> Tạo Client ID trong Google Cloud với hai địa chỉ dưới đây, rồi điền mã đó vào tệp config.js.</p><p>Authorized JavaScript origins</p><code id="go"></code><p>Authorized redirect URIs</p><code id="gr"></code></div></div></div>
 <div class="wrap">
@@ -215,11 +218,18 @@ em{font-style:normal}
  <label for="gud">Ứng dụng đến đâu</label><textarea id="gud" maxlength="600"></textarea>
  <div class="row"><button type="button" id="ghuy">Huỷ</button><button class="main">Lưu</button></div></form>
  <div class="row" id="gnut"><span><button id="gsua">Sửa phần này</button><button id="gthem">Thêm công nghệ</button></span><span><button id="ghoi">Hỏi Claude</button><button id="gdong">Đóng</button></span></div></dialog>
+<dialog id="tdlg" aria-labelledby="tdh"><h2 id="tdh"></h2><p id="tdn" class="hint"></p><div id="tv"></div>
+ <div class="row" id="tnut"><span><button id="tsua">Sửa</button><button class="del" id="txoa">Xoá khỏi bản đồ</button></span><span><button id="thoi">Hỏi Claude</button><button id="tdong">Đóng</button></span></div></dialog>
 <dialog id="cdlg" aria-labelledby="cdh"><form method="dialog" id="cf"><h2 id="cdh">Công nghệ</h2>
  <label for="cten">Tên công nghệ</label><input id="cten" maxlength="120" required>
  <label for="cnhom">Nhóm</label><input id="cnhom" list="cnl" maxlength="80" required><datalist id="cnl"></datalist>
  <label for="cmo">Ghi chú, ví dụ thuốc hoặc ưu nhược điểm</label><textarea id="cmo" maxlength="600"></textarea>
  <div class="two"><div><label for="cnam">Năm</label><input id="cnam" inputmode="numeric" maxlength="9"></div><div><label for="cng">Nguồn (liên kết hoặc DOI)</label><input id="cng" maxlength="300"></div></div>
+ <details id="cmore"><summary>Sửa phần mô tả, ưu, nhược, ứng dụng</summary>
+ <label for="cd">Mô tả ngắn</label><textarea id="cd" maxlength="600"></textarea>
+ <label for="cuu">Ưu điểm (mỗi dòng một ý)</label><textarea id="cuu" maxlength="800"></textarea>
+ <label for="cnh">Nhược điểm (mỗi dòng một ý)</label><textarea id="cnh" maxlength="800"></textarea>
+ <label for="cud">Ứng dụng đến đâu</label><textarea id="cud" maxlength="600"></textarea></details>
  <div class="row"><button type="button" class="del" id="cxoa">Xoá</button><span><button type="button" id="chuy">Huỷ</button> <button class="main">Lưu</button></span></div></form></dialog>
 <input id="bpick" type="file" accept="image/*" multiple hidden>
 <dialog id="bdlg" aria-labelledby="bdh"><form method="dialog" id="bf"><h2 id="bdh"></h2><img id="bimg" alt=""><label for="btxt" id="blb"></label><textarea id="btxt" maxlength="300"></textarea>
@@ -395,7 +405,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.m){const t=today();go(t.startsWith('2027-'+p2(d.m))?t:`2027-${p2(d.m)}-01`)}
  else if(d.v){mode=d.v;try{localStorage.setItem('so2027-xem',mode)}catch{}draw()}
  else if('up'in d)ask(d.up);
- else if(d.e)moViec(d.e,S[sel].tasks[d.e])
+ else if(d.e){const t=S[sel].tasks[d.e];if(t?.bao&&!b.closest('.tick')){baoTuan=tuanCua(sel);showPage('bao');try{history.replaceState(null,'','#'+HASH.bao)}catch{}}else moViec(d.e,t)}
  else if(d.f){const o=d.t?S[sel].tasks[d.t]:S[sel],f=o.files[d.f],u='https://drive.google.com/file/d/'+encodeURIComponent(d.f)+'/view';V={s:sel,t:d.t,id:d.f,f,u};$('vh').textContent=f.name;$('show').textContent='';
   if(isImg(f)||/^video\//.test(f.type)&&f.size<3e7){const x=document.createElement(isImg(f)?'img':'video');So.url(d.f).then(u=>x.src=u,()=>{$('show').textContent='Chưa tải được tệp. Kiểm tra mạng rồi thử lại.'});if(isImg(f))x.alt=f.name;else{x.controls=true;x.playsInline=true}$('show').append(x)}
   else $('show').textContent=`Tệp ${f.name.split('.').pop().toUpperCase()}, ${f.size>1e6?(f.size/1048576).toFixed(1).replace('.',',')+' MB':Math.ceil(f.size/1024)+' KB'}`;
@@ -581,12 +591,14 @@ async function luuBao(o,msg){BAO={...BAO,...o};drawBao();try{await db.doc('setti
 // Đặt việc đọc báo vào sổ: một chuỗi việc lặp hằng tuần, giống mọi việc khác
 const RID_BAO='r-bao-khoa-hoc';
 const chuoiBao=()=>Object.keys(S).flatMap(s=>Object.entries(S[s].tasks||{}).filter(([,t])=>t&&t.rid===RID_BAO).map(([id])=>[s,id]));
+function datLichBao(){const d=D(today());d.setDate(d.getDate()+((8-d.getDay())%7||7));const dau=ok(iso(d))?iso(d):'2027-01-04',L=lanRa(dau,'w','2027-12-31');
+ patchN(L.map(x=>[x,{tasks:{['bao'+hashId(x)]:{...mk('Đọc bài báo mới về drug delivery','09:00','09:30'),rem:0,bao:1,rid:RID_BAO,rep:'w|2027-12-31'}}}]));drawBao();return L.length}
+function tuDatLich(){if(!ready||BAO.tulap||chuoiBao().length)return;const n=datLichBao();luuBao({tulap:1});
+ toast(`Đã đặt sẵn ${n} việc đọc báo, 9:00 mỗi sáng thứ hai.`,()=>{const co=chuoiBao();patchN(co.map(([a,b])=>[a,{tasks:{[b]:null}}]));drawBao()})}
 $('blich').onclick=()=>{const co=chuoiBao();
  if(co.length){const cu=co.map(([a,b])=>[a,S[a].tasks[b]]);patchN(co.map(([a,b])=>[a,{tasks:{[b]:null}}]));drawBao();
   return toast(`Đã bỏ ${co.length} việc đọc báo.`,()=>{patchN(co.map(([a,b],i)=>[a,{tasks:{[b]:cu[i][1]}}]));drawBao()})}
- const d=D(today());d.setDate(d.getDate()+((8-d.getDay())%7||7));const dau=ok(iso(d))?iso(d):'2027-01-04',L=lanRa(dau,'w','2027-12-31');
- patchN(L.map(x=>[x,{tasks:{['bao'+hashId(x)]:{...mk('Đọc bài báo mới về drug delivery','09:00','09:30'),rem:0,bao:1,rid:RID_BAO,rep:'w|2027-12-31'}}}]));
- drawBao();toast(`Đã đặt ${L.length} việc, mỗi sáng thứ hai lúc 9:00.`)};
+ const n=datLichBao();luuBao({tulap:1});toast(`Đã đặt ${n} việc, mỗi sáng thứ hai lúc 9:00.`)};
 $('bao').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.id==='bhoi3')hoiTuan();else if(b?.dataset.bq)hoiBai([b.dataset.bq]);else if(b?.dataset.bn){const x=baoL().find(y=>y.id===b.dataset.bn);showPage('cn');moCN('',{mo:'Từ bài: '+x.t,nguon:x.doi?'https://doi.org/'+x.doi:x.tv||''})}else if(b&&'bf'in b.dataset){baoFil=b.dataset.bf;drawBao()}});
 $('bao').addEventListener('change',e=>{const id=e.target.dataset.br;if(!id)return;const k='b'+hashId(id);baoR={...baoR,[k]:e.target.checked||null};db?.doc('bao/'+k).set(e.target.checked?{d:1,at:Date.now()}:null).catch(()=>{});drawBao()});
 
@@ -613,6 +625,9 @@ const GRP0={'Hạt nano lipid':{mo:'Túi hoặc hạt làm từ lipid, mang đư
 'Đang lên':{mo:'Các hướng còn mới: robot siêu nhỏ, chip cấy điều khiển liều, vi lỏng, in 3D và công thức do AI thiết kế.',uu:'Mở ra điều khiển liều từ xa và cá thể hoá\nSản xuất linh hoạt theo lô nhỏ\nKết hợp được với dữ liệu và mô hình tính toán',nhuoc:'Bằng chứng lâm sàng còn rất ít\nQuy định quản lý chưa rõ ràng\nChi phí và độ phức tạp cao',ud:'Chủ yếu trong phòng thí nghiệm và vài thử nghiệm nhỏ. Viên in 3D Spritam là thuốc in 3D đầu tiên được FDA duyệt.'}};
 const LK0=[['Liposome','Liposome gắn PEG (stealth)'],['Liposome gắn PEG (stealth)','LNP – hạt nano lipid cho mRNA'],['Hạt nano PLGA','Vi cầu PLGA tiêm bắp'],['Liên hợp kháng thể–thuốc (ADC)','Liên hợp peptide–thuốc'],['Liposome','Nhạy nhiệt'],['Hạt nano PLGA','Nhạy pH'],['Oxit sắt từ','Dẫn hướng bằng từ trường'],['Hạt nano vàng','Nhạy ánh sáng'],['Liposome hít','Liposome'],['Kim siêu nhỏ tan được','Miếng dán qua da'],['Hydrogel tiêm','Gel tạo tại chỗ (in situ)'],['Micelle polymer','Phân tán rắn'],['LNP – hạt nano lipid cho mRNA','Vector virus (AAV, lentivirus)'],['Liên hợp GalNAc cho siRNA','Liên hợp kháng thể–thuốc (ADC)'],['Siêu âm hội tụ và vi bọt','Dẫn thuốc qua hàng rào máu não bằng siêu âm'],['Phức hợp cyclodextrin','Hệ tự nhũ hoá (SEDDS, SNEDDS)']];
 const gid=n=>'g'+hashId(n),gInfo=n=>({...(GRP0[n]||{mo:'',uu:'',nhuoc:'',ud:''}),...(CN[gid(n)]||{})});
+const tInfo=x=>{const[mo,uu,nhuoc,ud]=String((typeof TT0!=='undefined'&&TT0[x.ten])||'|||').split('|');
+ return{mo:x.d??mo,uu:x.uu??uu.split(';').join('\n'),nhuoc:x.nhuoc??nhuoc.split(';').join('\n'),ud:x.ud??ud,soan:typeof TT0!=='undefined'&&!!TT0[x.ten],sua:x.d!==undefined||x.uu!==undefined||x.nhuoc!==undefined||x.ud!==undefined}};
+const dong=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
 let CN={},cE=null,cXem='so',gN='';try{cXem=localStorage.getItem('so2027-cn')||cXem}catch{}
 const cnSeed=()=>CN0.flatMap(([nhom,L])=>L.map(ten=>({id:'s'+hashId(nhom+'|'+ten),ten,nhom,goc:1})));
 function cnAll(){const out=[];for(const x of cnSeed()){const o=CN[x.id];if(o===null||o===undefined&&false)continue;out.push(o?{...x,...o,id:x.id}:x)}
@@ -638,20 +653,44 @@ function drawCN(){if(page!=='cn')return;const L=cnAll(),G=nhomList(L);
  for(const b of document.querySelectorAll('.seg [data-cv]'))b.setAttribute('aria-pressed',b.dataset.cv===cXem);
  $('cwrap').hidden=cXem!=='so';$('cmap').hidden=cXem==='so';if(cXem==='so')veSvg();
  $('csum').textContent=`${L.length} công nghệ trong ${G.length} nhóm`;
- if($('gdlg').open&&gN)moNhom(gN);
+ if($('gdlg').open&&gN&&$('gf').hidden)moNhom(gN);
  $('cnl').innerHTML=G.map(n=>`<option value="${esc(n)}">`).join('');
  put($('cmap'),G.map(n=>{const X=L.filter(y=>y.nhom===n).sort((a,b)=>(a.goc?0:1)-(b.goc?0:1)||(a.at||0)-(b.at||0));
   return`<section class="nhanh"><h3><button data-gr="${esc(n)}" style="padding:0 6px;font:inherit">${esc(n)}</button> <b>${X.length}</b></h3><div class="o">${X.map(y=>`<button data-k="${esc(y.id)}" data-cn="${esc(y.id)}" class="${y.goc?'':'mine'}" title="${esc([y.mo,y.nam,y.nguon].filter(Boolean).join(' · ')||'Chạm để ghi thêm')}">${esc(y.ten)}${y.nam?`<i>${esc(y.nam)}</i>`:''}${y.mo?'<i>•</i>':''}</button>`).join('')}<button class="them" data-cadd="${esc(n)}">+ Thêm vào nhóm này</button></div></section>`}).join(''))}
-function moCN(id,pre){const x=id?cnAll().find(y=>y.id===id):null;cE={id,goc:!!x?.goc};
+function moCN(id,pre){const x=id?cnAll().find(y=>y.id===id):null;if(x&&!pre)return moTech(x);moSua(id,pre)}
+let tX=null;
+function moTech(x){tX=x;const g=tInfo(x);
+ $('tdh').textContent=x.ten;$('tdn').textContent=x.nhom+' · '+(g.sua?'bạn đã sửa phần này':g.soan?'nội dung do Claude soạn, hãy tự kiểm':'bạn tự thêm');
+ put($('tv'),(g.mo?`<p>${esc(g.mo)}</p>`:'<p class="hint">Chưa có mô tả. Bấm “Sửa” để viết.</p>')
+  +(dong(g.uu).length?`<h3>Ưu điểm</h3><ul>${dong(g.uu).map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:'')
+  +(dong(g.nhuoc).length?`<h3>Nhược điểm</h3><ul>${dong(g.nhuoc).map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:'')
+  +(g.ud?`<h3>Ứng dụng đến đâu</h3><p>${esc(g.ud)}</p>`:'')
+  +(x.mo?`<h3>Ghi chú của bạn</h3><p>${esc(x.mo)}</p>`:'')
+  +((x.nam||x.nguon)?`<p class="nho">${x.nam?'Năm '+esc(x.nam):''}${x.nam&&x.nguon?' · ':''}${x.nguon?(/^https?:/.test(x.nguon)?`<a href="${esc(x.nguon)}" target="_blank" rel="noopener noreferrer">Nguồn</a>`:esc(x.nguon)):''}</p>`:''));
+ if(!$('tdlg').open)$('tdlg').showModal()}
+$('tdong').onclick=()=>$('tdlg').close();
+$('tsua').onclick=()=>{const x=tX;$('tdlg').close();moSua(x.id)};
+$('txoa').onclick=()=>{const{id,goc}=tX,cu=CN[id];$('tdlg').close();luuCN(id,goc?{bo:1}:null);toast('Đã bỏ khỏi bản đồ.',()=>luuCN(id,cu??null))};
+$('thoi').onclick=()=>{const x=tX,g=tInfo(x);$('tdlg').close();
+ moHoi(null,`Tôi là nhà nghiên cứu drug delivery. Hãy kiểm lại và bổ sung phần tổng hợp về công nghệ "${x.ten}" (nhóm ${x.nhom}) dưới đây.
+Cho biết: chỗ nào sai hoặc đã cũ; cơ chế cốt lõi nói gọn; những sản phẩm đã được phê duyệt hoặc thử nghiệm lâm sàng đáng chú ý và năm; hướng cải tiến đang được theo đuổi. Kèm nguồn cụ thể cho mỗi ý.
+${YEU}
+
+Mô tả: ${g.mo}
+Ưu điểm: ${dong(g.uu).join('; ')}
+Nhược điểm: ${dong(g.nhuoc).join('; ')}
+Ứng dụng: ${g.ud}${x.mo?'\nGhi chú của tôi: '+x.mo:''}`)};
+function moSua(id,pre){const x=id?cnAll().find(y=>y.id===id):null,g=tInfo(x||{ten:pre?.ten||''});cE={id,goc:!!x?.goc};
+ $('cd').value=g.mo||'';$('cuu').value=g.uu||'';$('cnh').value=g.nhuoc||'';$('cud').value=g.ud||'';$('cmore').open=false;
  $('cdh').textContent=id?'Sửa công nghệ':'Công nghệ mới';$('cten').value=x?.ten||pre?.ten||'';$('cnhom').value=x?.nhom||pre?.nhom||'';$('cmo').value=x?.mo||pre?.mo||'';$('cnam').value=x?.nam||'';$('cng').value=x?.nguon||pre?.nguon||'';
  $('cxoa').hidden=!id;$('cdlg').showModal();if(!id)$('cten').focus()}
-const luuCN=(id,v)=>{CN={...CN,[id]:v};drawCN();return db?.doc('cn/'+id).set(v).catch(()=>toast('Chưa lưu được vào Drive. Hãy thử lại.'))};
+const luuCN=(id,v)=>{CN={...CN,[id]:v};drawCN();if($('tdlg').open&&tX&&tX.id===id&&v)moTech(cnAll().find(y=>y.id===id)||tX);return db?.doc('cn/'+id).set(v).catch(()=>toast('Chưa lưu được vào Drive. Hãy thử lại.'))};
 $('cf').onsubmit=e=>{const ten=$('cten').value.trim(),nhom=$('cnhom').value.trim();if(!ten||!nhom){e.preventDefault();return $(ten?'cnhom':'cten').focus()}
  const id=cE.id||'c'+uid(),cu=cE.id?cnAll().find(y=>y.id===cE.id):null;
- luuCN(id,{ten,nhom,mo:$('cmo').value.trim(),nam:$('cnam').value.trim(),nguon:$('cng').value.trim(),at:cu?.at||Date.now(),...(cE.goc?{goc:1}:{})})};
+ luuCN(id,{ten,nhom,mo:$('cmo').value.trim(),nam:$('cnam').value.trim(),nguon:$('cng').value.trim(),d:$('cd').value.trim(),uu:$('cuu').value.trim(),nhuoc:$('cnh').value.trim(),ud:$('cud').value.trim(),at:cu?.at||Date.now(),...(cE.goc?{goc:1}:{})});
+ if($('tdlg').open||tX&&tX.id===id)setTimeout(()=>moTech(cnAll().find(y=>y.id===id)),0)};
 $('cxoa').onclick=()=>{const{id,goc}=cE,cu=CN[id];$('cdlg').close();luuCN(id,goc?{bo:1}:null);toast('Đã bỏ khỏi bản đồ.',()=>luuCN(id,cu??null))};
 $('chuy').onclick=()=>$('cdlg').close();
-const dong=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
 function moNhom(n){gN=n;const g=gInfo(n),L=cnAll().filter(x=>x.nhom===n),ri=CN[gid(n)]||GRP0[n];
  $('gdh').textContent=n;$('gdn').textContent=`${L.length} công nghệ · ${CN[gid(n)]?'bạn đã sửa phần này':GRP0[n]?'nội dung do Claude soạn, hãy tự kiểm':'nhóm bạn tự thêm'}`;
  put($('gv'),(g.mo?`<p>${esc(g.mo)}</p>`:'<p class="hint">Chưa có mô tả. Bấm “Sửa phần này” để viết.</p>')
@@ -663,7 +702,7 @@ function moNhom(n){gN=n;const g=gInfo(n),L=cnAll().filter(x=>x.nhom===n),ri=CN[g
 $('gsua').onclick=()=>{const g=gInfo(gN);$('gmo').value=g.mo||'';$('guu').value=g.uu||'';$('gnh').value=g.nhuoc||'';$('gud').value=g.ud||'';$('gf').hidden=false;$('gnut').hidden=true;$('gmo').focus()};
 $('ghuy').onclick=()=>{$('gf').hidden=true;$('gnut').hidden=false};
 $('gf').onsubmit=e=>{e.preventDefault();luuCN(gid(gN),{loai:'nhom',mo:$('gmo').value.trim(),uu:$('guu').value.trim(),nhuoc:$('gnh').value.trim(),ud:$('gud').value.trim(),at:Date.now()});moNhom(gN)};
-$('gthem').onclick=()=>{$('gdlg').close();moCN('',{nhom:gN})};$('gdong').onclick=()=>$('gdlg').close();
+$('gthem').onclick=()=>{$('gdlg').close();moSua('',{nhom:gN})};$('gdong').onclick=()=>$('gdlg').close();
 $('gdlg').addEventListener('close',()=>{gN=''});
 $('gv').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.cn){$('gdlg').close();moCN(b.dataset.cn)}};
 $('ghoi').onclick=()=>{const g=gInfo(gN),L=cnAll().filter(x=>x.nhom===gN);$('gdlg').close();
@@ -691,8 +730,8 @@ $('cz1').onclick=()=>zoom(.75);$('cz2').onclick=()=>zoom(1/.75);$('cz0').onclick
   if(!keo0&&g&&e.type==='pointerup'){if(g.dataset.gr)moNhom(g.dataset.gr);else if(g.dataset.cn)moCN(g.dataset.cn)}keo0=0};
  sv.addEventListener('pointerup',het);sv.addEventListener('pointercancel',het);
  sv.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=toa(e);zoom(e.deltaY>0?1.12:1/1.12,x,y)},{passive:false});
- sv.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.nut');if(g){e.preventDefault();g.dataset.gr?moNhom(g.dataset.gr):moCN(g.dataset.cn)}});}$('cnew').onclick=()=>moCN('');
-$('cmap').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cn)moCN(b.dataset.cn);else if(b.dataset.cadd)moCN('',{nhom:b.dataset.cadd});else if(b.dataset.gr)moNhom(b.dataset.gr)};
+ sv.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.nut');if(g){e.preventDefault();g.dataset.gr?moNhom(g.dataset.gr):moCN(g.dataset.cn)}});}$('cnew').onclick=()=>moSua('');
+$('cmap').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cn)moCN(b.dataset.cn);else if(b.dataset.cadd)moSua('',{nhom:b.dataset.cadd});else if(b.dataset.gr)moNhom(b.dataset.gr)};
 $('choi').onclick=()=>{const L=cnAll();moHoi(null,`Tôi là nhà nghiên cứu drug delivery. Dưới đây là bản đồ công nghệ drug delivery tôi đang có, gồm ${L.length} mục.
 Hãy cho biết: bản đồ này còn thiếu công nghệ nào đáng kể (nhất là những hướng mới vài năm gần đây), mục nào tôi phân nhóm chưa hợp lý, và mục nào đã lỗi thời. Với mỗi công nghệ bạn đề xuất thêm, ghi: tên, nhóm nên xếp vào, một câu mô tả, năm xuất hiện và một nguồn tham khảo cụ thể.
 ${YEU}
@@ -797,7 +836,7 @@ $('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style=
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
-const BAN='30/12 14:45';
+const BAN='30/12 15:22';
 $('ver').textContent='Bản '+BAN;
 $('dup').onclick=async()=>{$('dum').textContent='Đang kiểm tra…';try{for(const k of await caches.keys())await caches.delete(k);const r=await self.navigator.serviceWorker?.getRegistration();await r?.update();location.reload(true)}catch(e){$('dum').textContent='Không kiểm tra được: '+e.message}};
 $('db').onclick=()=>{$('dv').textContent='Bản của sổ bạn đang mở: '+BAN;$('dw').textContent=`Đang lưu trong Google Drive của ${So.user?.email||''}, thư mục "Sổ ghi chú 2027".`;dsay('');$('dt').showModal()};
@@ -847,7 +886,7 @@ const idle=()=>!document.querySelector('dialog[open]')&&!$('new').value&&!Object
  db.collection('board').onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();B=n;drawBoard()});
  db.collection('days').onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();
   for(const x of[sending,P])for(const s in x)n[s]=merge(n[s]||{},x[s]);S=n;
-  if(!q.metadata.fromCache&&!ready){ready=true;drawBoard();$('note').disabled=false;$('note').placeholder='Hôm nay thế nào?';flush()}
+  if(!q.metadata.fromCache&&!ready){ready=true;drawBoard();$('note').disabled=false;$('note').placeholder='Hôm nay thế nào?';flush();setTimeout(tuDatLich,1200)}
   state();draw();if(!q.metadata.fromCache&&!gBusy)gsync()});
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();

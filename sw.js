@@ -1,5 +1,5 @@
 // Giữ sẵn khung của app trên máy để mở được cả khi mất mạng. Có mạng thì luôn lấy bản mới.
-const NAME = 'so2027-khung-2', SHELL = ['./', 'config.js', 'google.js', 'zip.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
+const NAME = 'so2027-khung-2', SHELL = ['./', 'config.js', 'google.js', 'zip.js', 'cn.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(NAME).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== NAME) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener('fetch', e => {
