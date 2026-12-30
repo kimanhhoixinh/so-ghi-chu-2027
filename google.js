@@ -79,10 +79,10 @@ const So = (() => {
   }
 
   function view() {
-    const V = { days: {}, cal: {}, settings: {}, board: {} }, dead = k => { const r = regs.get(k); return r && r[0] === null ? r[1] : 0; };
+    const V = { days: {}, cal: {}, settings: {}, board: {}, bao: {} }, dead = k => { const r = regs.get(k); return r && r[0] === null ? r[1] : 0; };
     for (const [k, [v, t]] of regs) {
       const p = k.split('/');
-      if (p[0] === 'cal' || p[0] === 'settings' || p[0] === 'board') { if (v !== null) V[p[0]][p[1]] = v; continue; }
+      if (p[0] === 'cal' || p[0] === 'settings' || p[0] === 'board' || p[0] === 'bao') { if (v !== null) V[p[0]][p[1]] = v; continue; }
       if (p[0] !== 'days') continue;
       const d = V.days[p[1]] ||= {};
       if (p[2] === 'tasks') {

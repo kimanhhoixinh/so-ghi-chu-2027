@@ -132,15 +132,23 @@ em{font-style:normal}
 #bgrid em{position:absolute;top:14px;right:14px;background:var(--red);color:var(--paper);font-weight:600;font-size:14px;padding:3px 10px;border-radius:20px;box-shadow:0 0 0 2px var(--paper)}
 #bgrid .cho{aspect-ratio:1;display:grid;place-items:center;background:var(--pink);border-radius:3px;font:16px/1.4 inherit;padding:12px;-webkit-line-clamp:none}
 #bgrid .over,.board.over{outline:3px dashed var(--red);outline-offset:3px}
+#blist{display:grid;gap:14px}#bsts{font-weight:600;min-height:24px}
+.bai{background:var(--paper);border:1.5px solid var(--line);border-left:6px solid var(--cover);border-radius:10px;padding:14px 16px}
+.bai.doc{border-left-color:var(--soft);opacity:.75}.bai h3{margin:0 0 6px;font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.bai .tg{font-size:14px;color:var(--soft);margin:0 0 6px;overflow-wrap:anywhere}.bai .tap{font-size:15px;font-weight:600;margin:0 0 8px}.bai .if{color:var(--red)}
+.bai .oa{background:var(--pink);color:var(--ink);font-size:13px;font-weight:600;padding:2px 8px;border-radius:20px;margin-left:6px;white-space:nowrap}
+.bai details{margin:8px 0}.bai summary{font-weight:600;font-size:15px;min-height:40px;align-content:center;cursor:pointer}.bai .ab{white-space:pre-wrap;font-size:15px;margin:0 0 8px;overflow-wrap:anywhere}
+.bai .row{flex-wrap:wrap;justify-content:flex-start;gap:6px}.bai a{color:var(--red);font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px}
+.bai .chk{font-weight:400;font-size:14px}#bset{margin-top:24px}#bset summary{min-height:44px;align-content:center;cursor:pointer;font-weight:600}#bset .row{margin-top:12px}
 #bno{max-width:620px;margin:12px auto 28px;text-align:center}#bno h2{font:30px/1.2 var(--hand)}#bno p{margin:8px 0;background:var(--paper)}
 #bdlg img{display:block;max-width:100%;max-height:24dvh;margin:0 auto 12px}#bdlg textarea{min-height:76px}.mau{display:flex;gap:8px;margin:6px 0 12px}.mau button{width:44px;padding:0;border:2px solid var(--line)}.mau [aria-pressed=true]{outline:3px solid var(--red);outline-offset:2px}
 @media(max-width:600px){#bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#bgrid span{font-size:18px}.right{flex-wrap:wrap}.right>:not(button){flex-basis:100%}.bar p{margin:0;width:100%}}
-.right{display:flex;gap:8px;align-items:center}
+.right{display:flex;gap:8px;align-items:center}.right [aria-pressed=true]{background:var(--red)}.right [aria-pressed=true]:hover{background:var(--red);filter:brightness(1.1)}
 </style><script src="config.js"></script><script src="zip.js"></script><script src="google.js"></script></head><body>
 <div id="gate" hidden><div><h1>Sổ ghi chú 2027</h1><div id="gin" hidden><p>Ghi chú, việc cần làm và ảnh minh chứng được lưu trong Google Drive của bạn. Đăng nhập cùng một tài khoản trên điện thoại và máy tính để thấy chung một sổ.</p><p id="gerr" role="alert"></p><button class="main" id="glog">Đăng nhập bằng Google</button><p class="hint">Sổ chỉ thấy các tệp do chính nó tạo trong Drive, và dùng quyền lịch để đặt nhắc việc. Hãy cho phép cả hai. <a href="quyen-rieng-tu.html" style="color:inherit">Quyền riêng tư</a></p></div>
 <div id="gset" hidden><p><b>Còn một bước cài đặt.</b> Tạo Client ID trong Google Cloud với hai địa chỉ dưới đây, rồi điền mã đó vào tệp config.js.</p><p>Authorized JavaScript origins</p><code id="go"></code><p>Authorized redirect URIs</p><code id="gr"></code></div></div></div>
 <div class="wrap">
-<header><div><h1>Sổ ghi chú 2027</h1><p id="year"></p></div><div class="right"><div><div id="state" role="status">Đang mở sổ…</div><div id="cst" role="status"></div></div><button class="main" id="vb">Vision board</button><button class="main" id="hoi">Hỏi Claude</button><button class="main" id="db">Dữ liệu</button></div></header>
+<header><div><h1>Sổ ghi chú 2027</h1><p id="year"></p></div><div class="right"><div><div id="state" role="status">Đang mở sổ…</div><div id="cst" role="status"></div></div><button class="main" id="vb">Vision board</button><button class="main" id="nbao">Báo khoa học</button><button class="main" id="hoi">Hỏi Claude</button><button class="main" id="db">Dữ liệu</button></div></header>
 <nav id="tabs" aria-label="Các tháng"></nav>
 <main class="book">
 <section class="left">
@@ -168,6 +176,16 @@ em{font-style:normal}
 <label class="chk"><input type="checkbox" id="hk"><span id="hkl"></span></label><div id="hx"></div>
 <p class="hint" id="hm" role="status"></p>
 <details id="hpd"><summary id="hps"></summary><form id="hpf"><label for="hp">Liên kết project trên Claude</label><input id="hp" inputmode="url" autocomplete="off" placeholder="https://claude.ai/project/…"><p class="hint" id="hpm">Mở project trên claude.ai rồi sao chép địa chỉ trang. Để trống nếu muốn mở cuộc trò chuyện thường.</p><button class="main">Lưu liên kết</button></form></details><div class="row"><button type="button" id="hc">Đóng</button><a class="main" id="ho" target="_blank" rel="noopener noreferrer">Mở Claude</a></div></dialog>
+<main class="board" id="bao" hidden>
+ <div class="bar"><h2>Bài báo mới về drug delivery</h2><button class="main" id="bcap">Cập nhật ngay</button><button id="bhoi2">Hỏi Claude về các bài đã chọn</button></div>
+ <p id="bsts" role="status"></p><div class="chips" id="bfil"></div><div id="blist"></div>
+ <details id="bset"><summary>Nguồn, tạp chí và nhắc việc</summary>
+  <label class="chk"><input type="checkbox" id="bnhac">Nhắc đọc báo 9:00 sáng thứ hai hằng tuần (qua Google Calendar)</label>
+  <label for="bngay">Lấy bài đăng trong</label><select id="bngay"><option value="7">7 ngày qua</option><option value="14">14 ngày qua</option><option value="30">30 ngày qua</option><option value="90">90 ngày qua</option></select>
+  <label for="btc">Danh sách tạp chí</label><p class="hint">Mỗi dòng một tạp chí: <b>Tên | IF | c</b>. Ghi <b>c</b> cho tạp chí chuyên ngành (lấy mọi bài), <b>g</b> cho tạp chí chung (chỉ lấy bài có từ khoá drug delivery). Số IF là theo JCR 2024 trong hiểu biết của Claude, có thể sai hoặc đã cũ: bạn nên tự kiểm trên JCR của trường và sửa lại.</p>
+  <textarea id="btc" spellcheck="false" style="min-height:180px;font-size:14px"></textarea>
+  <div class="row"><button type="button" id="btcm">Khôi phục danh sách mặc định</button><button class="main" type="button" id="btcs">Lưu cài đặt</button></div><p class="hint" id="bsm" role="status"></p></details>
+</main>
 <input id="bpick" type="file" accept="image/*" multiple hidden>
 <dialog id="bdlg" aria-labelledby="bdh"><form method="dialog" id="bf"><h2 id="bdh"></h2><img id="bimg" alt=""><label for="btxt" id="blb"></label><textarea id="btxt" maxlength="300"></textarea>
 <label for="bmang">Lĩnh vực</label><select id="bmang"></select><div id="bmw" style="margin-top:12px"><label>Màu thẻ</label><div class="mau" id="bmau"></div></div>
@@ -279,7 +297,7 @@ function drawDay(){const l=lunar(sel),T=tasks(sel);
  $('empty').hidden=mode!=='ds'||!!T.length||!ready;
  put($('dfs'),thumbs(S[sel],''));
  const n=$('note'),v=S[sel]?.note||'';if((n.dataset.d!==sel||document.activeElement!==n)&&n.value!==v)n.value=v;n.dataset.d=sel}
-function go(s,keepHash){if(!ok(s))return;showBoard(false);const old=sel;sel=s;draw();if(!keepHash)try{history.replaceState(null,'','#'+s)}catch{}
+function go(s,keepHash){if(!ok(s))return;showPage('so');const old=sel;sel=s;draw();if(!keepHash)try{history.replaceState(null,'','#'+s)}catch{}
  if(old.slice(0,7)!==s.slice(0,7)||go.first!==1){go.first=1;const b=$('tabs').querySelector('[aria-current=true]');$('tabs').scrollLeft=b.offsetLeft-$('tabs').offsetLeft-$('tabs').clientWidth/2+b.offsetWidth/2}}
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 function find(){const q=plain($('q').value.trim());if(!q)return put($('found'),'');const r=[];
@@ -404,24 +422,30 @@ $('ex').onclick=()=>{const[s,id]=E,cu=S[s]?.tasks?.[id],caLoat=cu?.rid&&$('ersc'
 $('vx').onclick=()=>{const{s,t,id,f}=V,w=v=>patch(s,t?{tasks:{[t]:{files:{[id]:v}}}}:{files:{[id]:v}});$('view').close();w(null);toast('Đã xoá tệp.',()=>w(f),wipe([id]))};
 const saveAs=(b,n)=>{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
 $('vs').onclick=async()=>{const{f,id}=V;try{saveAs(await So.blob(id),f.name)}catch{$('view').close();toast('Chưa tải về được. Thử nút Mở trong Drive.')}};
-addEventListener('keydown',e=>{if(onBoard||e.target.closest('input,textarea,dialog')||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowLeft')go(shift(sel,-1));if(e.key==='ArrowRight')go(shift(sel,1))});
-addEventListener('hashchange',()=>location.hash==='#vision-board'?showBoard(true):go(location.hash.slice(1),1));
+addEventListener('keydown',e=>{if(page!=='so'||e.target.closest('input,textarea,dialog')||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowLeft')go(shift(sel,-1));if(e.key==='ArrowRight')go(shift(sel,1))});
+const trangHash=()=>Object.keys(HASH).find(k=>location.hash==='#'+HASH[k]);
+addEventListener('hashchange',()=>{const k=trangHash();k?showPage(k):go(location.hash.slice(1),1)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(P[sel])flush()}else draw()});
 setInterval(()=>{if(draw.t!==today()){draw.t=today();draw()}else if(sel===today()){drawDay()}},60000);
 
 // Vision board: mỗi thẻ là một bản ghi board/<mã>; câu của năm là board/cau
-let B={},onBoard=false,drag='',loc='',bE=null;
+let B={},onBoard=false,page='so',drag='',loc='',bE=null;
+const TEN={bang:'Vision board',bao:'Báo khoa học'},BAM={bang:'vb',bao:'nbao'},HASH={bang:'vision-board',bao:'bao-khoa-hoc'};
 const cards=()=>Object.entries(B).filter(([k,v])=>k!=='cau'&&v&&v.at).sort((a,b)=>(a[1].o-b[1].o)||(a[0]<b[0]?-1:1));
 const putCard=(id,v)=>{B={...B,[id]:v};drawBoard();return db?.doc('board/'+id).set(v).catch(()=>toast('Chưa lưu được thẻ này vào máy. Hãy thử lại.'))};
 const last=()=>Math.max(0,...cards().map(x=>x[1].o||0))+1;
-function showBoard(on){if(onBoard===on)return;onBoard=on;document.querySelector('.book').hidden=$('tabs').hidden=on;$('board').hidden=!on;$('vb').textContent=on?'Về sổ ngày':'Vision board';if(on)drawBoard();scrollTo(0,0)}
+function showPage(p){if(page===p)return;page=p;onBoard=p==='bang';
+ document.querySelector('.book').hidden=$('tabs').hidden=p!=='so';
+ for(const k in TEN){$(k==='bang'?'board':k).hidden=p!==k;$(BAM[k]).setAttribute('aria-pressed',p===k);$(BAM[k]).title=p===k?'Bấm lần nữa để về sổ ngày':''}
+ if(p==='bang')drawBoard();if(p==='bao'){drawBao();if(!baoDone&&!baoBusy)layBao()}scrollTo(0,0)}
+const showBoard=on=>showPage(on?'bang':'so');
+for(const k in TEN)$(BAM[k]).onclick=()=>{if(page===k)return go(sel);showPage(k);try{history.replaceState(null,'','#'+HASH[k])}catch{}};
 function drawBoard(){if(!onBoard)return;const C=cards(),has=MANG.filter(m=>C.some(x=>x[1].mang===m));if(loc&&!has.includes(loc))loc='';
  if(document.activeElement!==$('bcau')&&$('bcau').value!==(B.cau?.text||''))$('bcau').value=B.cau?.text||'';fit();
  put($('bchips'),has.length?['',...has].map(m=>`<button data-k="l${m}" data-loc="${m}" aria-pressed="${m===loc}">${m||'Tất cả'}</button>`).join(''):'');
  put($('bgrid'),C.filter(x=>!loc||x[1].mang===loc).map(([id,c])=>`<button data-k="${esc(id)}" data-b="${esc(id)}" draggable="true" class="${c.file?'':'chu m'+(+c.mau||0)}${c.to?' to':''}" aria-label="${esc((c.text||'Ảnh')+(c.done?', đã đạt được':''))}">${c.file?`<img data-src="${esc(c.file.id)}" alt="" draggable="false">`:''}${c.text?`<span>${esc(c.text)}</span>`:''}${c.done?'<em>Đã đạt được</em>':''}</button>`).join('')+(up.board?`<span class="cho">Đang tải lên ${up.board} ảnh…</span>`:''));
  $('bno').hidden=!ready||!!C.length||!!up.board;const n=C.filter(x=>x[1].done).length;$('bsum').textContent=C.length&&n?`Đã đạt được ${n} trên ${C.length}`:''}
 const fit=()=>{const t=$('bcau');t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};
-$('vb').onclick=()=>{if(onBoard)go(sel);else{showBoard(true);try{history.replaceState(null,'','#vision-board')}catch{}}};
 $('bcau').oninput=()=>{fit();clearTimeout($('bcau')._t);$('bcau')._t=setTimeout(cau,800)};$('bcau').onblur=cau;
 $('bcau').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.blur()}};
 function cau(){clearTimeout($('bcau')._t);const t=$('bcau').value.trim();if(t!==(B.cau?.text||''))putCard('cau',{text:t})}
@@ -447,6 +471,78 @@ const step=n=>()=>{const{id}=bE,V=cards().filter(x=>!loc||x[1].mang===loc).map(x
 $('bgrid').addEventListener('dragstart',e=>{drag=e.target.closest('[data-b]')?.dataset.b||'';e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','')});$('bgrid').addEventListener('dragend',()=>{drag='';mark(null)});
 $('board').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.b)openCard(b.dataset.b);else if(b&&'loc'in b.dataset){loc=b.dataset.loc;drawBoard()}});
 
+// Báo khoa học: lấy bài mới từ Europe PMC, không cần Claude và không cần khoá nào
+const TC0=[['Nature Reviews Drug Discovery',122,'g'],['Nature Reviews Materials',79,'g'],['Nature Nanotechnology',38,'g'],['Nature Materials',37,'g'],['Nature Biomedical Engineering',26,'g'],['Advanced Materials',27,'g'],['Bioactive Materials',18,'c'],['Advanced Functional Materials',18.5,'g'],['Angewandte Chemie International Edition',16,'g'],['ACS Nano',15.8,'c'],['Advanced Drug Delivery Reviews',15.2,'c'],['Nature Communications',14.7,'g'],['Acta Pharmaceutica Sinica B',14.7,'c'],['Journal of the American Chemical Society',14.4,'g'],['Chemical Engineering Journal',13.3,'g'],['Nano Today',13.2,'c'],['Small',13,'c'],['Biomaterials',12.8,'c'],['Theranostics',12.4,'c'],['Molecular Therapy',12.1,'c'],['Science Advances',11.7,'g'],['Carbohydrate Polymers',10.7,'g'],['Journal of Nanobiotechnology',10.6,'c'],['Journal of Controlled Release',10.5,'c'],['Advanced Healthcare Materials',10,'c'],['Asian Journal of Pharmaceutical Sciences',10,'c'],['Proceedings of the National Academy of Sciences',9.4,'g'],['Materials Today Bio',8.7,'c'],['Biomaterials Science',6.6,'c'],['Drug Discovery Today',6.5,'c'],['Drug Delivery and Translational Research',5.4,'c'],['International Journal of Pharmaceutics',5.3,'c'],['Expert Opinion on Drug Delivery',5,'c']];
+const KW='("drug delivery" OR "drug carrier" OR nanomedicine OR liposome OR "lipid nanoparticle" OR "controlled release" OR "targeted delivery")';
+const EPMC='https://www.ebi.ac.uk/europepmc/webservices/rest/search';
+let BAO={ngay:30},baoL=[],baoR={},baoBusy=false,baoDone=false;
+const tcList=()=>(BAO.tc&&BAO.tc.length?BAO.tc:TC0).filter(x=>Array.isArray(x)&&x[0]),tcIF=n=>{const x=tcList().find(y=>y[0].toLowerCase()===String(n||'').toLowerCase());return x?x[1]:null};
+const tcText=L=>L.map(x=>`${x[0]} | ${x[1]} | ${x[2]}`).join('\n');
+const tcParse=t=>t.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(x=>x[0]).map(x=>[x[0],+x[1]||0,x[2]==='g'?'g':'c']).slice(0,120);
+const qJ=L=>'('+L.map(x=>`JOURNAL:"${x[0].replace(/"/g,'')}"`).join(' OR ')+')';
+function baoQuery(){const L=tcList(),tu=iso(new Date(Date.now()-(+BAO.ngay||30)*864e5)),den=iso(new Date(Date.now()+864e5)),ng=`(FIRST_PDATE:[${tu} TO ${den}])`;
+ const c=L.filter(x=>x[2]==='c'),g=L.filter(x=>x[2]==='g'),Q=[];
+ if(c.length)Q.push(`${qJ(c)} AND ${ng}`);if(g.length)Q.push(`${qJ(g)} AND ${KW} AND ${ng}`);return Q}
+const tacGia=a=>{const L=String(a||'').split(',').map(x=>x.trim()).filter(Boolean);return L.length>6?L.slice(0,6).join(', ')+' và '+(L.length-6)+' tác giả khác':L.join(', ')};
+async function layBao(){if(baoBusy)return;baoBusy=true;$('bcap').disabled=true;$('bsts').textContent='Đang tìm bài mới…';
+ try{const Q=baoQuery();if(!Q.length)throw{own:'Danh sách tạp chí đang trống.'};const got=[];
+  for(const q of Q){const u=EPMC+'?'+new URLSearchParams({query:q,format:'json',pageSize:'100',resultType:'core',sort:'P_PDATE_D desc'});
+   const r=await fetch(u,{headers:{Accept:'application/json'}});if(!r.ok)throw{own:'Europe PMC trả lời lỗi '+r.status};
+   for(const x of (await r.json())?.resultList?.result||[])got.push(x)}
+  const seen=new Set();baoL=got.filter(x=>{const k=x.doi||x.pmid||x.id;if(!k||seen.has(k))return false;seen.add(k);return true})
+   .map(x=>{const oa=(x.fullTextUrlList?.fullTextUrl||[]).filter(u=>/Y/i.test(u.availabilityCode==='OA'?'Y':'')||/^(Free|Open)/i.test(u.availability||''));
+    return{id:String(x.doi||x.pmid||x.id),t:x.title||'(không có tên)',ag:x.authorString||'',tc:x.journalInfo?.journal?.title||x.journalTitle||'',
+     ng:x.firstPublicationDate||x.pubYear||'',ab:x.abstractText?String(x.abstractText).replace(/<[^>]+>/g,''):'',doi:x.doi||'',pmid:x.pmid||'',pmcid:x.pmcid||'',
+     oa:x.isOpenAccess==='Y',tv:oa[0]?.url||''}})
+   .sort((a,b)=>String(b.ng).localeCompare(String(a.ng))).slice(0,80);
+  baoDone=true;$('bsts').textContent=baoL.length?`Tìm thấy ${baoL.length} bài trong ${BAO.ngay||30} ngày qua.`:'Không có bài mới nào trong khoảng ngày này.';
+  try{await db.doc('settings/bao').set({...BAO,xem:Date.now()})}catch{}}
+ catch(e){baoDone=true;baoL=[];$('bsts').textContent=(e?.own||'Chưa lấy được danh sách bài.')+' Kiểm tra mạng rồi bấm Cập nhật lại, hoặc mở thẳng Europe PMC ở nút dưới.'}
+ baoBusy=false;$('bcap').disabled=false;drawBao()}
+const docR=id=>!!baoR['b'+hashId(id)],hashId=x=>{let h=0;for(const c of String(x))h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
+function drawBao(){if(page!=='bao')return;$('bnhac').checked=!!BAO.nhac;$('bngay').value=String(BAO.ngay||30);if(document.activeElement!==$('btc'))$('btc').value=tcText(tcList());
+ const moi=baoL.filter(x=>!docR(x.id)),L=baoFil==='doc'?baoL.filter(x=>docR(x.id)):baoFil==='moi'?moi:baoL;
+ put($('bfil'),baoL.length?[['','Tất cả ('+baoL.length+')'],['moi','Chưa đọc ('+moi.length+')'],['doc','Đã đọc ('+(baoL.length-moi.length)+')']].map(([k,t])=>`<button data-k="f${k}" data-bf="${k}" aria-pressed="${k===baoFil}">${t}</button>`).join(''):'');
+ put($('blist'),L.map(x=>{const IF=tcIF(x.tc),d=docR(x.id);return`<article class="bai${d?' doc':''}" data-bai="${esc(x.id)}">
+  <h3>${esc(x.t)}</h3><p class="tg">${esc(tacGia(x.ag))}</p>
+  <p class="tap">${esc(x.tc||'(không rõ tạp chí)')}${IF?` <span class="if">IF ${IF}</span>`:''} · ${esc(String(x.ng).slice(0,10))}${x.oa?'<span class="oa">Toàn văn miễn phí</span>':''}</p>
+  ${x.ab?`<details><summary>Abstract</summary><p class="ab">${esc(x.ab)}</p></details>`:'<p class="ab">Bài này không có abstract công khai.</p>'}
+  <div class="row"><button class="main" data-bq="${esc(x.id)}">Hỏi Claude về bài này</button>
+  ${x.tv?`<a href="${esc(x.tv)}" target="_blank" rel="noopener noreferrer">Toàn văn miễn phí</a>`:''}
+  ${x.pmcid?`<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/${esc(x.pmcid)}/" target="_blank" rel="noopener noreferrer">Bài và hình trên PMC</a>`:''}
+  ${x.doi?`<a href="https://doi.org/${esc(x.doi)}" target="_blank" rel="noopener noreferrer">Bản của tạp chí (DOI)</a>`:''}
+  ${x.pmid?`<a href="https://pubmed.ncbi.nlm.nih.gov/${esc(x.pmid)}/" target="_blank" rel="noopener noreferrer">PubMed</a>`:''}
+  <label class="chk"><input type="checkbox" data-br="${esc(x.id)}"${d?' checked':''}>Đã đọc</label>
+  <label class="chk"><input type="checkbox" data-bc="${esc(x.id)}">Chọn để hỏi chung</label></div></article>`}).join('')
+  ||(baoDone?`<p>Chưa có bài nào để hiện. <a href="https://europepmc.org/search?query=${encodeURIComponent(baoQuery()[0]||'')}" target="_blank" rel="noopener noreferrer">Mở Europe PMC để tự tìm</a></p>`:'<p>Bấm “Cập nhật ngay” để lấy các bài mới nhất.</p>'))}
+let baoFil='';
+const YEU=`Giới hạn bắt buộc: chỉ dùng thông tin có thật trong bài hoặc nguồn bạn chắc chắn. Nếu không mở được toàn văn, hãy nói rõ là chỉ dựa trên abstract. Nếu không tìm được thông tin nào, hãy nói là không tìm được, tuyệt đối không bịa số liệu. Nếu một đề xuất không có cơ sở, hãy nói "không có cơ sở để lựa chọn". Trả lời bằng tiếng Việt.`;
+const motBai=x=>[`Tên bài: ${x.t}`,`Tác giả: ${x.ag}`,`Tạp chí: ${x.tc}${tcIF(x.tc)?` (IF khoảng ${tcIF(x.tc)} theo JCR 2024, hãy tự kiểm lại)`:''}`,`Ngày xuất bản: ${String(x.ng).slice(0,10)}`,x.doi&&`DOI: https://doi.org/${x.doi}`,x.pmcid&&`Toàn văn miễn phí: https://www.ncbi.nlm.nih.gov/pmc/articles/${x.pmcid}/`,x.tv&&!x.pmcid&&`Toàn văn: ${x.tv}`,x.ab&&`Abstract: ${x.ab}`].filter(Boolean).join('\n');
+function hoiBai(ids){const L=baoL.filter(x=>ids.includes(x.id));if(!L.length)return toast('Hãy chọn ít nhất một bài.');
+ const mot=L.length===1,q=`Tôi là nhà nghiên cứu drug delivery, cần cập nhật nhanh và không bị lỗi thời, nhưng rất bận nên cần bạn tổng hợp giúp.
+Hãy đọc ${mot?'bài báo':`${L.length} bài báo`} dưới đây. Hãy mở toàn văn ở liên kết kèm theo; nếu không mở được, tìm bản khác của bài; nếu vẫn không được thì dùng abstract và nói rõ điều đó.
+Với mỗi bài, trình bày: tên bài, tác giả, tạp chí và impact factor, ngày xuất bản, tóm tắt abstract, công nghệ drug delivery được dùng, new finding, ưu và nhược điểm của phương pháp, các kết quả thử tác dụng (in vitro, in vivo, số liệu chính), và đề xuất của bạn để cải thiện kèm cơ sở cho đề xuất đó.
+${YEU}
+
+${L.map(motBai).join('\n\n---\n\n')}`;
+ moHoi(null,q)}
+$('bcap').onclick=layBao;$('bngay').onchange=()=>luuBao({ngay:+$('bngay').value});
+$('bhoi2').onclick=()=>hoiBai([...document.querySelectorAll('[data-bc]:checked')].map(x=>x.dataset.bc));
+$('btcm').onclick=()=>{$('btc').value=tcText(TC0);$('bsm').textContent='Đã điền lại danh sách mặc định. Bấm Lưu cài đặt để giữ.'};
+$('btcs').onclick=()=>luuBao({tc:tcParse($('btc').value),ngay:+$('bngay').value},'Đã lưu cài đặt.');
+async function luuBao(o,msg){BAO={...BAO,...o};drawBao();try{await db.doc('settings/bao').set(BAO);if(msg)$('bsm').textContent=msg}catch{$('bsm').textContent='Chưa lưu được cài đặt.'}}
+// Nhắc 9:00 sáng thứ hai: một sự kiện lặp hằng tuần trong Google Calendar
+$('bnhac').onchange=async()=>{const on=$('bnhac').checked;
+ if(!So.canCal&&on){$('bnhac').checked=false;return $('bsm').textContent='Cần có mạng và quyền lịch. Hãy thử lại sau giây lát.'}
+ try{if(on){const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));const s=iso(d);
+   const ev=await So.calPut('bao-khoa-hoc',BAO.ev,{summary:'Đọc bài báo mới về drug delivery',description:'Mở sổ rồi vào mục Báo khoa học: '+So.home,
+    start:{dateTime:s+'T09:00:00',timeZone:gtz()},end:{dateTime:s+'T09:30:00',timeZone:gtz()},recurrence:['RRULE:FREQ=WEEKLY;BYDAY=MO'],reminders:{useDefault:false,overrides:[{method:'popup',minutes:0}]}});
+   await luuBao({nhac:true,ev},'Đã đặt nhắc 9:00 sáng thứ hai hằng tuần trong Google Calendar.')}
+  else{if(BAO.ev)await So.calDel(BAO.ev);await luuBao({nhac:false},'Đã bỏ nhắc hằng tuần.')}}
+ catch{$('bnhac').checked=!on;$('bsm').textContent='Chưa đặt được nhắc việc. Kiểm tra mạng rồi thử lại.'}};
+$('bao').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.bq)hoiBai([b.dataset.bq]);else if(b&&'bf'in b.dataset){baoFil=b.dataset.bf;drawBao()}});
+$('bao').addEventListener('change',e=>{const id=e.target.dataset.br;if(!id)return;const k='b'+hashId(id);baoR={...baoR,[k]:e.target.checked||null};db?.doc('bao/'+k).set(e.target.checked?{d:1,at:Date.now()}:null).catch(()=>{});drawBao()});
+
 // Hỏi Claude: chỉ soạn sẵn câu hỏi rồi mở claude.ai. Sổ không giữ khoá nào và không tự gửi gì đi
 const GOI={ngay:['Sắp xếp giúp tôi những việc này cho hợp lý','Chia việc lớn nhất thành các bước nhỏ','Nhận xét ngày của tôi và gợi ý cho ngày mai'],bang:['Biến các mục tiêu này thành kế hoạch từng tháng','Tôi nên bắt đầu từ mục tiêu nào?','Gợi ý việc nhỏ mỗi ngày để đạt các mục tiêu này']};
 GOI.viec=['Chia việc này thành các bước nhỏ','Việc này nên bắt đầu từ đâu?','Ước lượng thời gian cần cho việc này'];
@@ -462,9 +558,9 @@ function cauHoi(){const C=[...$('hx').querySelectorAll('input')],L=kemL.filter((
  $('hk').checked=!!L.length&&L.length===C.length;$('hk').indeterminate=!!L.length&&L.length<C.length;$('hkl').textContent=C.length?`Gửi kèm ${L.length} trên ${C.length} mục`:onBoard?'Bảng chưa có chữ để gửi kèm':'Ngày này chưa ghi gì để gửi kèm';
  const t=[q,L.length&&kemT+'\n'+L.join('\n')].filter(Boolean).join('\n\n'),g='https://claude.ai/'+(pj?'project/'+pj:'new'),u=g+'?q='+encodeURIComponent(t),dai=u.length>7000;
  $('ho').href=dai?g:u;$('hm').textContent=pj?'Câu hỏi được sao chép sẵn. Khi project mở ra, nếu ô chat trống thì hãy dán vào.':dai?'Nội dung dài nên Claude sẽ mở trang trống. Hãy dán (câu hỏi đã được sao chép sẵn).':'Câu hỏi cũng được sao chép. Nếu Claude mở ra mà ô chat trống, hãy dán vào.';return t}
-function moHoi(id){kemL=kem();kemT=onBoard?'Vision board năm 2027 của tôi:':`Sổ của tôi ngày ${vn(sel)}/2027:`;$('hq').value='';$('hk').disabled=!kemL.length;
- $('hx').innerHTML=kemL.map(([i,t])=>`<label class="chk"><input type="checkbox"${!id||id===i?' checked':''}><span>${esc(t)}</span></label>`).join('');$('hx').hidden=!kemL.length;
- $('hg').innerHTML=GOI[id?'viec':onBoard?'bang':'ngay'].map(x=>`<button type="button">${x}</button>`).join('');$('hp').value=pj?'https://claude.ai/project/'+pj:'';vePj();cauHoi();$('hd').showModal();$('hx').querySelector('input:checked')?.scrollIntoView({block:'nearest'})}
+function moHoi(id,san){kemL=san?[]:kem();kemT=onBoard?'Vision board năm 2027 của tôi:':`Sổ của tôi ngày ${vn(sel)}/2027:`;$('hq').value=san||'';$('hk').disabled=!kemL.length;
+ $('hx').innerHTML=kemL.map(([i,t])=>`<label class="chk"><input type="checkbox"${!id||id===i?' checked':''}><span>${esc(t)}</span></label>`).join('');$('hx').hidden=!kemL.length;$('hq').style.minHeight=san?'160px':'';
+ $('hg').innerHTML=(san?[]:GOI[id?'viec':onBoard?'bang':'ngay']).map(x=>`<button type="button">${x}</button>`).join('');$('hp').value=pj?'https://claude.ai/project/'+pj:'';vePj();cauHoi();$('hd').showModal();$('hx').querySelector('input:checked')?.scrollIntoView({block:'nearest'})}
 $('hoi').onclick=()=>moHoi();$('ehoi').onclick=()=>moHoi(E[1]);$('hx').onchange=cauHoi;$('hk').onchange=()=>{for(const x of $('hx').querySelectorAll('input'))x.checked=$('hk').checked;cauHoi()};
 $('hg').onclick=e=>{if(e.target.matches('button')){$('hq').value=e.target.textContent;cauHoi()}};$('hq').oninput=cauHoi;$('hc').onclick=()=>$('hd').close();
 $('ho').onclick=e=>{const t=cauHoi();if(!$('hq').value.trim()){e.preventDefault();$('hm').textContent='Hãy viết câu hỏi hoặc chọn một gợi ý.';return $('hq').focus()}navigator.clipboard?.writeText(t).catch(()=>{});setTimeout(()=>$('hd').close(),300)};
@@ -541,7 +637,7 @@ $('new').oninput=$('nt').oninput=$('ne').oninput=hot;
 const MANG=['Bản thân','Sức khoẻ','Gia đình','Tình cảm','Học tập','Công việc','Tài chính','Du lịch','Sở thích'],MAU=['var(--paper)','#35208a','#c91f44','#ffd84d','#ffdde4'];
 $('bmang').innerHTML='<option value="">Không chọn</option>'+MANG.map(x=>`<option>${x}</option>`).join('');
 $('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style="background:${c}" aria-label="Màu ${['trắng','tím','đỏ','vàng','hồng'][i]}"></button>`).join('');
-{const st=location.hash==='#vision-board';go(ok(location.hash.slice(1))?location.hash.slice(1):sel,1);if(st)showBoard(true)}
+{const k=trangHash();go(ok(location.hash.slice(1))?location.hash.slice(1):sel,1);if(k)showPage(k)}
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
@@ -585,6 +681,8 @@ const idle=()=>!document.querySelector('dialog[open]')&&!$('new').value&&!Object
  So.status(x=>{So.dirty=x.dirty;need=!x.valid&&x.online;
   msg=!x.online?(x.dirty?'Đã lưu trên máy, sẽ gửi khi có mạng':'Đang không có mạng'):!x.valid?(x.dirty?'Đã lưu trên máy. Đăng nhập để gửi lên Drive.':'Phiên Google đã hết hạn.')
    :x.err&&x.err!=='needs_reauth'?'Đã lưu trên máy, chưa gửi lên Drive: '+(why[x.err]||'có lỗi, sẽ tự thử lại')+'.':x.dirty?'Đang gửi lên Google Drive…':!x.pulled?'Đang mở sổ…':'Đã lưu vào Google Drive';if(So.error&&need)msg=So.error;state()});
+ db.doc('settings/bao').onSnapshot(d=>{const v=d.exists&&d.data();if(v&&typeof v==='object'){BAO={...BAO,...v};drawBao()}});
+ db.collection('bao').onSnapshot(q=>{const n={};for(const d of q.docs)if(d.data())n[d.id]=1;baoR=n;drawBao()});
  db.doc('settings/claude').onSnapshot(d=>{const x=d.exists&&d.data()?.pj;pj=/^[\w-]{8,80}$/.test(x)?x:''});
  db.collection('board').onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();B=n;drawBoard()});
  db.collection('days').onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();
