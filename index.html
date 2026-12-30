@@ -136,6 +136,7 @@ em{font-style:normal}
 #csvg{display:block;width:100%;height:min(72dvh,760px);cursor:grab}#csvg.keo{cursor:grabbing}
 #csvg text{font:500 13px "Be Vietnam Pro",sans-serif;fill:var(--ink);pointer-events:none}#csvg .hb{font-weight:700;font-size:16px}
 #csvg .nut{cursor:pointer}#csvg .nut:hover circle{stroke-width:4}
+.ve{background:var(--ink);color:var(--paper);border:0;border-radius:999px;font-weight:600;padding:0 16px}
 .zoom{position:absolute;right:10px;top:10px;z-index:2;display:flex;gap:6px;flex-direction:column}
 .zoom button{background:var(--paper);border:1.5px solid var(--line);min-height:40px;font-weight:700;border-radius:8px;font-size:15px}
 #gv h3{font-size:16px;margin:14px 0 4px}#gv ul{margin:0;padding-left:20px}#gv li,#gv p{margin:2px 0}
@@ -185,7 +186,7 @@ em{font-style:normal}
  <p class="hint">Nhận mọi loại tệp: ảnh, video, PDF, Word, Excel. Tệp được cất trong Google Drive của bạn.</p><div id="dfs" class="fs"></div></div>
 </section></main>
 <main class="board" id="board" hidden><textarea id="bcau" rows="1" maxlength="200" aria-label="Câu của năm" placeholder="Viết câu của năm 2027…"></textarea>
-<div class="bar"><button class="main" id="banh">Thêm ảnh</button><button class="main" id="bchu">Thêm mục tiêu</button><p id="bsum"></p></div>
+<div class="bar"><button class="ve" data-ve>← Về sổ ngày</button><button class="main" id="banh">Thêm ảnh</button><button class="main" id="bchu">Thêm mục tiêu</button><p id="bsum"></p></div>
 <div class="chips" id="bchips"></div><div id="bno"><h2>Năm 2027 bạn muốn mình ra sao?</h2><p>Dán ảnh nơi muốn đến, điều muốn có, người muốn trở thành. Viết thêm vài mục tiêu, và đánh dấu khi đạt được.</p></div><div id="bgrid"></div></main></div>
 <dialog id="hd" aria-labelledby="hh"><h2 id="hh">Hỏi Claude</h2><div class="chips" id="hg" style="margin:10px 0"></div>
 <label for="hq">Câu hỏi của bạn</label><textarea id="hq" maxlength="1500" style="min-height:76px"></textarea>
@@ -193,7 +194,7 @@ em{font-style:normal}
 <p class="hint" id="hm" role="status"></p>
 <details id="hpd"><summary id="hps"></summary><form id="hpf"><label for="hp">Liên kết project trên Claude</label><input id="hp" inputmode="url" autocomplete="off" placeholder="https://claude.ai/project/…"><p class="hint" id="hpm">Mở project trên claude.ai rồi sao chép địa chỉ trang. Để trống nếu muốn mở cuộc trò chuyện thường.</p><button class="main">Lưu liên kết</button></form></details><div class="row"><button type="button" id="hc">Đóng</button><a class="main" id="ho" target="_blank" rel="noopener noreferrer">Mở Claude</a></div></dialog>
 <main class="board" id="bao" hidden>
- <div class="bar"><h2>Bài báo drug delivery theo tuần</h2><div class="nav row"><button id="btruoc" aria-label="Tuần trước">‹</button><button id="bnay">Tuần này</button><button id="bsau" aria-label="Tuần sau">›</button></div><button class="main" id="bcap">Cập nhật</button><button id="bhoi2">Hỏi Claude về các bài đã chọn</button></div>
+ <div class="bar"><button class="ve" data-ve>← Về sổ ngày</button><h2>Bài báo drug delivery theo tuần</h2><div class="nav row"><button id="btruoc" aria-label="Tuần trước">‹</button><button id="bnay">Tuần này</button><button id="bsau" aria-label="Tuần sau">›</button></div><button class="main" id="bcap">Cập nhật</button><button id="bhoi2">Hỏi Claude về các bài đã chọn</button></div>
  <p id="btuan"></p><p id="bsts" role="status"></p><div class="chips" id="bfil"></div><p><button id="bhoi3">Hỏi Claude tổng hợp cả tuần</button></p><div id="blist"></div>
  <details id="bset"><summary>Nguồn, tạp chí và nhắc việc</summary>
   <p>Sổ có thể đặt sẵn việc “Đọc bài báo mới” vào 9:00 mỗi sáng thứ hai của năm 2027. Việc này nằm trong sổ như mọi việc khác: tick xong được, và Google Calendar nhắc bạn.</p>
@@ -203,7 +204,7 @@ em{font-style:normal}
   <div class="row"><button type="button" id="btcm">Khôi phục danh sách mặc định</button><button class="main" type="button" id="btcs">Lưu cài đặt</button></div><p class="hint" id="bsm" role="status"></p></details>
 </main>
 <main class="board" id="cn" hidden>
- <div class="bar"><h2>Bản đồ công nghệ drug delivery</h2><div class="seg" role="group" aria-label="Cách xem"><button id="cv1" data-cv="so">Sơ đồ</button><button id="cv2" data-cv="ds">Danh sách</button></div><button class="main" id="cnew">Thêm công nghệ</button><button id="choi">Hỏi Claude còn thiếu gì</button><p id="csum"></p></div>
+ <div class="bar"><button class="ve" data-ve>← Về sổ ngày</button><h2>Bản đồ công nghệ drug delivery</h2><div class="seg" role="group" aria-label="Cách xem"><button id="cv1" data-cv="so">Sơ đồ</button><button id="cv2" data-cv="ds">Danh sách</button></div><button class="main" id="cnew">Thêm công nghệ</button><button id="choi">Hỏi Claude còn thiếu gì</button><p id="csum"></p></div>
  <p class="hint">Chạm vào vòng tròn lớn để xem mô tả, ưu nhược điểm và mức ứng dụng của nhóm; chạm vòng nhỏ để xem và sửa từng công nghệ. Nội dung khởi đầu do Claude soạn theo hiểu biết đến năm 2026, có thể thiếu hoặc đã cũ, bạn nên tự kiểm trước khi dùng cho báo cáo.</p>
  <div id="cwrap"><div class="zoom"><button id="cz1" aria-label="Phóng to">+</button><button id="cz2" aria-label="Thu nhỏ">−</button><button id="cz0">Vừa màn hình</button></div><svg id="csvg" role="img" aria-label="Sơ đồ mạng các công nghệ drug delivery"></svg></div>
  <div id="cmap"></div></main>
@@ -473,6 +474,7 @@ function showPage(p){if(page===p)return;page=p;onBoard=p==='bang';
  for(const k in TEN){$(k==='bang'?'board':k).hidden=p!==k;$(BAM[k]).setAttribute('aria-pressed',p===k);$(BAM[k]).title=p===k?'Bấm lần nữa để về sổ ngày':''}
  if(p==='bang')drawBoard();if(p==='cn')drawCN();if(p==='bao'){if(!baoTuan)baoTuan=tuanCua(today());drawBao();layBao()}scrollTo(0,0)}
 const showBoard=on=>showPage(on?'bang':'so');
+document.addEventListener('click',e=>{if(e.target.closest('[data-ve]')){go(sel);try{history.replaceState(null,'','#'+sel)}catch{}}});
 for(const k in TEN)$(BAM[k]).onclick=()=>{if(page===k)return go(sel);showPage(k);try{history.replaceState(null,'','#'+HASH[k])}catch{}};
 function drawBoard(){if(!onBoard)return;const C=cards(),has=MANG.filter(m=>C.some(x=>x[1].mang===m));if(loc&&!has.includes(loc))loc='';
  if(document.activeElement!==$('bcau')&&$('bcau').value!==(B.cau?.text||''))$('bcau').value=B.cau?.text||'';fit();
