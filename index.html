@@ -237,6 +237,7 @@ em{font-style:normal}
 <dialog id="dt" aria-labelledby="dh"><h2 id="dh">Dữ liệu của sổ</h2><p id="dw"></p>
 <h3>Chuyển từ sổ cũ hoặc khôi phục</h3><p>Chọn tệp .zip đã lưu từ sổ cũ hoặc bản sao lưu. Những gì đang có trong sổ này không bị ghi đè.</p><button class="big" id="di">Chọn tệp .zip</button><input id="df" type="file" accept=".zip,application/zip" hidden>
 <h3>Sao lưu</h3><p>Lưu toàn bộ sổ và các tệp minh chứng thành một tệp .zip trên máy.</p><button class="big" id="ds">Tạo bản sao lưu</button><p class="hint" id="dm" role="status"></p>
+<h3>Phiên bản</h3><p id="dv"></p><button class="big" id="dup">Kiểm tra bản mới</button><p class="hint" id="dum" role="status"></p>
 <div class="row"><button class="del" id="dl">Đăng xuất</button><button id="dc">Đóng</button></div></dialog>
 <dialog id="rem" aria-labelledby="rh"><h2 id="rh">Nhắc việc</h2>
 <h3>Khi đang mở sổ</h3><p>Đến giờ, sổ hiện thông báo và kêu chuông.</p><label class="chk"><input type="checkbox" id="snd" checked>Kêu chuông</label><button class="big" id="try">Nghe thử chuông</button>
@@ -796,7 +797,9 @@ $('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style=
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
-$('db').onclick=()=>{$('dw').textContent=`Đang lưu trong Google Drive của ${So.user?.email||''}, thư mục "Sổ ghi chú 2027".`;dsay('');$('dt').showModal()};
+const BAN='30/12/2026 07:29 UTC';
+$('dup').onclick=async()=>{$('dum').textContent='Đang kiểm tra…';try{for(const k of await caches.keys())await caches.delete(k);const r=await self.navigator.serviceWorker?.getRegistration();await r?.update();location.reload(true)}catch(e){$('dum').textContent='Không kiểm tra được: '+e.message}};
+$('db').onclick=()=>{$('dv').textContent='Bản của sổ bạn đang mở: '+BAN;$('dw').textContent=`Đang lưu trong Google Drive của ${So.user?.email||''}, thư mục "Sổ ghi chú 2027".`;dsay('');$('dt').showModal()};
 $('dc').onclick=()=>$('dt').close();$('di').onclick=()=>{$('df').value='';$('df').click()};
 $('dl').onclick=()=>{if(So.dirty&&$('dl').dataset.sure!=='1'){$('dl').dataset.sure='1';return dsay('Còn thay đổi chưa gửi lên Drive. Bấm Đăng xuất lần nữa nếu vẫn muốn; phần đó vẫn nằm trên máy này.')}So.logout()};
 const allFiles=o=>Object.values(o).flatMap(d=>[...Object.entries(d.files||{}),...Object.values(d.tasks||{}).flatMap(t=>Object.entries(t?.files||{}))]).filter(x=>x[1]);
