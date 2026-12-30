@@ -71,7 +71,7 @@ label{font-weight:600;font-size:15px}
 .kh>.clip{background:none;border:0;padding:0 10px;min-height:40px;color:inherit}.kh>.clip:hover{background:#fff3}.kh.nho>.clip,.kh.hep>.clip{display:none}
 .kh.done{background:var(--pink);color:var(--ink)}.kh .rs{position:absolute;left:0;right:0;bottom:0;height:7px;cursor:ns-resize}.kh.keo{opacity:.85;z-index:3;box-shadow:0 6px 18px #0007;cursor:grabbing}.kh.moi{pointer-events:none;padding:3px 8px;font:600 14px/20px "Be Vietnam Pro",sans-serif}
 .gio{position:absolute;left:0;right:0;height:2px;background:var(--red);box-shadow:0 0 0 1px var(--paper);z-index:2;pointer-events:none}.gio::before{content:"";position:absolute;left:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--red)}
-#efs{margin-top:14px}#efs .fs{margin-bottom:8px}#efs .fs button,#efs .fs span{width:84px;height:84px}#hx{max-height:32dvh;overflow:auto;background:var(--faint);padding:4px 10px;border-radius:8px;margin:0 0 8px}#hx .chk{align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}#hx .chk:first-child{border:0}#hx .chk>span{white-space:pre-wrap;overflow-wrap:anywhere}#hx .chk input{flex:none}
+#hpd summary{min-height:44px;align-content:center;cursor:pointer;font-weight:600;font-size:15px}#efs{margin-top:14px}#efs .fs{margin-bottom:8px}#efs .fs button,#efs .fs span{width:84px;height:84px}#hx{max-height:32dvh;overflow:auto;background:var(--faint);padding:4px 10px;border-radius:8px;margin:0 0 8px}#hx .chk{align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}#hx .chk:first-child{border:0}#hx .chk>span{white-space:pre-wrap;overflow-wrap:anywhere}#hx .chk input{flex:none}
 #rb{margin-left:auto}
 select{font:inherit;color:inherit;background:var(--paper);border:1.5px solid var(--soft);border-radius:8px;min-height:44px;padding:0 10px;width:100%}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
@@ -166,7 +166,8 @@ em{font-style:normal}
 <dialog id="hd" aria-labelledby="hh"><h2 id="hh">Hỏi Claude</h2><div class="chips" id="hg" style="margin:10px 0"></div>
 <label for="hq">Câu hỏi của bạn</label><textarea id="hq" maxlength="1500" style="min-height:76px"></textarea>
 <label class="chk"><input type="checkbox" id="hk"><span id="hkl"></span></label><div id="hx"></div>
-<p class="hint" id="hm" role="status"></p><div class="row"><button type="button" id="hc">Đóng</button><a class="main" id="ho" target="_blank" rel="noopener noreferrer">Mở Claude</a></div></dialog>
+<p class="hint" id="hm" role="status"></p>
+<details id="hpd"><summary id="hps"></summary><form id="hpf"><label for="hp">Liên kết project trên Claude</label><input id="hp" inputmode="url" autocomplete="off" placeholder="https://claude.ai/project/…"><p class="hint" id="hpm">Mở project trên claude.ai rồi sao chép địa chỉ trang. Để trống nếu muốn mở cuộc trò chuyện thường.</p><button class="main">Lưu liên kết</button></form></details><div class="row"><button type="button" id="hc">Đóng</button><a class="main" id="ho" target="_blank" rel="noopener noreferrer">Mở Claude</a></div></dialog>
 <input id="bpick" type="file" accept="image/*" multiple hidden>
 <dialog id="bdlg" aria-labelledby="bdh"><form method="dialog" id="bf"><h2 id="bdh"></h2><img id="bimg" alt=""><label for="btxt" id="blb"></label><textarea id="btxt" maxlength="300"></textarea>
 <label for="bmang">Lĩnh vực</label><select id="bmang"></select><div id="bmw" style="margin-top:12px"><label>Màu thẻ</label><div class="mau" id="bmau"></div></div>
@@ -415,16 +416,21 @@ $('board').addEventListener('click',e=>{const b=e.target.closest('button');if(b?
 // Hỏi Claude: chỉ soạn sẵn câu hỏi rồi mở claude.ai. Sổ không giữ khoá nào và không tự gửi gì đi
 const GOI={ngay:['Sắp xếp giúp tôi những việc này cho hợp lý','Chia việc lớn nhất thành các bước nhỏ','Nhận xét ngày của tôi và gợi ý cho ngày mai'],bang:['Biến các mục tiêu này thành kế hoạch từng tháng','Tôi nên bắt đầu từ mục tiêu nào?','Gợi ý việc nhỏ mỗi ngày để đạt các mục tiêu này']};
 GOI.viec=['Chia việc này thành các bước nhỏ','Việc này nên bắt đầu từ đâu?','Ước lượng thời gian cần cho việc này'];
-let kemL=[],kemT='';
+let kemL=[],kemT='',pj='';
+// Liên kết project được lưu trong Drive cùng sổ, không nằm trong mã công khai
+const PJ=/^(?:https:\/\/)?claude\.ai\/project\/([\w-]{8,80})(?:[\/?#].*)?$/;
+const vePj=()=>{$('hps').textContent=pj?'Đang mở vào project của bạn':'Mở vào một project của bạn';$('ho').textContent=pj?'Mở project':'Mở Claude'};
+$('hpf').onsubmit=async e=>{e.preventDefault();const v=$('hp').value.trim(),m=v.match(PJ);if(v&&!m){$('hpm').textContent='Liên kết chưa đúng. Địa chỉ project có dạng https://claude.ai/project/ rồi đến một dãy chữ số.';return}
+ try{await db.doc('settings/claude').set({pj:m?m[1]:''});pj=m?m[1]:'';vePj();cauHoi();$('hpd').open=false}catch{$('hpm').textContent='Chưa lưu được. Hãy thử lại.'}};
 function kem(){if(onBoard)return[B.cau?.text&&['cau','Câu của năm: '+B.cau.text],...cards().filter(x=>x[1].text).map(([id,c])=>[id,`${c.text}${c.mang?` (${c.mang})`:''}${c.done?', đã đạt được':''}`])].filter(Boolean);
  const n=(S[sel]?.note||'').trim();return[...tasks(sel).map(([id,t])=>[id,`${t.time?span(t)+' ':''}${t.text}${t.done?' (đã xong)':''}`]),...(n?[['ghi','Ghi chú: '+n]]:[])]}
 function cauHoi(){const C=[...$('hx').querySelectorAll('input')],L=kemL.filter((_,i)=>C[i]?.checked).map(x=>'- '+x[1]),q=$('hq').value.trim();
  $('hk').checked=!!L.length&&L.length===C.length;$('hk').indeterminate=!!L.length&&L.length<C.length;$('hkl').textContent=C.length?`Gửi kèm ${L.length} trên ${C.length} mục`:onBoard?'Bảng chưa có chữ để gửi kèm':'Ngày này chưa ghi gì để gửi kèm';
- const t=[q,L.length&&kemT+'\n'+L.join('\n')].filter(Boolean).join('\n\n'),u='https://claude.ai/new?q='+encodeURIComponent(t),dai=u.length>7000;
- $('ho').href=dai?'https://claude.ai/new':u;$('hm').textContent=dai?'Nội dung dài nên Claude sẽ mở trang trống. Hãy dán (câu hỏi đã được sao chép sẵn).':'Câu hỏi cũng được sao chép. Nếu Claude mở ra mà ô chat trống, hãy dán vào.';return t}
+ const t=[q,L.length&&kemT+'\n'+L.join('\n')].filter(Boolean).join('\n\n'),g='https://claude.ai/'+(pj?'project/'+pj:'new'),u=g+'?q='+encodeURIComponent(t),dai=u.length>7000;
+ $('ho').href=dai?g:u;$('hm').textContent=pj?'Câu hỏi được sao chép sẵn. Khi project mở ra, nếu ô chat trống thì hãy dán vào.':dai?'Nội dung dài nên Claude sẽ mở trang trống. Hãy dán (câu hỏi đã được sao chép sẵn).':'Câu hỏi cũng được sao chép. Nếu Claude mở ra mà ô chat trống, hãy dán vào.';return t}
 function moHoi(id){kemL=kem();kemT=onBoard?'Vision board năm 2027 của tôi:':`Sổ của tôi ngày ${vn(sel)}/2027:`;$('hq').value='';$('hk').disabled=!kemL.length;
  $('hx').innerHTML=kemL.map(([i,t])=>`<label class="chk"><input type="checkbox"${!id||id===i?' checked':''}><span>${esc(t)}</span></label>`).join('');$('hx').hidden=!kemL.length;
- $('hg').innerHTML=GOI[id?'viec':onBoard?'bang':'ngay'].map(x=>`<button type="button">${x}</button>`).join('');cauHoi();$('hd').showModal();$('hx').querySelector('input:checked')?.scrollIntoView({block:'nearest'})}
+ $('hg').innerHTML=GOI[id?'viec':onBoard?'bang':'ngay'].map(x=>`<button type="button">${x}</button>`).join('');$('hp').value=pj?'https://claude.ai/project/'+pj:'';vePj();cauHoi();$('hd').showModal();$('hx').querySelector('input:checked')?.scrollIntoView({block:'nearest'})}
 $('hoi').onclick=()=>moHoi();$('ehoi').onclick=()=>moHoi(E[1]);$('hx').onchange=cauHoi;$('hk').onchange=()=>{for(const x of $('hx').querySelectorAll('input'))x.checked=$('hk').checked;cauHoi()};
 $('hg').onclick=e=>{if(e.target.matches('button')){$('hq').value=e.target.textContent;cauHoi()}};$('hq').oninput=cauHoi;$('hc').onclick=()=>$('hd').close();
 $('ho').onclick=e=>{const t=cauHoi();if(!$('hq').value.trim()){e.preventDefault();$('hm').textContent='Hãy viết câu hỏi hoặc chọn một gợi ý.';return $('hq').focus()}navigator.clipboard?.writeText(t).catch(()=>{});setTimeout(()=>$('hd').close(),300)};
@@ -545,6 +551,7 @@ const idle=()=>!document.querySelector('dialog[open]')&&!$('new').value&&!Object
  So.status(x=>{So.dirty=x.dirty;need=!x.valid&&x.online;
   msg=!x.online?(x.dirty?'Đã lưu trên máy, sẽ gửi khi có mạng':'Đang không có mạng'):!x.valid?(x.dirty?'Đã lưu trên máy. Đăng nhập để gửi lên Drive.':'Phiên Google đã hết hạn.')
    :x.err&&x.err!=='needs_reauth'?'Đã lưu trên máy, chưa gửi lên Drive: '+(why[x.err]||'có lỗi, sẽ tự thử lại')+'.':x.dirty?'Đang gửi lên Google Drive…':!x.pulled?'Đang mở sổ…':'Đã lưu vào Google Drive';if(So.error&&need)msg=So.error;state()});
+ db.doc('settings/claude').onSnapshot(d=>{const x=d.exists&&d.data()?.pj;pj=/^[\w-]{8,80}$/.test(x)?x:''});
  db.collection('board').onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();B=n;drawBoard()});
  db.collection('days').onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();
   for(const x of[sending,P])for(const s in x)n[s]=merge(n[s]||{},x[s]);S=n;
