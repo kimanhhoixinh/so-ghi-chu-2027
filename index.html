@@ -134,6 +134,12 @@ em{font-style:normal}
 #bgrid .over,.board.over{outline:3px dashed var(--red);outline-offset:3px}
 #cwrap{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
 #csvg{display:block;width:100%;height:min(72dvh,760px);cursor:grab}#csvg.keo{cursor:grabbing}
+.tn{background:var(--pink);border-radius:8px;padding:8px 11px;margin:8px 0}
+.tn p{margin:3px 0;font-size:14px;line-height:1.5}.tn .muc{font-size:15px;font-weight:600}
+.tn ul{margin:4px 0;padding-left:18px;font-size:14px;line-height:1.5}.tn li{margin:2px 0}
+.tn b{font-weight:600}.tn .cn span{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1px 9px;margin:3px 5px 0 0;font-size:13px}
+.tn .nho{font-size:12px;color:var(--soft);margin-top:6px}
+#blist.gon .tn ul,#blist.gon .tn .sol,#blist.gon .tn .kl,#blist.gon .tn .nho,#blist.gon .bai details,#blist.gon .bai .tg,#blist.gon .bai .row a{display:none}
 .tom{margin:8px 0}.tom .nd{white-space:pre-wrap;font-size:14px;line-height:1.55;background:var(--pap,#fff);border-left:3px solid var(--dark,#35208a);padding:6px 10px;margin:6px 0}
 #tlist article{border-top:1px solid #e7d9e4;padding:8px 0}#tlist h3{font-size:15px;margin:0 0 2px}#tlist .tap{font-size:13px;margin:0 0 4px}
 ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{margin:4px 0}
@@ -168,6 +174,7 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
 .right{display:flex;gap:8px;align-items:center}.right [aria-pressed=true]{background:var(--red)}.right [aria-pressed=true]:hover{background:var(--red);filter:brightness(1.1)}
 </style><script src="config.js"></script><script src="zip.js"></script>
 <script src="cn.js"></script>
+<script src="tomtat.js"></script>
 <script src="nguon.js"></script>
 <script src="cn-en.js"></script>
 <script src="lang.js"></script><script src="google.js"></script></head><body>
@@ -205,7 +212,7 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
 <details id="hpd"><summary id="hps"></summary><form id="hpf"><label for="hp">Liên kết project trên Claude</label><input id="hp" inputmode="url" autocomplete="off" placeholder="https://claude.ai/project/…"><p class="hint" id="hpm">Mở project trên claude.ai rồi sao chép địa chỉ trang. Để trống nếu muốn mở cuộc trò chuyện thường.</p><button class="main">Lưu liên kết</button></form></details><div class="row"><button type="button" id="hc">Đóng</button><a class="main" id="ho" target="_blank" rel="noopener noreferrer">Mở Claude</a></div></dialog>
 <main class="board" id="bao" hidden>
  <div class="bar"><button class="ve" data-ve>← Về sổ ngày</button><h2>Bài báo drug delivery theo tuần</h2><div class="nav row"><button id="btruoc" aria-label="Tuần trước">‹</button><button id="bnay">Tuần này</button><button id="bsau" aria-label="Tuần sau">›</button></div><button class="main" id="bcap">Cập nhật</button><button id="bhoi2">Hỏi Claude về các bài đã chọn</button></div>
- <p id="btuan"></p><p id="bsts" role="status"></p><div class="chips" id="bfil"></div><p class="row"><button id="bhoi3">Hỏi Claude tổng hợp cả tuần</button><button id="bdan3">Dán tổng hợp của Claude</button></p><div id="blist"></div>
+ <p id="btuan"></p><p id="bsts" role="status"></p><div class="chips" id="bfil"></div><p class="row"><button id="bhoi3">Hỏi Claude tổng hợp cả tuần</button><button id="bdan3">Dán tổng hợp của Claude</button><button id="bgon">Xem gọn</button></p><div id="blist"></div>
  <details id="bset"><summary>Nguồn, tạp chí và nhắc việc</summary>
   <p>Sổ có thể đặt sẵn việc “Đọc bài báo mới” vào 9:00 mỗi sáng thứ hai của năm 2027. Việc này nằm trong sổ như mọi việc khác: tick xong được, và Google Calendar nhắc bạn.</p>
   <button class="big" id="blich"></button><p class="hint" id="bln"></p>
@@ -569,12 +576,19 @@ function drawBao(){if(page!=='bao')return;if(document.activeElement!==$('btc'))$
  $('btuan').innerHTML=`Bài đăng <b>${vn(tu)} – ${vn(den)}</b>${baoTuan===nay?' · tuần vừa rồi':''}`;
  const co=chuoiBao().length;$('blich').textContent=co?`Bỏ việc đọc báo hằng tuần (${co} lần)`:'Đặt việc đọc báo 9:00 sáng thứ hai';
  $('bln').textContent=co?'Mỗi thứ hai sổ sẽ có sẵn việc này, bấm vào việc rồi chọn “Xem bài của tuần trước”.':'';
+ $('blist').className=baoGon?'gon':'';$('bgon').textContent=baoGon?'Xem đầy đủ':'Xem gọn';
  const B=baoL(),moi=B.filter(x=>!docR(x.id)),L=baoFil==='doc'?B.filter(x=>docR(x.id)):baoFil==='moi'?moi:B;
  put($('bfil'),B.length?[['','Tất cả ('+B.length+')'],['moi','Chưa đọc ('+moi.length+')'],['doc','Đã đọc ('+(B.length-moi.length)+')']].map(([k,t])=>`<button data-k="f${k}" data-bf="${k}" aria-pressed="${k===baoFil}">${t}</button>`).join(''):'');
- put($('blist'),L.map(x=>{const IF=tcIF(x.tc),d=docR(x.id);return`<article class="bai${d?' doc':''}" data-bai="${esc(x.id)}">
-  <h3>${esc(x.t)}</h3><p class="tg">${esc(tacGia(x.ag))}</p>
+ put($('blist'),L.map(x=>{const IF=tcIF(x.tc),d=docR(x.id),tn=tomNhanh(x.ab);return`<article class="bai${d?' doc':''}" data-bai="${esc(x.id)}">
+  <h3>${esc(x.t)}</h3>
   <p class="tap">${esc(x.tc||'(không rõ tạp chí)')}${IF?` <span class="if">IF ${IF}</span>`:''} · ${esc(String(x.ng).slice(0,10))}${x.oa?'<span class="oa">Toàn văn miễn phí</span>':''}</p>
-  ${x.ab?`<details><summary>Abstract</summary><p class="ab">${esc(x.ab)}</p></details>`:'<p class="ab">Bài này không có abstract công khai.</p>'}
+  ${tn?`<div class="tn"><p class="muc nd">${esc(tn.muc)}</p>
+   ${tn.cn.length?`<p class="cn">${tn.cn.map(c=>`<span>${esc(c)}</span>`).join('')}</p>`:''}
+   ${tn.mo.length?`<p><b>Thử trên:</b> <span class="nd">${esc(tn.mo.join(', '))}</span></p>`:''}
+   ${tn.so.length?`<p class="sol"><b>Số liệu trong abstract:</b></p><ul>${tn.so.map(y=>`<li class="nd">${esc(y)}</li>`).join('')}</ul>`:''}
+   ${tn.kl?`<p class="kl"><b>Tác giả kết luận:</b> <span class="nd">${esc(tn.kl)}</span></p>`:''}
+   <p class="nho">Máy tự rút nguyên văn từ abstract, không thêm chữ nào và không đánh giá. Muốn ưu, nhược và đề xuất cải thiện thì bấm Hỏi Claude.</p></div>`:'<p class="ab">Bài này không có abstract công khai.</p>'}
+  <details><summary>Tác giả và abstract đầy đủ</summary><p class="tg">${esc(tacGia(x.ag))}</p>${x.ab?`<p class="ab">${esc(x.ab)}</p>`:''}</details>
   <div class="row"><button class="main" data-bq="${esc(x.id)}">Hỏi Claude về bài này</button><button data-bt="${esc(x.id)}">${tomCua(nLuu())[tkey(x.id)]?'Sửa tóm tắt đã lưu':'Dán tóm tắt của Claude'}</button><button data-bn="${esc(x.id)}">Thêm vào bản đồ công nghệ</button>
   ${x.tv?`<a href="${esc(x.tv)}" target="_blank" rel="noopener noreferrer">Toàn văn miễn phí</a>`:''}
   ${x.pmcid?`<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/${esc(x.pmcid)}/" target="_blank" rel="noopener noreferrer">Bài và hình trên PMC</a>`:''}
@@ -583,7 +597,8 @@ function drawBao(){if(page!=='bao')return;if(document.activeElement!==$('btc'))$
   <label class="chk"><input type="checkbox" data-br="${esc(x.id)}"${d?' checked':''}>Đã đọc</label>${tomCua(nLuu())[tkey(x.id)]?`</div><details class="tom"><summary>Tóm tắt của Claude đã lưu vào ngày ${vn(nLuu())}</summary><p class="nd">${esc(tomCua(nLuu())[tkey(x.id)].s)}</p></details><div class="row">`:''}
   <label class="chk"><input type="checkbox" data-bc="${esc(x.id)}">Chọn để hỏi chung</label></div></article>`}).join('')
   ||(baoKho[baoTuan]?`<p>Chưa có bài nào để hiện. <a href="https://europepmc.org/search?query=${encodeURIComponent(baoQuery()[0]||'')}" target="_blank" rel="noopener noreferrer">Mở Europe PMC để tự tìm</a></p>`:'<p>Bấm “Cập nhật ngay” để lấy các bài mới nhất.</p>'))}
-let baoFil='';
+let baoFil='',baoGon=false;try{baoGon=localStorage.getItem('so2027-bao-gon')==='1'}catch{}
+$('bgon').onclick=()=>{baoGon=!baoGon;try{localStorage.setItem('so2027-bao-gon',baoGon?'1':'0')}catch{};drawBao()};
 // Tóm tắt do Claude viết, người dùng dán lại: cất vào chính ngày thứ hai đó nên nó nằm trong lịch
 const tomCua=s=>S[s]?.tom||{};
 // Sổ chỉ có năm 2027, nên tuần ngoài năm thì cất vào thứ hai gần nhất trong sổ
@@ -891,7 +906,7 @@ $('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style=
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
-const BAN='30/12 17:15';
+const BAN='30/12 17:39';
 $('ver').textContent='Bản '+BAN;
 $('lg').onclick=()=>{const en=LANG!=='en';try{localStorage.setItem('so2027-lang',en?'en':'vi')}catch{}
  if(!en)return location.reload();batLang('en');$('lg').textContent='VI';$('lg').title='Switch to Vietnamese';draw();drawBoard?.();drawCN();drawBao()};

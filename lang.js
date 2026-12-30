@@ -4,7 +4,10 @@ const VI = {
 // Đầu sổ và điều hướng
 'Sổ ghi chú 2027':'2027 Notebook','Vision board':'Vision board','Báo khoa học':'Papers','Công nghệ':'Technologies',
 'Hỏi Claude':'Ask Claude','Dữ liệu':'Data','← Về sổ ngày':'← Back to the day','Bấm lần nữa để về sổ ngày':'Press again to go back to the day',
-'Các tháng':'Months','Hôm nay':'Today','Ngày trước':'Previous day','Ngày':'Day',
+'Các tháng':'Months','Hôm nay':'Today','Ngày trước':'Previous day','Ngày':'Day','Xem gọn':'Compact view','Xem đầy đủ':'Full view',
+'Thử trên:':'Tested in:','Số liệu trong abstract:':'Numbers in the abstract:','Tác giả kết luận:':'The authors conclude:',
+'Tác giả và abstract đầy đủ':'Authors and full abstract',
+'Máy tự rút nguyên văn từ abstract, không thêm chữ nào và không đánh giá. Muốn ưu, nhược và đề xuất cải thiện thì bấm Hỏi Claude.':'Pulled word for word from the abstract by the notebook itself: nothing added, nothing judged. For strengths, weaknesses and suggestions, tap Ask Claude.',
 'Dán tóm tắt của Claude':"Paste Claude's summary",'Sửa tóm tắt đã lưu':'Edit the saved summary',
 'Dán tổng hợp của Claude':"Paste Claude's weekly summary",'Tóm tắt bài báo của Claude':'Paper summaries from Claude',
 'Tóm tắt của Claude':"Claude's summary",'Xoá tóm tắt này':'Delete this summary','Xoá tóm tắt':'Delete the summary',
