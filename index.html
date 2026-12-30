@@ -68,8 +68,9 @@ label{font-weight:600;font-size:15px}
 #list .kh [type=checkbox]{width:20px;height:20px;margin:4px 2px 4px 6px;flex:none;border-color:currentColor;background-color:transparent}#list .kh [type=checkbox]:checked{background-color:var(--red);border-color:var(--red)}
 .kh>.nd{flex:1;align-self:stretch;min-height:0;padding:3px 6px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;border-radius:0;overflow:hidden}.kh>.nd:hover{background:none}.kh:hover{filter:brightness(1.12)}
 .nd s{font:20px/22px var(--hand);overflow-wrap:anywhere;overflow:hidden;flex:0 1 auto}.nd small{font:500 13px/17px "Be Vietnam Pro",sans-serif;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kh.nho .nd{flex-direction:row;gap:8px;justify-content:flex-start}.kh.nho s{white-space:nowrap;text-overflow:ellipsis}.kh.nho small{line-height:22px;white-space:nowrap}.kh.hep.nho small{display:none}
-.kh>.clip{background:none;border:0;padding:0 10px;min-height:40px;color:inherit}.kh>.clip:hover{background:#fff3}
-.kh.nho>.clip{padding:0 5px;min-height:26px}.kh.nho>.clip svg{width:15px;height:15px}.kh.hep>.clip{display:none}
+.kh>.clip{position:absolute;right:1px;top:1px;background:none;border:0;padding:3px;min-height:0;color:inherit;opacity:.75;border-radius:8px}
+.kh>.clip:hover{background:#fff3;opacity:1}.kh>.clip svg{width:17px;height:17px}
+.kh .nd{padding-right:22px}.kh.nho .nd{padding-right:20px}
 .kh.done{background:var(--pink);color:var(--ink)}.kh .rs{position:absolute;left:0;right:0;bottom:0;height:7px;cursor:ns-resize}.kh.keo{opacity:.85;z-index:3;box-shadow:0 6px 18px #0007;cursor:grabbing}.kh.moi{pointer-events:none;padding:3px 8px;font:600 14px/20px "Be Vietnam Pro",sans-serif}
 .gio{position:absolute;left:0;right:0;height:2px;background:var(--red);box-shadow:0 0 0 1px var(--paper);z-index:2;pointer-events:none}.gio::before{content:"";position:absolute;left:-6px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--red)}
 fieldset{border:1.5px solid var(--line);border-radius:8px;margin:12px 0;padding:0 12px}legend{font-weight:600;font-size:15px;padding:0 4px}#erw{margin-top:4px}#hpd summary{min-height:44px;align-content:center;cursor:pointer;font-weight:600;font-size:15px}#efs{margin-top:14px}#efs .fs{margin-bottom:8px}#efs .fs button,#efs .fs span{width:84px;height:84px}#hx{max-height:32dvh;overflow:auto;background:var(--faint);padding:4px 10px;border-radius:8px;margin:0 0 8px}#hx .chk{align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}#hx .chk:first-child{border:0}#hx .chk>span{white-space:pre-wrap;overflow-wrap:anywhere}#hx .chk input{flex:none}
@@ -135,10 +136,14 @@ em{font-style:normal}
 #bgrid .over,.board.over{outline:3px dashed var(--red);outline-offset:3px}
 #cwrap{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
 #csvg{display:block;width:100%;height:min(72dvh,760px);cursor:grab}#csvg.keo{cursor:grabbing}
-.vui{border:1.5px solid var(--line);border-left:6px solid #e0629a;border-radius:12px;padding:9px 13px;margin:0 0 10px}
-.vui h2{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin:0 0 4px}
-.vui #vtx{margin:0 0 6px;font-size:16px;line-height:1.45}.vui .loai{font-weight:700}
-.vui .row{margin:0;gap:8px}.vui a{font-size:14px}
+.vui{border-left:4px solid #e0629a;padding:2px 0 2px 9px;margin:0 0 8px}
+.vui summary{cursor:pointer;font-size:14px;line-height:1.4;color:var(--soft);list-style:none;display:flex;gap:6px;align-items:baseline}
+.vui summary::-webkit-details-marker{display:none}
+.vui summary>span{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.vui[open] summary>span{-webkit-line-clamp:3}
+.vui .loai{font-weight:700;color:var(--ink)}.vui b{color:var(--ink)}
+.vui .row{margin:5px 0 0;gap:8px}.vui a,.vui button{font-size:13px;min-height:30px;padding:3px 9px}
+.vui .hint{margin:4px 0 0;font-size:12px}
 .qt{background:var(--pink);border-radius:10px;padding:8px 12px;margin:8px 0 10px;font-size:15px;line-height:1.5;font-style:italic}
 .qt button{font-style:normal;border:none;background:none;cursor:pointer;font-size:16px;padding:2px 6px;min-height:auto}
 .mood{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
@@ -149,6 +154,11 @@ em{font-style:normal}
 #tds .v{font-weight:700;margin-left:auto}#tds .v.chi{color:var(--red)}#tds .xo{border:none;background:none;cursor:pointer;color:var(--soft);font-size:18px;padding:0 6px}
 #ttot{font-weight:700;margin:6px 0 2px}#tf input{min-width:0}#tf #tsot{max-width:150px}
 .vi{font-size:13px;color:var(--soft);margin:6px 0 0}.vi.kh{color:var(--red);font-weight:600}
+#tmpv img,.va{max-width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fff;display:block;margin:6px 0}
+#tmpv img{max-height:220px;object-fit:contain}
+.bai .va,.tom .va{max-height:340px;object-fit:contain}
+#tmhinh{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin:10px 0}
+#tmhinh legend{font-size:13px;color:var(--soft);padding:0 6px}
 .tg6{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;margin:10px 0}
 .tg6 .o6{border:1.5px solid var(--line);border-left-width:6px;border-radius:12px;padding:9px 12px;background:var(--paper)}
 .tg6 .o6 h4{margin:0 0 5px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);display:flex;gap:6px;align-items:center}
@@ -225,9 +235,9 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
  <div class="head"><div id="num"></div><div><h2 id="wd"></h2><p id="lun"></p><p id="fes"></p></div>
  <div class="nav row"><button id="prev" aria-label="Ngày trước"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Ngày sau"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  <p id="quote" class="qt"><span id="qtx"></span> <button type="button" id="qmoi" title="Câu khác" aria-label="Câu khác">↻</button></p>
- <div id="vui" class="vui"><h2>Hôm nay đừng bỏ lỡ</h2><p id="vtx"></p>
+ <details id="vui" class="vui"><summary><span id="vtx"></span></summary>
   <p class="row"><a id="vlk" target="_blank" rel="noopener noreferrer" hidden>Tìm thử</a><button type="button" id="vmoi">Gợi ý khác</button><button type="button" id="vhoi">Hỏi Claude trend tuần này</button></p>
-  <p class="hint" id="vghi"></p></div>
+  <p class="hint" id="vghi"></p></details>
  <div class="seg" role="group" aria-label="Cách xem"><button id="vh1" data-v="gio">Theo giờ</button><button id="vh2" data-v="ds">Danh sách</button><button id="rb">Nhắc việc</button></div>
  <form id="add"><input id="new" aria-label="Việc cần làm" placeholder="Viết việc cần làm…" maxlength="1000" autocomplete="off" enterkeyhint="done"><input id="nt" type="time" aria-label="Giờ bắt đầu, có thể để trống" title="Giờ bắt đầu"><span>đến</span><input id="ne" type="time" aria-label="Giờ kết thúc, có thể để trống" title="Giờ kết thúc"><button class="main">Thêm</button></form>
  <p class="hint" id="tip">Chạm vào một giờ trống để thêm việc.</p>
@@ -321,6 +331,11 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
 <form id="tmf"><details id="tmraw"><summary>Dán nguyên câu trả lời của Claude vào đây rồi tách tự động</summary>
  <textarea id="tmt" rows="8" maxlength="40000" placeholder="Dán nguyên câu trả lời của Claude vào đây…"></textarea>
  <p class="row"><button type="button" class="main" id="tmtach">Tách vào các ô bên dưới</button><span class="hint" id="tmtm"></span></p></details>
+ <fieldset id="tmhinh"><legend>Visual abstract / ảnh của bài</legend>
+  <p class="row"><button type="button" class="clip" id="tmpick">Chọn ảnh từ máy</button><button type="button" id="tmxo" hidden>Bỏ ảnh</button></p>
+  <input id="tmimg" inputmode="url" maxlength="500" placeholder="hoặc dán địa chỉ ảnh: https://…">
+  <p class="hint">Mẹo: mở bài báo, bấm giữ vào visual abstract rồi chọn Sao chép ảnh, sau đó dán thẳng vào hộp này (Ctrl+V).</p>
+  <div id="tmpv"></div></fieldset>
  <div id="tmo"></div>
 <div class="row"><button class="main" id="tmok">Lưu vào sổ</button><button type="button" id="tmx">Xoá tóm tắt</button><button type="button" id="tmc">Đóng</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button>Hoàn tác</button></div>
@@ -726,19 +741,43 @@ function tachTom(t){const o={},L=String(t||'').split('\n');let k='';
   const v=sach(raw);if(!v)continue;o[k]=(o[k]?o[k]+'\n':'')+v}
  for(const x in o)o[x]=String(o[x]).trim();
  return o}
-const coTom=o=>MUC.some(([k])=>String(o?.[k]||'').trim());
+const coTom=o=>MUC.some(([k])=>String(o?.[k]||'').trim())||o?.img||o?.imgu;
+const veAnh=o=>o?.img?`<img class="va" data-src="${esc(o.img)}" alt="${esc(TA('Visual abstract của bài','Visual abstract of the paper'))}">`
+ :o?.imgu?`<img class="va" src="${esc(o.imgu)}" alt="${esc(TA('Visual abstract của bài','Visual abstract of the paper'))}" loading="lazy">`:'';
 function veTomHinh(o){if(!coTom(o))return o?.s?`<p class="nd">${esc(o.s)}</p>`:'';
+ if(!MUC.some(([k])=>String(o[k]||'').trim()))return veAnh(o)+(o.s?`<p class="nd">${esc(o.s)}</p>`:'');
  const oneLine=k=>k==='cn'||k==='moi'||k==='tin';
- return `<div class="tg6">`+MUC.filter(([k])=>String(o[k]||'').trim()).map(([k,ic,vi,en])=>{
+ return veAnh(o)+`<div class="tg6">`+MUC.filter(([k])=>String(o[k]||'').trim()).map(([k,ic,vi,en])=>{
   const v=String(o[k]).trim(),D=v.split('\n').map(x=>x.trim()).filter(Boolean);
   return `<div class="o6 ${k}"><h4><b>${ic}</b> ${esc(TA(vi,en))}</h4>`
    +(oneLine(k)||D.length<2?`<p class="nd">${esc(D.join(' '))}</p>`:`<ul>${D.map(x=>`<li class="nd">${esc(x)}</li>`).join('')}</ul>`)
    +`</div>`}).join('')+`</div>`
    +(o.s?`<details class="tnguyen"><summary>${esc(TA('Xem nguyên văn Claude trả lời','See Claude’s full answer'))}</summary><p class="nd">${esc(o.s)}</p></details>`:'')}
 let tmId='',tmMeta=null;
+// Ảnh visual abstract: chọn tệp, dán ảnh, hoặc dán địa chỉ ảnh
+let tmImg='',tmBan=null;
+function veAnhXem(){const o={img:tmImg,imgu:$('tmimg').value.trim()};
+ put($('tmpv'),tmImg||o.imgu?veAnh(o):'');$('tmxo').hidden=!(tmImg||o.imgu)}
+$('tmimg').oninput=veAnhXem;
+$('tmxo').onclick=()=>{tmImg='';$('tmimg').value='';veAnhXem()};
+async function themAnh(f){if(!f)return;
+ if(!So.valid||!navigator.onLine)return toast(TA('Cần đăng nhập Google và có mạng để lưu ảnh.','You need to be signed in to Google and online to save the image.'));
+ $('tmpv').textContent=TA('Đang tải ảnh lên…','Uploading…');
+ try{const{blob,name,type}=await prep(f);
+  if(!/^image\//.test(type))throw{own:TA('Tệp này không phải ảnh.','That file is not an image.')};
+  const id=await So.upload(blob,name,type);
+  patch(nLuu(),{files:{[id]:{name,type,size:blob.size,at:Date.now()}}});
+  tmImg=id;$('tmimg').value='';veAnhXem()}
+ catch(e){$('tmpv').textContent='';toast(e?.own||TA('Chưa tải được ảnh lên.','Could not upload the image.'))}}
+$('tmpick').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='image/*';
+ i.onchange=()=>themAnh(i.files[0]);i.click()};
+$('tmd').addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])][0];
+ if(f&&/^image\//.test(f.type)){e.preventDefault();themAnh(f)}});
 const veOTom=o=>{put($('tmo'),MUC.map(([k,ic,vi,en])=>`<label for="tm_${k}">${ic} ${esc(TA(vi,en))}</label><textarea id="tm_${k}" rows="${k==='cn'||k==='moi'||k==='tin'?2:3}" maxlength="4000"></textarea>`).join(''));
- for(const[k]of MUC)$('tm_'+k).value=o?.[k]||''};
-const layOTom=()=>{const o={};for(const[k]of MUC){const v=$('tm_'+k).value.trim();if(v)o[k]=v}return o};
+ for(const[k]of MUC)$('tm_'+k).value=o?.[k]||'';
+ tmImg=o?.img||'';$('tmimg').value=o?.imgu||'';veAnhXem()};
+const layOTom=()=>{const o={};for(const[k]of MUC){const v=$('tm_'+k).value.trim();if(v)o[k]=v}
+ const u=$('tmimg').value.trim();o.img=tmImg||'';o.imgu=/^https?:\/\//.test(u)?u:'';return o};
 function moTom(id){const x=id==='tuan'?null:baoL().find(y=>y.id===id),cu=tomCua(nLuu())[tkey(id)];
  tmId=tkey(id);tmMeta=x?{t:x.t,tc:x.tc||'',ng:String(x.ng||'').slice(0,10),lk:x.doi?'https://doi.org/'+x.doi:(x.tv||(x.pmid?'https://pubmed.ncbi.nlm.nih.gov/'+x.pmid+'/':''))}
   :{t:TA(`Tổng hợp bài báo tuần ${vn(khoang(baoTuan)[0])} – ${vn(khoang(baoTuan)[1])}`,`Weekly summary, ${vn(khoang(baoTuan)[0])} – ${vn(khoang(baoTuan)[1])}`),tc:'',ng:'',lk:''};
@@ -750,7 +789,7 @@ $('tmtach').onclick=()=>{const o=tachTom($('tmt').value);const n=Object.keys(o).
  for(const[k]of MUC)if(o[k])$('tm_'+k).value=o[k];
  $('tmtm').textContent=TA(`Đã tách được ${n} mục. Xem lại rồi bấm Lưu.`,`Split into ${n} sections. Check them, then save.`)};
 $('tmf').onsubmit=e=>{e.preventDefault();const v=$('tmt').value.trim(),o=layOTom();
- if(!v&&!Object.keys(o).length){$('tmraw').open=true;return $('tmt').focus()}
+ if(!v&&!coTom(o)){$('tmraw').open=true;return $('tmt').focus()}
  const d=nLuu();patch(d,{tom:{[tmId]:{...tmMeta,...o,s:v,at:Date.now()}}});$('tmd').close();drawBao();
  toast(TA(`Đã lưu vào ngày ${vn(d)}.`,`Saved to ${vn(d)}.`),()=>go(d),null,TA('Mở ngày đó','Open that day'))};
 $('tmx').onclick=()=>{const d=nLuu(),cu=tomCua(d)[tmId];patch(d,{tom:{[tmId]:null}});$('tmd').close();drawBao();
@@ -910,17 +949,29 @@ $('bao').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.i
 $('bao').addEventListener('change',e=>{const id=e.target.dataset.br;if(!id)return;const k='b'+hashId(id);baoR={...baoR,[k]:e.target.checked||null};db?.doc('bao/'+k).set(e.target.checked?{d:1,at:Date.now()}:null).catch(()=>{});drawBao()});
 
 // Bản đồ công nghệ: danh sách khởi đầu nằm trong mã, chỉ phần người dùng sửa mới lưu vào Drive
-const CN0=[['Hạt nano lipid',['Liposome','Liposome gắn PEG (stealth)','LNP – hạt nano lipid cho mRNA','Hạt lipid rắn (SLN)','Chất mang lipid cấu trúc nano (NLC)','Niosome','Ethosome và transfersome','Túi ngoại bào và exosome','Nhũ tương nano']],
+const CN0=[
+['Hạt nano lipid',['Liposome','Liposome gắn PEG (stealth)','LNP – hạt nano lipid cho mRNA','Hạt lipid rắn (SLN)','Chất mang lipid cấu trúc nano (NLC)','Niosome','Ethosome và transfersome','Nhũ tương nano']],
 ['Hạt nano polymer',['Hạt nano PLGA','Micelle polymer','Dendrimer','Nanogel','Polymersome','Liên hợp polymer–thuốc (PEG hoá)','Hạt nano chitosan','Nanocapsule','Hạt nano albumin (nab)']],
-['Vật liệu vô cơ',['Silica xốp trung bình (MSN)','Hạt nano vàng','Oxit sắt từ','Khung cơ kim (MOF)','Ống nano carbon và graphene','Chấm lượng tử','Calcium phosphate','Hydroxyapatit']],
-['Nhắm đích sinh học',['Liên hợp kháng thể–thuốc (ADC)','Liên hợp peptide–thuốc','Aptamer','Phối tử nhắm đích (folate, transferrin, RGD)','Nguỵ trang màng tế bào','Vector virus (AAV, lentivirus)','Vi khuẩn và phage mang thuốc','Lồng protein (ferritin)','Liên hợp GalNAc cho siRNA']],
-['Cấy ghép và tại chỗ',['Hydrogel tiêm','Gel tạo tại chỗ (in situ)','Que cấy giải phóng kéo dài','Vi cầu PLGA tiêm bắp','Stent phủ thuốc','Bóng nong phủ thuốc','Màng và wafer đặt tại khối u','Bơm truyền cấy ghép']],
-['Qua da và niêm mạc',['Miếng dán qua da','Kim siêu nhỏ tan được','Kim siêu nhỏ rỗng và phủ thuốc','Điện di thuốc (iontophoresis)','Siêu âm dẫn thuốc (sonophoresis)','Xịt mũi','Ngậm dưới lưỡi và niêm mạc miệng','Đặt trực tràng, âm đạo','Nhỏ và cấy ghép tại mắt']],
-['Đường uống',['Viên giải phóng kéo dài','Bao tan trong ruột','Bơm thẩm thấu (OROS)','Hệ tự nhũ hoá (SEDDS, SNEDDS)','Phân tán rắn','Chất tăng hấp thu peptide (SNAC)','Hệ lưu giữ dạ dày','Phức hợp cyclodextrin','Viên in 3D']],
-['Đường hô hấp',['Bình xịt định liều (MDI)','Bột hít (DPI)','Máy khí dung','Hạt nano hít','Liposome hít']],
+['Nano vô cơ và kim loại',['Silica xốp trung bình (MSN)','Hạt nano vàng','Oxit sắt từ','Khung cơ kim (MOF)','Ống nano carbon và graphene','Chấm lượng tử','Calcium phosphate','Hydroxyapatit']],
+['Nhắm đích chủ động',['Liên hợp kháng thể–thuốc (ADC)','Liên hợp peptide–thuốc','Aptamer','Phối tử nhắm đích (folate, transferrin, RGD)','Kháng thể nano (nanobody)','Nhắm đích kép','Nhắm đích nội bào (ty thể, nhân)']],
+['Nguỵ trang sinh học',['Nguỵ trang màng tế bào','Túi ngoại bào và exosome','Lồng protein (ferritin)','Vi khuẩn và phage mang thuốc','Hồng cầu mang thuốc','Tế bào miễn dịch làm xe chở']],
+['Dẫn gen và axit nucleic',['Vector virus (AAV, lentivirus)','Liên hợp GalNAc cho siRNA','siRNA và ASO','Vaccine mRNA','CRISPR–Cas dạng RNP','Polyplex và lipopolyplex','Chỉnh sửa gen ex vivo rồi truyền lại']],
 ['Đáp ứng kích thích',['Nhạy pH','Nhạy nhiệt','Nhạy enzyme','Nhạy oxy hoá khử (GSH)','Nhạy ánh sáng','Siêu âm hội tụ và vi bọt','Dẫn hướng bằng từ trường','Tiền thuốc hoạt hoá tại đích','Giải phóng theo nhịp sinh học']],
-['Đang lên',['Robot siêu nhỏ','Chip cấy điều khiển liều','Thiết bị vi lỏng bào chế','Dẫn thuốc qua hàng rào máu não bằng siêu âm','Chỉnh sửa gen ex vivo rồi truyền lại','Công thức do AI thiết kế']]];
-const GRP0={'Hạt nano lipid':{mo:'Túi hoặc hạt làm từ lipid, mang được cả thuốc tan trong nước lẫn tan trong dầu. Gồm liposome, hạt lipid rắn và LNP cho mRNA, siRNA.',uu:'Lipid tương thích sinh học, ít độc\nNạp được nhiều loại thuốc khác nhau\nPEG hoá giúp thuốc ở lâu trong máu\nLNP đã chạy được ở quy mô hàng tỷ liều',nhuoc:'Thuốc dễ rò rỉ, khó bảo quản lâu\nPhần lớn tích tụ ở gan và lách\nPEG có thể gây phản ứng giả dị ứng và sinh kháng thể kháng PEG\nNhiều sản phẩm cần dây chuyền lạnh',ud:'Đã thương mại rộng: Doxil, AmBisome, Onpattro, vaccine mRNA COVID-19.'},
+['Vượt hàng rào sinh học',['Dẫn thuốc qua hàng rào máu não bằng siêu âm','Transcytosis qua hàng rào máu não','Thấm sâu vào khối u (iRGD)','Thoát endosome','Xuyên lớp nhầy niêm mạc','Chất tăng hấp thu peptide (SNAC)']],
+['Nano miễn dịch và theranostic',['Nano vaccine ung thư','Chất bổ trợ nano (adjuvant)','Hạt theranostic','Chất cản quang nano','Quang nhiệt và quang động (PTT, PDT)','Kích hoạt STING']],
+['Cấy ghép và tại chỗ',['Hydrogel tiêm','Gel tạo tại chỗ (in situ)','Que cấy giải phóng kéo dài','Vi cầu PLGA tiêm bắp','Stent phủ thuốc','Bóng nong phủ thuốc','Màng và wafer đặt tại khối u','Bơm truyền cấy ghép']],
+['Qua da, niêm mạc và hô hấp',['Miếng dán qua da','Kim siêu nhỏ tan được','Kim siêu nhỏ rỗng và phủ thuốc','Điện di thuốc (iontophoresis)','Siêu âm dẫn thuốc (sonophoresis)','Xịt mũi','Ngậm dưới lưỡi và niêm mạc miệng','Đặt trực tràng, âm đạo','Nhỏ và cấy ghép tại mắt','Bình xịt định liều (MDI)','Bột hít (DPI)','Máy khí dung','Hạt nano hít','Liposome hít']],
+['Đường uống',['Viên giải phóng kéo dài','Bao tan trong ruột','Bơm thẩm thấu (OROS)','Hệ tự nhũ hoá (SEDDS, SNEDDS)','Phân tán rắn','Hệ lưu giữ dạ dày','Phức hợp cyclodextrin','Viên in 3D']],
+['Đang lên',['Robot siêu nhỏ','Chip cấy điều khiển liều','Thiết bị vi lỏng bào chế','Công thức do AI thiết kế','Corona protein và số phận sinh học']]];
+const GRP0={
+'Nano vô cơ và kim loại':{mo:'Hạt làm từ silica, vàng, oxit sắt, khung cơ kim hay carbon. Cấu trúc cứng, dễ gắn thêm chức năng và nhiều loại còn dùng để chụp hình.',uu:'Kích thước và lỗ xốp kiểm soát được rất chặt\\nDiện tích bề mặt lớn, nạp được nhiều thuốc\\nNhiều loại vừa chữa vừa chụp hình được\\nĐáp ứng được với nhiệt, từ trường, ánh sáng',nhuoc:'Phần lớn không phân huỷ sinh học, tích lại trong gan lách\\nDữ liệu an toàn lâu dài còn thiếu\\nSản xuất đồng đều giữa các lô khó\\nÍt sản phẩm vượt được cửa đăng ký',ud:'Một số chất cản quang oxit sắt đã từng được phê duyệt; phần lớn còn ở tiền lâm sàng và pha sớm.'},
+'Nhắm đích chủ động':{mo:'Gắn lên bề mặt thuốc hoặc hạt một đầu nhận diện: kháng thể, mảnh kháng thể, peptide, aptamer hay phân tử nhỏ, để bám đúng tế bào mang dấu ấn đó.',uu:'Chọn lọc hơn hẳn cách để thuốc tự ngấm\\nGiảm độc trên mô lành\\nTăng lượng thuốc vào trong tế bào đích\\nĐã có nhiều thuốc được phê duyệt, nhất là ADC',nhuoc:'Dấu ấn đích thường cũng có ở mô lành\\nKhối u không đồng nhất nên có vùng không có đích\\nThêm phối tử thì dễ bị gan lách dọn sớm\\nBào chế và kiểm nghiệm phức tạp',ud:'Đã thương mại hoá mạnh ở dạng liên hợp kháng thể–thuốc và GalNAc–siRNA.'},
+'Nguỵ trang sinh học':{mo:'Mượn chính vật liệu của cơ thể làm vỏ hoặc xe chở: màng tế bào, túi ngoại bào, lồng protein, hồng cầu, thậm chí tế bào sống và vi khuẩn.',uu:'Cơ thể ít nhận ra là vật lạ nên tuần hoàn lâu\\nGiữ được khả năng tìm đường tự nhiên của tế bào gốc\\nÍt độc hơn vật liệu tổng hợp\\nVào được những nơi hạt nhân tạo khó tới',nhuoc:'Sản xuất khó chuẩn hoá, mỗi mẻ một khác\\nKiểm nghiệm và đăng ký phức tạp\\nBảo quản ngắn ngày\\nGiá thành rất cao',ud:'Phần lớn ở tiền lâm sàng; vài sản phẩm hồng cầu và túi ngoại bào đã vào pha I đến pha III.'},
+'Dẫn gen và axit nucleic':{mo:'Đưa mRNA, siRNA, oligonucleotide hay bộ công cụ chỉnh sửa gen vào đúng tế bào — phần khó nhất không phải thiết kế trình tự mà là đưa được vào trong.',uu:'Nhắm được những đích thuốc thường không với tới\\nThiết kế nhanh khi đã biết trình tự\\nMột liều có thể tác dụng hàng tháng\\nĐã có nhiều thuốc trên thị trường',nhuoc:'Hầu hết vẫn chỉ tới được gan\\nPhải thoát khỏi endosome mới có tác dụng\\nMiễn dịch bẩm sinh dễ phản ứng\\nGiá rất cao, nhiều loại cần dây chuyền lạnh',ud:'Đã thương mại rộng: vaccine mRNA, patisiran, inclisiran, nusinersen, Casgevy, Zolgensma.'},
+'Vượt hàng rào sinh học':{mo:'Các cách đi qua những bức tường của cơ thể: hàng rào máu não, lớp nhầy niêm mạc, mô đệm dày của khối u, và màng túi nội bào.',uu:'Gỡ đúng nút thắt làm thuốc thất bại\\nDùng chung được cho nhiều loại thuốc\\nNhiều cách không cần thay đổi bản thân thuốc\\nĐã có bằng chứng trên người ở hàng rào máu não',nhuoc:'Mở hàng rào thì cũng mở cho thứ khác vào\\nHiệu quả thay đổi theo từng người bệnh\\nKhó đo lượng thuốc thật sự qua được\\nPhần lớn còn ở giai đoạn sớm',ud:'Siêu âm hội tụ mở hàng rào máu não và kháng thể vận chuyển đã vào pha II, III; các hướng còn lại đa số tiền lâm sàng.'},
+'Nano miễn dịch và theranostic':{mo:'Hạt nano dùng để điều khiển hệ miễn dịch hoặc để vừa chữa vừa nhìn thấy: vaccine ung thư, chất bổ trợ, chất cản quang, quang nhiệt và quang động.',uu:'Đưa tín hiệu miễn dịch tới đúng hạch và đúng tế bào\\nHợp đồng tốt với thuốc miễn dịch đang dùng\\nThấy được thuốc đi đâu trước khi điều trị tiếp\\nTác dụng khu trú, ít ảnh hưởng toàn thân',nhuoc:'Viêm quá mức là nguy cơ thật\\nĐáp ứng rất khác nhau giữa người bệnh\\nHồ sơ đăng ký phức tạp vì vừa chẩn đoán vừa điều trị\\nChi phí cao',ud:'Vaccine mRNA ung thư cá thể hoá đang ở pha III; phần theranostic nano phần lớn còn tiền lâm sàng.'},
+'Qua da, niêm mạc và hô hấp':{mo:'Đưa thuốc qua da, mũi, miệng, mắt, đường sinh dục và phổi — những cửa ngõ không cần kim tiêm.',uu:'Không phải tiêm, người bệnh dễ chấp nhận\\nTránh được chuyển hoá lần đầu qua gan\\nTác dụng tại chỗ với liều nhỏ\\nNhiều dạng tự dùng được ở nhà',nhuoc:'Lượng thuốc qua được thường thấp và thay đổi nhiều\\nChỉ hợp với thuốc liều nhỏ\\nKỹ thuật dùng sai thì mất tác dụng, nhất là thuốc hít\\nLớp nhầy và da luôn là rào cản',ud:'Đã thương mại rộng: miếng dán, thuốc hít, thuốc nhỏ mắt; kim siêu nhỏ đang ở pha II và III.'},
+'Hạt nano lipid':{mo:'Túi hoặc hạt làm từ lipid, mang được cả thuốc tan trong nước lẫn tan trong dầu. Gồm liposome, hạt lipid rắn và LNP cho mRNA, siRNA.',uu:'Lipid tương thích sinh học, ít độc\nNạp được nhiều loại thuốc khác nhau\nPEG hoá giúp thuốc ở lâu trong máu\nLNP đã chạy được ở quy mô hàng tỷ liều',nhuoc:'Thuốc dễ rò rỉ, khó bảo quản lâu\nPhần lớn tích tụ ở gan và lách\nPEG có thể gây phản ứng giả dị ứng và sinh kháng thể kháng PEG\nNhiều sản phẩm cần dây chuyền lạnh',ud:'Đã thương mại rộng: Doxil, AmBisome, Onpattro, vaccine mRNA COVID-19.'},
 'Hạt nano polymer':{mo:'Hạt, micelle hoặc liên hợp làm từ polymer phân huỷ sinh học như PLGA, PEG, chitosan.',uu:'Giải phóng kéo dài từ vài ngày đến vài tháng\nDễ gắn thêm phối tử nhắm đích\nVật liệu đã được cơ quan quản lý chấp nhận',nhuoc:'Giải phóng ồ ạt lúc đầu (burst release)\nPLGA phân huỷ tạo môi trường acid, có thể làm hỏng protein\nKhó lặp lại giữa các mẻ và khó mở rộng quy mô',ud:'Vi cầu tiêm bắp đã thương mại từ lâu (Lupron Depot). Hạt nano nhắm đích phần lớn còn ở thử nghiệm lâm sàng.'},
 'Vật liệu vô cơ':{mo:'Hạt silica xốp, vàng, oxit sắt, khung cơ kim và vật liệu carbon dùng làm giá mang thuốc.',uu:'Kiểm soát tốt kích thước, hình dạng và lỗ xốp\nDiện tích bề mặt lớn, tải được nhiều thuốc\nKiêm chẩn đoán hình ảnh, quang nhiệt hoặc từ nhiệt',nhuoc:'Khó phân huỷ, lo ngại tích luỹ và độc tính dài hạn\nKhó sản xuất đồng đều ở quy mô lớn\nDữ liệu lâm sàng còn ít',ud:'Oxit sắt dùng làm chất tương phản và trị thiếu máu. Phần dẫn thuốc phần lớn còn tiền lâm sàng hoặc lâm sàng sớm.'},
 'Nhắm đích sinh học':{mo:'Dùng kháng thể, peptide, aptamer, phối tử hoặc màng tế bào để đưa thuốc tới đúng tế bào đích.',uu:'Chọn lọc cao nên dùng được liều thấp\nBằng chứng lâm sàng mạnh nhất hiện nay\nGalNAc đưa siRNA vào gan rất hiệu quả',nhuoc:'Giá thành cao, sản xuất phức tạp\nPhụ thuộc kháng nguyên đặc hiệu, dễ sinh kháng thuốc\nVẫn còn độc tính ngoài đích khi thuốc rơi rụng khỏi liên hợp',ud:'Hơn mười ADC và nhiều thuốc siRNA gắn GalNAc đã được phê duyệt.'},
@@ -1186,7 +1237,7 @@ $('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style=
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
-const BAN='31/12 00:47';
+const BAN='31/12 01:32';
 $('ver').textContent='Bản '+BAN;
 $('lg').onclick=()=>{const en=LANG!=='en';try{localStorage.setItem('so2027-lang',en?'en':'vi')}catch{}
  if(!en)return location.reload();batLang('en');veMood();drawVui();$('lg').textContent='VI';$('lg').title='Switch to Vietnamese';draw();drawBoard?.();drawCN();drawBao()};
