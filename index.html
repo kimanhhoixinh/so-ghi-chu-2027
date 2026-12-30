@@ -134,6 +134,7 @@ em{font-style:normal}
 #bgrid .over,.board.over{outline:3px dashed var(--red);outline-offset:3px}
 #cwrap{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;touch-action:none}
 #csvg{display:block;width:100%;height:min(72dvh,760px);cursor:grab}#csvg.keo{cursor:grabbing}
+.vi{font-size:13px;color:var(--soft);margin:6px 0 0}.vi.kh{color:var(--red);font-weight:600}
 .tn{background:var(--pink);border-radius:8px;padding:8px 11px;margin:8px 0}
 .tn p{margin:3px 0;font-size:14px;line-height:1.5}.tn .muc{font-size:15px;font-weight:600}
 .tn ul{margin:4px 0;padding-left:18px;font-size:14px;line-height:1.5}.tn li{margin:2px 0}
@@ -212,7 +213,7 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
 <details id="hpd"><summary id="hps"></summary><form id="hpf"><label for="hp">Liên kết project trên Claude</label><input id="hp" inputmode="url" autocomplete="off" placeholder="https://claude.ai/project/…"><p class="hint" id="hpm">Mở project trên claude.ai rồi sao chép địa chỉ trang. Để trống nếu muốn mở cuộc trò chuyện thường.</p><button class="main">Lưu liên kết</button></form></details><div class="row"><button type="button" id="hc">Đóng</button><a class="main" id="ho" target="_blank" rel="noopener noreferrer">Mở Claude</a></div></dialog>
 <main class="board" id="bao" hidden>
  <div class="bar"><button class="ve" data-ve>← Về sổ ngày</button><h2>Bài báo drug delivery theo tuần</h2><div class="nav row"><button id="btruoc" aria-label="Tuần trước">‹</button><button id="bnay">Tuần này</button><button id="bsau" aria-label="Tuần sau">›</button></div><button class="main" id="bcap">Cập nhật</button><button id="bhoi2">Hỏi Claude về các bài đã chọn</button></div>
- <p id="btuan"></p><p id="bsts" role="status"></p><div class="chips" id="bfil"></div><p class="row"><button id="bhoi3">Hỏi Claude tổng hợp cả tuần</button><button id="bdan3">Dán tổng hợp của Claude</button><button id="bgon">Xem gọn</button></p><div id="blist"></div>
+ <p id="btuan"></p><p id="bsts" role="status"></p><p><button id="bkhac" hidden></button></p><div class="chips" id="bfil"></div><p class="row"><button id="bhoi3">Hỏi Claude tổng hợp cả tuần</button><button id="bdan3">Dán tổng hợp của Claude</button><button id="bgon">Xem gọn</button></p><div id="blist"></div>
  <details id="bset"><summary>Nguồn, tạp chí và nhắc việc</summary>
   <p>Sổ có thể đặt sẵn việc “Đọc bài báo mới” vào 9:00 mỗi sáng thứ hai của năm 2027. Việc này nằm trong sổ như mọi việc khác: tick xong được, và Google Calendar nhắc bạn.</p>
   <button class="big" id="blich"></button><p class="hint" id="bln"></p>
@@ -539,8 +540,8 @@ $('bgrid').addEventListener('dragstart',e=>{drag=e.target.closest('[data-b]')?.d
 $('board').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.b)openCard(b.dataset.b);else if(b&&'loc'in b.dataset){loc=b.dataset.loc;drawBoard()}});
 
 // Báo khoa học: lấy bài mới từ Europe PMC, không cần Claude và không cần khoá nào
-const TC0=[['Nature Reviews Drug Discovery',122,'g'],['Nature Reviews Materials',79,'g'],['Nature Nanotechnology',38,'g'],['Nature Materials',37,'g'],['Nature Biomedical Engineering',26,'g'],['Advanced Materials',27,'g'],['Bioactive Materials',18,'c'],['Advanced Functional Materials',18.5,'g'],['Angewandte Chemie International Edition',16,'g'],['ACS Nano',15.8,'c'],['Advanced Drug Delivery Reviews',15.2,'c'],['Nature Communications',14.7,'g'],['Acta Pharmaceutica Sinica B',14.7,'c'],['Journal of the American Chemical Society',14.4,'g'],['Chemical Engineering Journal',13.3,'g'],['Nano Today',13.2,'c'],['Small',13,'c'],['Biomaterials',12.8,'c'],['Theranostics',12.4,'c'],['Molecular Therapy',12.1,'c'],['Science Advances',11.7,'g'],['Carbohydrate Polymers',10.7,'g'],['Journal of Nanobiotechnology',10.6,'c'],['Journal of Controlled Release',10.5,'c'],['Advanced Healthcare Materials',10,'c'],['Asian Journal of Pharmaceutical Sciences',10,'c'],['Proceedings of the National Academy of Sciences',9.4,'g'],['Materials Today Bio',8.7,'c'],['Biomaterials Science',6.6,'c'],['Drug Discovery Today',6.5,'c'],['Drug Delivery and Translational Research',5.4,'c'],['International Journal of Pharmaceutics',5.3,'c'],['Expert Opinion on Drug Delivery',5,'c']];
-const KW='("drug delivery" OR "drug carrier" OR nanomedicine OR liposome OR "lipid nanoparticle" OR "controlled release" OR "targeted delivery")';
+const TC0=[['Nature Reviews Drug Discovery',122,'g'],['Nature Reviews Materials',79,'g'],['Nature Nanotechnology',38,'g'],['Nature Materials',37,'g'],['Nature Biomedical Engineering',26,'g'],['Advanced Materials',27,'g'],['Bioactive Materials',18,'g'],['Advanced Functional Materials',18.5,'g'],['Angewandte Chemie International Edition',16,'g'],['ACS Nano',15.8,'g'],['Advanced Drug Delivery Reviews',15.2,'c'],['Nature Communications',14.7,'g'],['Acta Pharmaceutica Sinica B',14.7,'g'],['Journal of the American Chemical Society',14.4,'g'],['Chemical Engineering Journal',13.3,'g'],['Nano Today',13.2,'g'],['Small',13,'g'],['Biomaterials',12.8,'g'],['Theranostics',12.4,'g'],['Molecular Therapy',12.1,'g'],['Science Advances',11.7,'g'],['Carbohydrate Polymers',10.7,'g'],['Journal of Nanobiotechnology',10.6,'g'],['Journal of Controlled Release',10.5,'c'],['Advanced Healthcare Materials',10,'g'],['Asian Journal of Pharmaceutical Sciences',10,'c'],['Proceedings of the National Academy of Sciences',9.4,'g'],['Materials Today Bio',8.7,'g'],['Biomaterials Science',6.6,'g'],['Drug Discovery Today',6.5,'g'],['Drug Delivery and Translational Research',5.4,'c'],['International Journal of Pharmaceutics',5.3,'c'],['Expert Opinion on Drug Delivery',5,'c']];
+const KW='("drug delivery" OR "drug carrier" OR "delivery system" OR nanomedicine OR liposome OR "lipid nanoparticle" OR nanoparticle OR nanocarrier OR micelle OR hydrogel OR microneedle OR microsphere OR "controlled release" OR "sustained release" OR "targeted delivery" OR encapsulation OR "drug loading" OR prodrug OR "antibody-drug conjugate" OR siRNA OR "gene delivery" OR transdermal OR "oral bioavailability" OR biodistribution OR pharmacokinetics OR formulation)';
 const EPMC='https://www.ebi.ac.uk/europepmc/webservices/rest/search';
 let BAO={},baoR={},baoBusy=false,baoKho={},baoTuan='';
 const tuanCua=x=>{const d=D(x);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)};
@@ -577,11 +578,20 @@ function drawBao(){if(page!=='bao')return;if(document.activeElement!==$('btc'))$
  const co=chuoiBao().length;$('blich').textContent=co?`Bỏ việc đọc báo hằng tuần (${co} lần)`:'Đặt việc đọc báo 9:00 sáng thứ hai';
  $('bln').textContent=co?'Mỗi thứ hai sổ sẽ có sẵn việc này, bấm vào việc rồi chọn “Xem bài của tuần trước”.':'';
  $('blist').className=baoGon?'gon':'';$('bgon').textContent=baoGon?'Xem đầy đủ':'Xem gọn';
- const B=baoL(),moi=B.filter(x=>!docR(x.id)),L=baoFil==='doc'?B.filter(x=>docR(x.id)):baoFil==='moi'?moi:B;
+ const tcLoai=n=>{const x=tcList().find(y=>y[0].toLowerCase()===String(n||'').toLowerCase());return x?x[2]:'g'};
+ const dau=x=>ddDau(x.t,x.ab),hop=x=>!x.ab||dau(x).length>0;
+ const vi=x=>{const d=dau(x);
+  if(d.length)return `<p class="vi">Có mặt vì trong bài có: <span class="nd">${esc(d.join(', '))}</span></p>`;
+  if(!x.ab)return `<p class="vi kh">Bài này không có abstract công khai nên sổ chưa lọc được.</p>`;
+  return `<p class="vi kh">Không thấy dấu hiệu drug delivery trong abstract${tcLoai(x.tc)==='c'?', bài lọt vào vì tạp chí này đang để chế độ lấy mọi bài':''}. Có thể không liên quan.</p>`};
+ const B0=baoL(),ngoai=B0.filter(x=>!hop(x)),B=baoHet?B0:B0.filter(hop);
+ $('bkhac').hidden=!ngoai.length;$('bkhac').textContent=baoHet?`Đang hiện cả ${ngoai.length} bài không thấy dấu hiệu drug delivery. Ẩn lại`:`Đã ẩn ${ngoai.length} bài không thấy dấu hiệu drug delivery trong abstract. Hiện ra xem`;
+ const moi=B.filter(x=>!docR(x.id)),L=baoFil==='doc'?B.filter(x=>docR(x.id)):baoFil==='moi'?moi:B;
  put($('bfil'),B.length?[['','Tất cả ('+B.length+')'],['moi','Chưa đọc ('+moi.length+')'],['doc','Đã đọc ('+(B.length-moi.length)+')']].map(([k,t])=>`<button data-k="f${k}" data-bf="${k}" aria-pressed="${k===baoFil}">${t}</button>`).join(''):'');
  put($('blist'),L.map(x=>{const IF=tcIF(x.tc),d=docR(x.id),tn=tomNhanh(x.ab);return`<article class="bai${d?' doc':''}" data-bai="${esc(x.id)}">
   <h3>${esc(x.t)}</h3>
   <p class="tap">${esc(x.tc||'(không rõ tạp chí)')}${IF?` <span class="if">IF ${IF}</span>`:''} · ${esc(String(x.ng).slice(0,10))}${x.oa?'<span class="oa">Toàn văn miễn phí</span>':''}</p>
+  ${vi(x)}
   ${tn?`<div class="tn"><p class="muc nd">${esc(tn.muc)}</p>
    ${tn.cn.length?`<p class="cn">${tn.cn.map(c=>`<span>${esc(c)}</span>`).join('')}</p>`:''}
    ${tn.mo.length?`<p><b>Thử trên:</b> <span class="nd">${esc(tn.mo.join(', '))}</span></p>`:''}
@@ -597,7 +607,8 @@ function drawBao(){if(page!=='bao')return;if(document.activeElement!==$('btc'))$
   <label class="chk"><input type="checkbox" data-br="${esc(x.id)}"${d?' checked':''}>Đã đọc</label>${tomCua(nLuu())[tkey(x.id)]?`</div><details class="tom"><summary>Tóm tắt của Claude đã lưu vào ngày ${vn(nLuu())}</summary><p class="nd">${esc(tomCua(nLuu())[tkey(x.id)].s)}</p></details><div class="row">`:''}
   <label class="chk"><input type="checkbox" data-bc="${esc(x.id)}">Chọn để hỏi chung</label></div></article>`}).join('')
   ||(baoKho[baoTuan]?`<p>Chưa có bài nào để hiện. <a href="https://europepmc.org/search?query=${encodeURIComponent(baoQuery()[0]||'')}" target="_blank" rel="noopener noreferrer">Mở Europe PMC để tự tìm</a></p>`:'<p>Bấm “Cập nhật ngay” để lấy các bài mới nhất.</p>'))}
-let baoFil='',baoGon=false;try{baoGon=localStorage.getItem('so2027-bao-gon')==='1'}catch{}
+let baoFil='',baoGon=false,baoHet=false;try{baoGon=localStorage.getItem('so2027-bao-gon')==='1'}catch{}
+$('bkhac').onclick=()=>{baoHet=!baoHet;drawBao()};
 $('bgon').onclick=()=>{baoGon=!baoGon;try{localStorage.setItem('so2027-bao-gon',baoGon?'1':'0')}catch{};drawBao()};
 // Tóm tắt do Claude viết, người dùng dán lại: cất vào chính ngày thứ hai đó nên nó nằm trong lịch
 const tomCua=s=>S[s]?.tom||{};
@@ -645,6 +656,11 @@ $('btcm').onclick=()=>{$('btc').value=tcText(TC0);$('bsm').textContent='Đã đi
 $('btcs').onclick=()=>{baoKho={};luuBao({tc:tcParse($('btc').value)},'Đã lưu cài đặt.');layBao(1)};
 async function luuBao(o,msg){BAO={...BAO,...o};drawBao();try{await db.doc('settings/bao').set(BAO);if(msg)$('bsm').textContent=msg}catch{$('bsm').textContent='Chưa lưu được cài đặt.'}}
 // Đặt việc đọc báo vào sổ: một chuỗi việc lặp hằng tuần, giống mọi việc khác
+// Vài tạp chí đăng đủ thứ, không riêng drug delivery: chuyển chúng sang chế độ lọc từ khoá
+const RONG=['bioactive materials','acs nano','acta pharmaceutica sinica b','nano today','small','biomaterials','theranostics','molecular therapy','journal of nanobiotechnology','advanced healthcare materials','materials today bio','biomaterials science','drug discovery today'];
+function doiRong(){if(!BAO.tc||!BAO.tc.length||BAO.tcv===2)return;
+ const L=BAO.tc.map(x=>Array.isArray(x)&&x[2]==='c'&&RONG.includes(String(x[0]).toLowerCase().trim())?[x[0],x[1],'g']:x);
+ const doi=L.some((x,i)=>x!==BAO.tc[i]);baoKho={};luuBao({tc:L,tcv:2});if(doi)toast('Đã chỉnh danh sách tạp chí: vài tạp chí đăng đủ thứ nay chỉ lấy bài có từ khoá drug delivery.');}
 const RID_BAO='r-bao-khoa-hoc';
 const chuoiBao=()=>Object.keys(S).flatMap(s=>Object.entries(S[s].tasks||{}).filter(([,t])=>t&&t.rid===RID_BAO).map(([id])=>[s,id]));
 function datLichBao(){const d=D(today());d.setDate(d.getDate()+((8-d.getDay())%7||7));const dau=ok(iso(d))?iso(d):'2027-01-04',L=lanRa(dau,'w','2027-12-31');
@@ -906,7 +922,7 @@ $('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style=
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
-const BAN='30/12 17:39';
+const BAN='30/12 17:58';
 $('ver').textContent='Bản '+BAN;
 $('lg').onclick=()=>{const en=LANG!=='en';try{localStorage.setItem('so2027-lang',en?'en':'vi')}catch{}
  if(!en)return location.reload();batLang('en');$('lg').textContent='VI';$('lg').title='Switch to Vietnamese';draw();drawBoard?.();drawCN();drawBao()};
@@ -954,7 +970,7 @@ const idle=()=>!document.querySelector('dialog[open]')&&!$('new').value&&!Object
   msg=!x.online?(x.dirty?'Đã lưu trên máy, sẽ gửi khi có mạng':'Đang không có mạng'):!x.valid?(x.dirty?'Đã lưu trên máy. Đăng nhập để gửi lên Drive.':'Phiên Google đã hết hạn.')
    :x.err&&x.err!=='needs_reauth'?'Đã lưu trên máy, chưa gửi lên Drive: '+(why[x.err]||'có lỗi, sẽ tự thử lại')+'.':x.dirty?'Đang gửi lên Google Drive…':!x.pulled?'Đang mở sổ…':'Đã lưu vào Google Drive';if(So.error&&need)msg=So.error;state()});
  db.collection('cn').onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();CN=n;drawCN()});
- db.doc('settings/bao').onSnapshot(d=>{const v=d.exists&&d.data();if(v&&typeof v==='object'){BAO={...BAO,...v};drawBao();if(BAO.ev&&So.canCal){const ev=BAO.ev;So.calDel(ev).then(()=>luuBao({ev:'',nhac:false})).catch(()=>{})}}});
+ db.doc('settings/bao').onSnapshot(d=>{const v=d.exists&&d.data();if(v&&typeof v==='object'){BAO={...BAO,...v};drawBao();doiRong();if(BAO.ev&&So.canCal){const ev=BAO.ev;So.calDel(ev).then(()=>luuBao({ev:'',nhac:false})).catch(()=>{})}}});
  db.collection('bao').onSnapshot(q=>{const n={};for(const d of q.docs)if(d.data())n[d.id]=1;baoR=n;drawBao()});
  db.doc('settings/claude').onSnapshot(d=>{const x=d.exists&&d.data()?.pj;pj=/^[\w-]{8,80}$/.test(x)?x:''});
  db.collection('board').onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();B=n;drawBoard()});
