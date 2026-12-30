@@ -130,7 +130,7 @@ em{font-style:normal}
 <div id="gate" hidden><div><h1>Sổ ghi chú 2027</h1><div id="gin" hidden><p>Ghi chú, việc cần làm và ảnh minh chứng được lưu trong Google Drive của bạn. Đăng nhập cùng một tài khoản trên điện thoại và máy tính để thấy chung một sổ.</p><p id="gerr" role="alert"></p><button class="main" id="glog">Đăng nhập bằng Google</button><p class="hint">Sổ chỉ thấy các tệp do chính nó tạo trong Drive, và dùng quyền lịch để đặt nhắc việc. Hãy cho phép cả hai. <a href="quyen-rieng-tu.html" style="color:inherit">Quyền riêng tư</a></p></div>
 <div id="gset" hidden><p><b>Còn một bước cài đặt.</b> Tạo Client ID trong Google Cloud với hai địa chỉ dưới đây, rồi điền mã đó vào tệp config.js.</p><p>Authorized JavaScript origins</p><code id="go"></code><p>Authorized redirect URIs</p><code id="gr"></code></div></div></div>
 <div class="wrap">
-<header><div><h1>Sổ ghi chú 2027</h1><p id="year"></p></div><div class="right"><div><div id="state" role="status">Đang mở sổ…</div><div id="cst" role="status"></div></div><button class="main" id="vb">Vision board</button><button class="main" id="db">Dữ liệu</button></div></header>
+<header><div><h1>Sổ ghi chú 2027</h1><p id="year"></p></div><div class="right"><div><div id="state" role="status">Đang mở sổ…</div><div id="cst" role="status"></div></div><button class="main" id="vb">Vision board</button><button class="main" id="hoi">Hỏi Claude</button><button class="main" id="db">Dữ liệu</button></div></header>
 <nav id="tabs" aria-label="Các tháng"></nav>
 <main class="book">
 <section class="left">
@@ -153,6 +153,10 @@ em{font-style:normal}
 <main class="board" id="board" hidden><textarea id="bcau" rows="1" maxlength="200" aria-label="Câu của năm" placeholder="Viết câu của năm 2027…"></textarea>
 <div class="bar"><button class="main" id="banh">Thêm ảnh</button><button class="main" id="bchu">Thêm mục tiêu</button><p id="bsum"></p></div>
 <div class="chips" id="bchips"></div><div id="bno"><h2>Năm 2027 bạn muốn mình ra sao?</h2><p>Dán ảnh nơi muốn đến, điều muốn có, người muốn trở thành. Viết thêm vài mục tiêu, và đánh dấu khi đạt được.</p></div><div id="bgrid"></div></main></div>
+<dialog id="hd" aria-labelledby="hh"><h2 id="hh">Hỏi Claude</h2><div class="chips" id="hg" style="margin:10px 0"></div>
+<label for="hq">Câu hỏi của bạn</label><textarea id="hq" maxlength="1500" style="min-height:76px"></textarea>
+<label class="chk"><input type="checkbox" id="hk"><span id="hkl"></span></label><pre id="hx" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:15px;max-height:22dvh;overflow:auto;background:var(--faint);padding:10px;border-radius:8px;margin:0 0 8px"></pre>
+<p class="hint" id="hm" role="status"></p><div class="row"><button type="button" id="hc">Đóng</button><a class="main" id="ho" target="_blank" rel="noopener noreferrer">Mở Claude</a></div></dialog>
 <input id="bpick" type="file" accept="image/*" multiple hidden>
 <dialog id="bdlg" aria-labelledby="bdh"><form method="dialog" id="bf"><h2 id="bdh"></h2><img id="bimg" alt=""><label for="btxt" id="blb"></label><textarea id="btxt" maxlength="300"></textarea>
 <label for="bmang">Lĩnh vực</label><select id="bmang"></select><div id="bmw" style="margin-top:12px"><label>Màu thẻ</label><div class="mau" id="bmau"></div></div>
@@ -367,6 +371,18 @@ function moveTo(id,to){if(id===to||!B[id])return;const L=cards().map(x=>x[0]);pl
 const step=n=>()=>{const{id}=bE,V=cards().filter(x=>!loc||x[1].mang===loc).map(x=>x[0]),to=V[V.indexOf(id)+n];$('bdlg').close();if(to)moveTo(id,to)};$('btr').onclick=step(-1);$('bsa').onclick=step(1);
 $('bgrid').addEventListener('dragstart',e=>{drag=e.target.closest('[data-b]')?.dataset.b||'';e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','')});$('bgrid').addEventListener('dragend',()=>{drag='';mark(null)});
 $('board').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.b)openCard(b.dataset.b);else if(b&&'loc'in b.dataset){loc=b.dataset.loc;drawBoard()}});
+
+// Hỏi Claude: chỉ soạn sẵn câu hỏi rồi mở claude.ai. Sổ không giữ khoá nào và không tự gửi gì đi
+const GOI={ngay:['Sắp xếp giúp tôi những việc này cho hợp lý','Chia việc lớn nhất thành các bước nhỏ','Nhận xét ngày của tôi và gợi ý cho ngày mai'],bang:['Biến các mục tiêu này thành kế hoạch từng tháng','Tôi nên bắt đầu từ mục tiêu nào?','Gợi ý việc nhỏ mỗi ngày để đạt các mục tiêu này']};
+function kem(){if(onBoard)return[B.cau?.text&&'Câu của năm: '+B.cau.text,...cards().filter(x=>x[1].text).map(([,c])=>`- ${c.text}${c.mang?` (${c.mang})`:''}${c.done?', đã đạt được':''}`)].filter(Boolean).join('\n');
+ const n=(S[sel]?.note||'').trim(),L=tasks(sel).map(([,t])=>`- [${t.done?'x':' '}] ${t.time?span(t)+' ':''}${t.text}`);return[L.join('\n'),n&&'Ghi chú: '+n].filter(Boolean).join('\n')}
+function cauHoi(){const k=kem(),on=$('hk').checked&&k,q=$('hq').value.trim();$('hx').hidden=!on;$('hx').textContent=k;
+ const t=[q,on&&(onBoard?'Vision board năm 2027 của tôi:':`Sổ của tôi ngày ${vn(sel)}/2027:`)+'\n'+k].filter(Boolean).join('\n\n'),u='https://claude.ai/new?q='+encodeURIComponent(t),dai=u.length>7000;
+ $('ho').href=dai?'https://claude.ai/new':u;$('hm').textContent=dai?'Nội dung dài nên Claude sẽ mở trang trống. Hãy dán (câu hỏi đã được sao chép sẵn).':'Câu hỏi cũng được sao chép. Nếu Claude mở ra mà ô chat trống, hãy dán vào.';return t}
+$('hoi').onclick=()=>{const k=kem();$('hq').value='';$('hk').checked=!!k;$('hk').disabled=!k;$('hkl').textContent=onBoard?(k?'Gửi kèm chữ trên vision board':'Bảng chưa có chữ để gửi kèm'):k?`Gửi kèm việc và ghi chú ngày ${vn(sel)}`:'Ngày này chưa ghi gì để gửi kèm';
+ $('hg').innerHTML=GOI[onBoard?'bang':'ngay'].map(x=>`<button type="button">${x}</button>`).join('');cauHoi();$('hd').showModal()};
+$('hg').onclick=e=>{if(e.target.matches('button')){$('hq').value=e.target.textContent;cauHoi()}};$('hq').oninput=$('hk').onchange=cauHoi;$('hc').onclick=()=>$('hd').close();
+$('ho').onclick=e=>{const t=cauHoi();if(!$('hq').value.trim()){e.preventDefault();$('hm').textContent='Hãy viết câu hỏi hoặc chọn một gợi ý.';return $('hq').focus()}navigator.clipboard?.writeText(t).catch(()=>{});setTimeout(()=>$('hd').close(),300)};
 
 // Nhắc việc khi trang đang mở. Việc đã báo được nhớ trên từng máy
 $('etm').oninput=()=>$('etm').setCustomValidity('');
