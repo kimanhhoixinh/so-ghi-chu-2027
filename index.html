@@ -109,12 +109,28 @@ a.main{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;bor
 @media(max-width:430px){.clip em{display:none}.nav{flex-direction:column}}
 em{font-style:normal}
 #gate{position:fixed;inset:0;z-index:9;background:var(--bg);overflow:auto;display:grid;place-items:center;padding:16px}#gate>div{background:var(--paper);border:8px solid var(--cover);border-radius:10px;padding:28px 24px;width:min(560px,100%)}#gate p{margin:12px 0}#gate button.main{width:100%;min-height:52px;font-size:17px}#gate code,#dt code{display:block;padding:10px;background:var(--faint);border-radius:6px;overflow-wrap:anywhere;font-size:15px;margin:4px 0 12px;user-select:all}#gerr{color:var(--red);font-weight:600}
-#dt .big{width:100%;margin-top:8px;border:1.5px solid var(--cover)}#dt h3{font-size:16px;margin:18px 0 4px}#dt p{margin:0 0 6px}.right{display:flex;gap:8px;align-items:center}
+#dt .big{width:100%;margin-top:8px;border:1.5px solid var(--cover)}#dt h3{font-size:16px;margin:18px 0 4px}#dt p{margin:0 0 6px}.board{background:var(--paper);border:solid var(--cover);border-width:8px 8px 12px;border-radius:14px;padding:clamp(14px,2.5vw,28px);background-image:repeating-linear-gradient(0deg,transparent 0 27px,var(--line) 27px 28px),repeating-linear-gradient(90deg,transparent 0 27px,var(--faint) 27px 28px)}
+#bcau{font:clamp(28px,4.500vw,46px)/1.2 var(--hand);text-align:center;border-color:transparent;background:transparent;resize:none;display:block;field-sizing:content;min-height:64px;overflow:hidden}#bcau:hover{background:var(--faint)}#bcau:focus{background:var(--paper);border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px}.bar p{margin:0 0 0 auto;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.chips:empty{display:none}.chips button{background:var(--paper);border:1.5px solid var(--soft);font-size:15px}.chips [aria-pressed=true]{background:var(--cover);border-color:var(--cover);color:#fff}
+#bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));grid-auto-flow:dense;gap:18px}
+#bgrid button{position:relative;padding:8px;min-height:0;aspect-ratio:1;border-radius:3px;background:var(--paper);box-shadow:0 2px 8px #0005;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);text-align:center}
+#bgrid button:hover{background:var(--paper);box-shadow:0 5px 16px #0006}#bgrid .to{grid-column:span 2;grid-row:span 2}
+#bgrid img{flex:1;min-height:0;width:100%;object-fit:cover;background:var(--faint)}#bgrid span{font:21px/1.2 var(--hand);padding:7px 4px 1px;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex:none}
+#bgrid .chu{justify-content:center;padding:16px}#bgrid .chu span{font-size:clamp(23px,2.200vw,30px);-webkit-line-clamp:6;padding:0}#bgrid .to.chu span{font-size:clamp(32px,4.500vw,56px)}
+#bgrid .m1,#bgrid .m1:hover{background:#35208a;color:#fff}#bgrid .m2,#bgrid .m2:hover{background:#c91f44;color:#fff}#bgrid .m3,#bgrid .m3:hover{background:#ffd84d;color:#35208a}#bgrid .m4,#bgrid .m4:hover{background:#ffdde4;color:#35208a}
+#bgrid em{position:absolute;top:14px;right:14px;background:var(--red);color:var(--paper);font-weight:600;font-size:14px;padding:3px 10px;border-radius:20px;box-shadow:0 0 0 2px var(--paper)}
+#bgrid .cho{aspect-ratio:1;display:grid;place-items:center;background:var(--pink);border-radius:3px;font:16px/1.4 inherit;padding:12px;-webkit-line-clamp:none}
+#bgrid .over,.board.over{outline:3px dashed var(--red);outline-offset:3px}
+#bno{max-width:620px;margin:12px auto 28px;text-align:center}#bno h2{font:30px/1.2 var(--hand)}#bno p{margin:8px 0;background:var(--paper)}
+#bdlg img{display:block;max-width:100%;max-height:24dvh;margin:0 auto 12px}#bdlg textarea{min-height:76px}.mau{display:flex;gap:8px;margin:6px 0 12px}.mau button{width:44px;padding:0;border:2px solid var(--line)}.mau [aria-pressed=true]{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){#bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#bgrid span{font-size:18px}.right{flex-wrap:wrap}.right>:not(button){flex-basis:100%}.bar p{margin:0;width:100%}}
+.right{display:flex;gap:8px;align-items:center}
 </style><script src="config.js"></script><script src="zip.js"></script><script src="google.js"></script></head><body>
 <div id="gate" hidden><div><h1>Sổ ghi chú 2027</h1><div id="gin" hidden><p>Ghi chú, việc cần làm và ảnh minh chứng được lưu trong Google Drive của bạn. Đăng nhập cùng một tài khoản trên điện thoại và máy tính để thấy chung một sổ.</p><p id="gerr" role="alert"></p><button class="main" id="glog">Đăng nhập bằng Google</button><p class="hint">Sổ chỉ thấy các tệp do chính nó tạo trong Drive, và dùng quyền lịch để đặt nhắc việc. Hãy cho phép cả hai. <a href="quyen-rieng-tu.html" style="color:inherit">Quyền riêng tư</a></p></div>
 <div id="gset" hidden><p><b>Còn một bước cài đặt.</b> Tạo Client ID trong Google Cloud với hai địa chỉ dưới đây, rồi điền mã đó vào tệp config.js.</p><p>Authorized JavaScript origins</p><code id="go"></code><p>Authorized redirect URIs</p><code id="gr"></code></div></div></div>
 <div class="wrap">
-<header><div><h1>Sổ ghi chú 2027</h1><p id="year"></p></div><div class="right"><div><div id="state" role="status">Đang mở sổ…</div><div id="cst" role="status"></div></div><button class="main" id="db">Dữ liệu</button></div></header>
+<header><div><h1>Sổ ghi chú 2027</h1><p id="year"></p></div><div class="right"><div><div id="state" role="status">Đang mở sổ…</div><div id="cst" role="status"></div></div><button class="main" id="vb">Vision board</button><button class="main" id="db">Dữ liệu</button></div></header>
 <nav id="tabs" aria-label="Các tháng"></nav>
 <main class="book">
 <section class="left">
@@ -133,7 +149,16 @@ em{font-style:normal}
  <div class="sec"><label for="note">Ghi chú trong ngày</label><textarea id="note" disabled placeholder="Đang mở…" maxlength="50000"></textarea></div>
  <div class="sec"><div class="row"><h2 style="font-size:16px">Ảnh và tệp của ngày</h2><button class="clip" data-up="">Thêm tệp</button></div>
  <p class="hint">Nhận mọi loại tệp: ảnh, video, PDF, Word, Excel. Tệp được cất trong Google Drive của bạn.</p><div id="dfs" class="fs"></div></div>
-</section></main></div>
+</section></main>
+<main class="board" id="board" hidden><textarea id="bcau" rows="1" maxlength="200" aria-label="Câu của năm" placeholder="Viết câu của năm 2027…"></textarea>
+<div class="bar"><button class="main" id="banh">Thêm ảnh</button><button class="main" id="bchu">Thêm mục tiêu</button><p id="bsum"></p></div>
+<div class="chips" id="bchips"></div><div id="bno"><h2>Năm 2027 bạn muốn mình ra sao?</h2><p>Dán ảnh nơi muốn đến, điều muốn có, người muốn trở thành. Viết thêm vài mục tiêu, và đánh dấu khi đạt được.</p></div><div id="bgrid"></div></main></div>
+<input id="bpick" type="file" accept="image/*" multiple hidden>
+<dialog id="bdlg" aria-labelledby="bdh"><form method="dialog" id="bf"><h2 id="bdh"></h2><img id="bimg" alt=""><label for="btxt" id="blb"></label><textarea id="btxt" maxlength="300"></textarea>
+<label for="bmang">Lĩnh vực</label><select id="bmang"></select><div id="bmw" style="margin-top:12px"><label>Màu thẻ</label><div class="mau" id="bmau"></div></div>
+<label class="chk"><input type="checkbox" id="bto">Hiện cỡ lớn</label><label class="chk"><input type="checkbox" id="bdone">Đã đạt được</label>
+<div class="row" id="bmv"><button type="button" id="btr">Chuyển lên trước</button><button type="button" id="bsa">Chuyển ra sau</button></div>
+<div class="row"><button type="button" class="del" id="bxoa">Xoá</button><span><button type="button" id="bhuy">Huỷ</button> <button class="main">Lưu</button></span></div></form></dialog>
 <input id="pick" type="file" multiple hidden >
 <dialog id="edit" aria-labelledby="eh"><form method="dialog" id="ef"><h2 id="eh">Sửa việc</h2><label for="et">Nội dung</label><textarea id="et" maxlength="1000"></textarea><label for="ed">Ngày</label><input id="ed" type="date" min="2027-01-01" max="2027-12-31" required><div class="two"><div><label for="etm">Bắt đầu</label><input id="etm" type="time"></div><div><label for="een">Kết thúc</label><input id="een" type="time"></div></div><label for="erm">Nhắc việc</label><select id="erm"><option value="0">Đúng giờ bắt đầu</option><option value="5">Trước 5 phút</option><option value="10">Trước 10 phút</option><option value="15">Trước 15 phút</option><option value="30">Trước 30 phút</option><option value="60">Trước 1 giờ</option><option value="-1">Không nhắc</option></select>
 <div class="row"><button type="button" class="del" id="ex">Xoá việc</button><span><button type="button" id="ec">Huỷ</button> <button class="main">Lưu</button></span></div></form></dialog>
@@ -228,7 +253,7 @@ function drawDay(){const l=lunar(sel),T=tasks(sel);
  $('empty').hidden=mode!=='ds'||!!T.length||!ready;
  put($('dfs'),thumbs(S[sel],''));
  const n=$('note'),v=S[sel]?.note||'';if((n.dataset.d!==sel||document.activeElement!==n)&&n.value!==v)n.value=v;n.dataset.d=sel}
-function go(s,keepHash){if(!ok(s))return;const old=sel;sel=s;draw();if(!keepHash)try{history.replaceState(null,'','#'+s)}catch{}
+function go(s,keepHash){if(!ok(s))return;showBoard(false);const old=sel;sel=s;draw();if(!keepHash)try{history.replaceState(null,'','#'+s)}catch{}
  if(old.slice(0,7)!==s.slice(0,7)||go.first!==1){go.first=1;const b=$('tabs').querySelector('[aria-current=true]');$('tabs').scrollLeft=b.offsetLeft-$('tabs').offsetLeft-$('tabs').clientWidth/2+b.offsetWidth/2}}
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 function find(){const q=plain($('q').value.trim());if(!q)return put($('found'),'');const r=[];
@@ -246,12 +271,13 @@ const uid=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 // Tệp
 const EXT={pdf:'application/pdf',txt:'text/plain',csv:'text/csv',md:'text/markdown',json:'application/json',mp4:'video/mp4',webm:'video/webm',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp'};
 async function shrink(f){const u=URL.createObjectURL(f);try{const i=new Image;i.src=u;await i.decode();const k=Math.min(1,2000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
+async function prep(f){const ext=f.name.split('.').pop().toLowerCase();let type=f.type||EXT[ext]||'application/octet-stream',blob=f,name=f.name.slice(0,200);
+ if((/^image\//.test(f.type)||/^hei[cf]$/.test(ext))&&ext!=='gif'&&ext!=='svg'&&(f.size>1.5e6||!/^image\/(png|jpeg|webp)$/.test(type))){try{const b=await shrink(f);if(b){blob=b;type='image/jpeg';name=name.replace(/(\.[^.]*)?$/,'.jpg')}}catch{}}
+ if(!blob.size)throw{own:'tệp trống'};return{blob,name,type}}
 async function upload(list,s,tid){if(!list.length)return;if(!So.valid||!navigator.onLine)return toast(navigator.onLine?'Hãy đăng nhập Google lại rồi thêm tệp.':'Cần có mạng để thêm tệp.');
  const k=s+'|'+tid,bad=[];up[k]=(up[k]||0)+list.length;drawDay();
- for(const f of list){const ext=f.name.split('.').pop().toLowerCase();let type=f.type||EXT[ext]||'application/octet-stream',blob=f,name=f.name.slice(0,200);
-  try{
-   if((/^image\//.test(f.type)||/^hei[cf]$/.test(ext))&&ext!=='gif'&&ext!=='svg'&&(f.size>1.5e6||!/^image\/(png|jpeg|webp)$/.test(type))){try{const b=await shrink(f);if(b){blob=b;type='image/jpeg';name=name.replace(/(\.[^.]*)?$/,'.jpg')}}catch{}}
-   if(!blob.size)throw{own:'tệp trống'};
+ for(const f of list){
+  try{const{blob,name,type}=await prep(f);
    const id=await So.upload(blob,name,type),rec={files:{[id]:{name,type,size:blob.size,at:Date.now()}}};
    const cur=tid&&Object.keys(S).find(d=>S[d]?.tasks?.[tid]);
    patch(tid?cur||s:s,tid&&cur?{tasks:{[tid]:rec}}:rec);
@@ -263,9 +289,9 @@ const ask=t=>{target=[sel,t];$('pick').value='';$('pick').click()};
 $('pick').onchange=e=>upload([...e.target.files],...target);
 const hit=e=>e.target.closest?.('#list li')||$('day');let over;
 const mark=x=>{over?.classList.remove('over');over=x;x?.classList.add('over')};
-addEventListener('dragover',e=>{e.preventDefault();mark(e.target.closest?.('#day')?hit(e):null)});
+addEventListener('dragover',e=>{e.preventDefault();mark(e.target.closest?.('#day')?hit(e):onBoard?(drag?e.target.closest?.('#bgrid button'):e.target.closest?.('#board')):null)});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)mark(null)});
-addEventListener('drop',e=>{e.preventDefault();if(over&&e.dataTransfer.files.length)upload([...e.dataTransfer.files],sel,over.dataset.t||'');mark(null)});
+addEventListener('drop',e=>{e.preventDefault();if(onBoard){if(drag&&over?.dataset.b)moveTo(drag,over.dataset.b);else if(over&&e.dataTransfer.files.length)addPics([...e.dataTransfer.files])}else if(over&&e.dataTransfer.files.length)upload([...e.dataTransfer.files],sel,over.dataset.t||'');mark(null)});
 
 // Thao tác
 const mk=(text,time,end)=>({text,time:time||null,end:end&&end!==time?end:null,rem:0,done:false,at:Date.now(),files:{}});
@@ -299,10 +325,48 @@ $('ex').onclick=()=>{const[s,id]=E;$('edit').close();if(!S[s].tasks?.[id])return
 $('vx').onclick=()=>{const{s,t,id,f}=V,w=v=>patch(s,t?{tasks:{[t]:{files:{[id]:v}}}}:{files:{[id]:v}});$('view').close();w(null);toast('Đã xoá tệp.',()=>w(f),wipe([id]))};
 const saveAs=(b,n)=>{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
 $('vs').onclick=async()=>{const{f,id}=V;try{saveAs(await So.blob(id),f.name)}catch{$('view').close();toast('Chưa tải về được. Thử nút Mở trong Drive.')}};
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea,dialog')||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowLeft')go(shift(sel,-1));if(e.key==='ArrowRight')go(shift(sel,1))});
-addEventListener('hashchange',()=>go(location.hash.slice(1),1));
+addEventListener('keydown',e=>{if(onBoard||e.target.closest('input,textarea,dialog')||e.altKey||e.metaKey||e.ctrlKey)return;if(e.key==='ArrowLeft')go(shift(sel,-1));if(e.key==='ArrowRight')go(shift(sel,1))});
+addEventListener('hashchange',()=>location.hash==='#vision-board'?showBoard(true):go(location.hash.slice(1),1));
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(P[sel])flush()}else draw()});
 setInterval(()=>{if(draw.t!==today()){draw.t=today();draw()}else if(sel===today()){drawDay()}},60000);
+
+// Vision board: mỗi thẻ là một bản ghi board/<mã>; câu của năm là board/cau
+let B={},onBoard=false,drag='',loc='',bE=null;
+const cards=()=>Object.entries(B).filter(([k,v])=>k!=='cau'&&v&&v.at).sort((a,b)=>(a[1].o-b[1].o)||(a[0]<b[0]?-1:1));
+const putCard=(id,v)=>{B={...B,[id]:v};drawBoard();return db?.doc('board/'+id).set(v).catch(()=>toast('Chưa lưu được thẻ này vào máy. Hãy thử lại.'))};
+const last=()=>Math.max(0,...cards().map(x=>x[1].o||0))+1;
+function showBoard(on){if(onBoard===on)return;onBoard=on;document.querySelector('.book').hidden=$('tabs').hidden=on;$('board').hidden=!on;$('vb').textContent=on?'Về sổ ngày':'Vision board';if(on)drawBoard();scrollTo(0,0)}
+function drawBoard(){if(!onBoard)return;const C=cards(),has=MANG.filter(m=>C.some(x=>x[1].mang===m));if(loc&&!has.includes(loc))loc='';
+ if(document.activeElement!==$('bcau')&&$('bcau').value!==(B.cau?.text||''))$('bcau').value=B.cau?.text||'';fit();
+ put($('bchips'),has.length?['',...has].map(m=>`<button data-k="l${m}" data-loc="${m}" aria-pressed="${m===loc}">${m||'Tất cả'}</button>`).join(''):'');
+ put($('bgrid'),C.filter(x=>!loc||x[1].mang===loc).map(([id,c])=>`<button data-k="${esc(id)}" data-b="${esc(id)}" draggable="true" class="${c.file?'':'chu m'+(+c.mau||0)}${c.to?' to':''}" aria-label="${esc((c.text||'Ảnh')+(c.done?', đã đạt được':''))}">${c.file?`<img data-src="${esc(c.file.id)}" alt="" draggable="false">`:''}${c.text?`<span>${esc(c.text)}</span>`:''}${c.done?'<em>Đã đạt được</em>':''}</button>`).join('')+(up.board?`<span class="cho">Đang tải lên ${up.board} ảnh…</span>`:''));
+ $('bno').hidden=!ready||!!C.length||!!up.board;const n=C.filter(x=>x[1].done).length;$('bsum').textContent=C.length&&n?`Đã đạt được ${n} trên ${C.length}`:''}
+const fit=()=>{const t=$('bcau');t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};
+$('vb').onclick=()=>{if(onBoard)go(sel);else{showBoard(true);try{history.replaceState(null,'','#vision-board')}catch{}}};
+$('bcau').oninput=()=>{fit();clearTimeout($('bcau')._t);$('bcau')._t=setTimeout(cau,800)};$('bcau').onblur=cau;
+$('bcau').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();e.target.blur()}};
+function cau(){clearTimeout($('bcau')._t);const t=$('bcau').value.trim();if(t!==(B.cau?.text||''))putCard('cau',{text:t})}
+async function addPics(L){if(!L.length)return;if(!So.valid||!navigator.onLine)return toast(navigator.onLine?'Hãy đăng nhập Google lại rồi thêm ảnh.':'Cần có mạng để thêm ảnh.');
+ const bad=[];up.board=(up.board||0)+L.length;drawBoard();
+ for(const f of L){try{const{blob,name,type}=await prep(f);if(!/^image\/(png|jpeg|gif|webp|svg\+xml|avif)$/.test(type))throw{own:'không phải ảnh mở được'};const id=await So.upload(blob,name,type);await putCard(uid(),{file:{id,name,type,size:blob.size,at:Date.now()},text:'',mang:loc,to:false,done:false,o:last(),at:Date.now()})}
+  catch(e){bad.push(f.name+': '+(e?.own||why[e?.code]||'chưa tải lên được'))}if(!--up.board)delete up.board;drawBoard()}
+ if(bad.length)toast(bad.slice(0,3).join('. '))}
+$('banh').onclick=()=>{$('bpick').value='';$('bpick').click()};$('bpick').onchange=e=>addPics([...e.target.files]);
+const mau=i=>{for(const b of $('bmau').children)b.setAttribute('aria-pressed',b.dataset.mau==i)};
+function openCard(id){const c=id?B[id]:{text:'',mang:loc,mau:1+cards().length%4};bE={id,c,mau:+c.mau||0};$('bdh').textContent=c.file?'Ảnh trên bảng':id?'Sửa mục tiêu':'Mục tiêu mới';$('blb').textContent=c.file?'Lời ghi dưới ảnh':'Nội dung';
+ $('bimg').hidden=!c.file;$('bimg').removeAttribute('src');if(c.file)So.url(c.file.id).then(u=>{if(bE?.id===id)$('bimg').src=u},()=>{});
+ $('btxt').value=c.text||'';$('bmang').value=c.mang||'';$('bmw').hidden=!!c.file;mau(bE.mau);$('bto').checked=!!c.to;$('bdone').checked=!!c.done;$('bmv').hidden=$('bxoa').hidden=!id;$('bdlg').showModal();if(!id)$('btxt').focus()}
+$('bchu').onclick=()=>openCard('');$('bhuy').onclick=()=>$('bdlg').close();
+$('bmau').onclick=e=>{const i=e.target.dataset.mau;if(i)mau(bE.mau=+i)};
+$('bf').onsubmit=e=>{const{id,c}=bE,t=$('btxt').value.trim();if(!c.file&&!t){e.preventDefault();return $('btxt').focus()}
+ putCard(id||uid(),{o:last(),at:Date.now(),...(id&&B[id]||c),text:t,mang:$('bmang').value,mau:bE.mau,to:$('bto').checked,done:$('bdone').checked})};
+$('bxoa').onclick=()=>{const{id}=bE,c=B[id];$('bdlg').close();if(!c)return;putCard(id,null);toast('Đã xoá khỏi bảng.',()=>putCard(id,c),c.file?wipe([c.file.id]):undefined)};
+// Đổi chỗ: đặt thẻ vào giữa hai thẻ kề nhau
+function place2(id,i){const L=cards().filter(x=>x[0]!==id),a=L[i-1]?.[1].o,b=L[i]?.[1].o;return putCard(id,{...B[id],o:a==null?(b??1)-1:b==null?a+1:(a+b)/2})}
+function moveTo(id,to){if(id===to||!B[id])return;const L=cards().map(x=>x[0]);place2(id,L.indexOf(to))}
+const step=n=>()=>{const{id}=bE,V=cards().filter(x=>!loc||x[1].mang===loc).map(x=>x[0]),to=V[V.indexOf(id)+n];$('bdlg').close();if(to)moveTo(id,to)};$('btr').onclick=step(-1);$('bsa').onclick=step(1);
+$('bgrid').addEventListener('dragstart',e=>{drag=e.target.closest('[data-b]')?.dataset.b||'';e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','')});$('bgrid').addEventListener('dragend',()=>{drag='';mark(null)});
+$('board').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.b)openCard(b.dataset.b);else if(b&&'loc'in b.dataset){loc=b.dataset.loc;drawBoard()}});
 
 // Nhắc việc khi trang đang mở. Việc đã báo được nhớ trên từng máy
 $('etm').oninput=()=>$('etm').setCustomValidity('');
@@ -373,7 +437,10 @@ $('snd').onchange=()=>{try{localStorage.setItem('so2027-chuong',$('snd').checked
 
 const hot=()=>{};
 $('new').oninput=$('nt').oninput=$('ne').oninput=hot;
-go(ok(location.hash.slice(1))?location.hash.slice(1):sel,1);
+const MANG=['Bản thân','Sức khoẻ','Gia đình','Tình cảm','Học tập','Công việc','Tài chính','Du lịch','Sở thích'],MAU=['var(--paper)','#35208a','#c91f44','#ffd84d','#ffdde4'];
+$('bmang').innerHTML='<option value="">Không chọn</option>'+MANG.map(x=>`<option>${x}</option>`).join('');
+$('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style="background:${c}" aria-label="Màu ${['trắng','tím','đỏ','vàng','hồng'][i]}"></button>`).join('');
+{const st=location.hash==='#vision-board';go(ok(location.hash.slice(1))?location.hash.slice(1):sel,1);if(st)showBoard(true)}
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
@@ -381,15 +448,16 @@ $('db').onclick=()=>{$('dw').textContent=`Đang lưu trong Google Drive của ${
 $('dc').onclick=()=>$('dt').close();$('di').onclick=()=>{$('df').value='';$('df').click()};
 $('dl').onclick=()=>{if(So.dirty&&$('dl').dataset.sure!=='1'){$('dl').dataset.sure='1';return dsay('Còn thay đổi chưa gửi lên Drive. Bấm Đăng xuất lần nữa nếu vẫn muốn; phần đó vẫn nằm trên máy này.')}So.logout()};
 const allFiles=o=>Object.values(o).flatMap(d=>[...Object.entries(d.files||{}),...Object.values(d.tasks||{}).flatMap(t=>Object.entries(t?.files||{}))]).filter(x=>x[1]);
-$('ds').onclick=async()=>{$('ds').disabled=true;try{const F=allFiles(S),out=[],bad=[];let i=0;
+const picFiles=o=>Object.values(o||{}).filter(c=>c?.file?.id).map(c=>[c.file.id,c.file]);
+$('ds').onclick=async()=>{$('ds').disabled=true;try{const F=[...allFiles(S),...picFiles(B)],out=[],bad=[];let i=0;
  for(const[id,f]of F){dsay(`Đang gom tệp ${++i} trên ${F.length}…`);try{out.push(['tep/'+id,await So.blob(id)])}catch{bad.push(f.name)}}
- out.unshift(['so.json',new Blob([JSON.stringify({app:'so2027',v:1,days:S,cal:cal||{}})])]);saveAs(await Zip.make(out),`so-2027-sao-luu-${today()}.zip`);dsay(bad.length?`Đã tạo bản sao lưu, nhưng thiếu ${bad.length} tệp: ${bad.slice(0,3).join(', ')}.`:'Đã tạo bản sao lưu.')}catch{dsay('Chưa tạo được bản sao lưu.')}$('ds').disabled=false};
+ out.unshift(['so.json',new Blob([JSON.stringify({app:'so2027',v:1,days:S,cal:cal||{},board:B})])]);saveAs(await Zip.make(out),`so-2027-sao-luu-${today()}.zip`);dsay(bad.length?`Đã tạo bản sao lưu, nhưng thiếu ${bad.length} tệp: ${bad.slice(0,3).join(', ')}.`:'Đã tạo bản sao lưu.')}catch{dsay('Chưa tạo được bản sao lưu.')}$('ds').disabled=false};
 // Chỉ thêm những gì sổ này chưa có. Nhập lại cùng một tệp không tạo bản trùng
 $('df').onchange=async e=>{const z=e.target.files[0];if(!z)return;if(!ready)return dsay('Sổ chưa mở xong, thử lại sau giây lát.');dsay('Đang đọc tệp…');$('di').disabled=moving=true;let bad=0,nT=0,nF=0;
  try{let m,X;try{m=await Zip.open(z);X=JSON.parse(await m.get('so.json').text());if(X.app!=='so2027')throw 0}catch{throw{own:'Tệp này không phải dữ liệu của sổ. Nếu máy đã tự giải nén, hãy chọn tệp .zip gốc.'}}
-  const F=allFiles(X.days).length;let i=0;
+  const F=allFiles(X.days).length+picFiles(X.board).length;let i=0;
   const move=async o=>{const r={};for(const[id,f]of Object.entries(o||{})){if(!f)continue;dsay(`Đang chuyển tệp ${++i} trên ${F}…`);let nw=So.regs.get('imp/'+id)?.[0];
-    if(allFiles(S).some(x=>x[0]===id))nw=id;
+    if([...allFiles(S),...picFiles(B)].some(x=>x[0]===id))nw=id;
     if(!nw){const b=m.get('tep/'+id);if(!b){bad++;continue}try{nw=await So.upload(b.slice(0,b.size,f.type||''),f.name,f.type);await So.write({['imp/'+id]:nw})}catch(e){if(/^(offline|needs_reauth|full|no_scope|api_off)$/.test(e?.code))throw e;bad++;continue}nF++}
     r[nw]={name:String(f.name),type:String(f.type||''),size:+f.size||0,at:+f.at||Date.now()}}return r};
   for(const s of Object.keys(X.days).filter(ok)){const d=X.days[s],o={},P0='days/'+s+'/';
@@ -401,7 +469,9 @@ $('df').onchange=async e=>{const z=e.target.files[0];if(!z)return;if(!ready)retu
    // Ghi mã sự kiện lịch trước việc, để không tạo thêm sự kiện mới cho việc đã có trên lịch
    const c={};for(const id in o.tasks||{}){const x=X.cal?.[id];if(x?.ev&&!So.regs.has('cal/'+id))c['cal/'+id]={ev:String(x.ev),sig:String(x.sig)}}if(Object.keys(c).length)await So.write(c);
    if(Object.keys(o).length)await db.doc('days/'+s).update(o)}
-  dsay(`Đã chuyển ${nT} việc và ${nF} tệp.`+(bad?` Có ${bad} tệp không chuyển được.`:''))}
+  let nB=0;for(const id in X.board||{}){const c=X.board[id];if(!c||!/^[\w-]+$/.test(id)||So.regs.has('board/'+id))continue;const n={...c};
+   if(c.file){const[x]=Object.entries(await move({[c.file.id]:c.file}));if(!x)continue;n.file={...x[1],id:x[0]}}await db.doc('board/'+id).set(n);nB++}
+  dsay(`Đã chuyển ${nT} việc và ${nF} tệp.`+(nB?` Vision board thêm ${nB} mục.`:'')+(bad?` Có ${bad} tệp không chuyển được.`:''))}
  catch(e){dsay(e?.own||'Đang chuyển thì bị dừng: '+(why[e?.code]||'có lỗi')+'. Chọn lại tệp .zip để làm tiếp.')}$('di').disabled=moving=false;gsync()};
 
 // Khởi động
@@ -414,9 +484,10 @@ const idle=()=>!document.querySelector('dialog[open]')&&!$('new').value&&!Object
  So.status(x=>{So.dirty=x.dirty;need=!x.valid&&x.online;
   msg=!x.online?(x.dirty?'Đã lưu trên máy, sẽ gửi khi có mạng':'Đang không có mạng'):!x.valid?(x.dirty?'Đã lưu trên máy. Đăng nhập để gửi lên Drive.':'Phiên Google đã hết hạn.')
    :x.err&&x.err!=='needs_reauth'?'Đã lưu trên máy, chưa gửi lên Drive: '+(why[x.err]||'có lỗi, sẽ tự thử lại')+'.':x.dirty?'Đang gửi lên Google Drive…':!x.pulled?'Đang mở sổ…':'Đã lưu vào Google Drive';if(So.error&&need)msg=So.error;state()});
+ db.collection('board').onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();B=n;drawBoard()});
  db.collection('days').onSnapshot(q=>{const n={};for(const d of q.docs)n[d.id]=d.data();
   for(const x of[sending,P])for(const s in x)n[s]=merge(n[s]||{},x[s]);S=n;
-  if(!q.metadata.fromCache&&!ready){ready=true;$('note').disabled=false;$('note').placeholder='Hôm nay thế nào?';flush()}
+  if(!q.metadata.fromCache&&!ready){ready=true;drawBoard();$('note').disabled=false;$('note').placeholder='Hôm nay thế nào?';flush()}
   state();draw();if(!q.metadata.fromCache&&!gBusy)gsync()});
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();

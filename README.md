@@ -1,6 +1,6 @@
 # Sổ ghi chú 2027
 
-Sổ ghi chú cho từng ngày của năm 2027: việc cần làm theo giờ, ảnh và tệp minh chứng, nhắc việc qua Google Calendar.
+Sổ ghi chú cho từng ngày của năm 2027: việc cần làm theo giờ, ảnh và tệp minh chứng, nhắc việc qua Google Calendar, và một trang vision board.
 Đây là trang web tĩnh, không cần máy chủ. Dữ liệu nằm trong Google Drive của người đăng nhập, thư mục "Sổ ghi chú 2027".
 
 ## Cài đặt
