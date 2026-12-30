@@ -58,7 +58,8 @@ function tomNhanh(ab){const C=tachCau(ab);if(!C.length)return null;
 const DD_KW=[
  [/drug deliver|delivery system|deliver(y|ed|ing) (of|to)\b|nanomedicine|drug carrier/i,'drug delivery'],
  [/nanoparticle|nanocarrier|nanovesicle|nanoplatform/i,'nanoparticle'],
- [/liposom|lipid nanoparticle|\bLNPs?\b|micelle|exosom|extracellular vesicle/i,'carrier'],
+ [/liposom|lipid nanoparticle|\bLNPs?\b|micelle/i,'carrier'],
+ [/(exosom|extracellular vesicle)[^.]{0,60}(deliver|cargo|load|carrier|encapsulat|drug|siRNA|mRNA)|(deliver|cargo|load|encapsulat|drug)[^.]{0,60}(exosom|extracellular vesicle)/i,'vesicle carrier'],
  [/controlled release|sustained release|burst release|release profile|release kinetic/i,'controlled release'],
  [/encapsulat|drug loading|loading (capacity|efficiency)|entrapment efficiency/i,'encapsulation'],
  [/hydrogel|microneedle|microsphere|scaffold|implantable|stent|transdermal|inhal|intranasal|oral administration|mucosal/i,'formulation or route'],

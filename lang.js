@@ -4,7 +4,15 @@ const VI = {
 // Đầu sổ và điều hướng
 'Sổ ghi chú 2027':'2027 Notebook','Vision board':'Vision board','Báo khoa học':'Papers','Công nghệ':'Technologies',
 'Hỏi Claude':'Ask Claude','Dữ liệu':'Data','← Về sổ ngày':'← Back to the day','Bấm lần nữa để về sổ ngày':'Press again to go back to the day',
-'Các tháng':'Months','Hôm nay':'Today','Ngày trước':'Previous day','Ngày':'Day',
+'Các tháng':'Months','Hôm nay':'Today','Ngày trước':'Previous day','Ngày':'Day','chủ nhật':'Sunday','thứ bảy':'Saturday','thứ sáu':'Friday','thứ năm':'Thursday','thứ tư':'Wednesday','thứ ba':'Tuesday','thứ hai':'Monday','rất vui':'very happy','khá ổn':'quite good','bình thường':'ordinary','hơi buồn':'a bit low','rất nặng nề':'very heavy',
+'Hôm nay bạn thấy thế nào?':'How did today feel?','Thu chi trong ngày':'Money in and out today',
+'Thu':'In','Chi':'Out','Câu khác':'Another line','Thu hay chi':'In or out',
+'Số tiền, ví dụ 50k':'Amount, e.g. 50k','Ghi chú, ví dụ cà phê':'Note, e.g. coffee','Số tiền':'Amount',
+'Xoá khoản này':'Delete this entry','Chọn một mức để sau này nhìn lại cả năm.':'Pick a face to look back on your year later.',
+'Chọn vài ngày trong tuần':'Pick days of the week','Những ngày trong tuần':'Days of the week',
+'Hãy chọn ít nhất một ngày trong tuần.':'Pick at least one day of the week.',
+'Xoá việc':'Delete task','Xoá chỉ lần này':'Delete this one only','Sao chép câu hỏi':'Copy the question',
+'Hỏi Claude về công nghệ này':'Ask Claude about this technology','Tác giả':'Authors',
 'Có mặt vì trong bài có:':'Here because the paper mentions:',
 'Bài này không có abstract công khai nên sổ chưa lọc được.':'This paper has no public abstract, so the notebook could not sift it.',
 'Không thấy dấu hiệu drug delivery trong abstract. Có thể không liên quan.':'No sign of drug delivery in the abstract. It may not be relevant.',
@@ -182,6 +190,9 @@ const RX = [
  [/^Tóm tắt của Claude đã lưu vào ngày (.+)$/, m=>`Claude's summary, saved to ${m[1]}`],
  [/^Đã ẩn (\d+) bài không thấy dấu hiệu drug delivery trong abstract\. Hiện ra xem$/, m=>`${m[1]} papers with no sign of drug delivery are hidden. Show them`],
  [/^Đang hiện cả (\d+) bài không thấy dấu hiệu drug delivery\. Ẩn lại$/, m=>`Showing the ${m[1]} papers with no sign of drug delivery too. Hide them`],
+ [/^Xoá cả loạt \((\d+) lần\)$/, m=>`Delete the whole run (${m[1]})`],
+ [/^Bạn chấm ngày này: (.+)\. Bấm lại để bỏ\.$/, m=>`You rated this day: ${du(m[1])}. Tap again to clear.`],
+ [/^Lặp các (.+), đến (.+)$/, m=>`Repeats on ${du(m[1])}, until ${m[2]}`],
  [/^Âm lịch (.+)$/, m=>'Lunar '+m[1]],
  [/^Còn (\d+) ngày nữa là sang năm mới(.*)$/, m=>`${m[1]} day${m[1]==='1'?'':'s'} left until the new year${du(m[2])}`],
  [/^\. Cả năm đã xong (\d+) trên (\d+) việc$/, m=>`. ${m[1]} of ${m[2]} tasks done this year`],
@@ -237,7 +248,7 @@ function ten(x){const k=String(x).trim();return (typeof TEN_EN!=='undefined'&&TE
 // Chạy trên màn hình
 let LANG='vi';
 // Những chỗ chứa chữ của người dùng thì không dịch
-const BO='.nd,.txt,#note,#found,.bai h3,.bai .ab,[data-b],[data-bai] h3,#bcau,#hx span,textarea,input';
+const BO='#qtx,.nd,.txt,#note,#found,.bai h3,.bai .ab,[data-b],[data-bai] h3,#bcau,#hx span,textarea,input';
 const ATT=['placeholder','title','aria-label'];
 // Chỉ dịch mỗi chỗ một lần: nếu không, một bản dịch chứa lại chữ gốc sẽ chạy vòng vô tận
 const DAXONG=new WeakMap();
