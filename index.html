@@ -274,7 +274,7 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
   <label for="bog">Dịch vụ lấy ảnh tự động</label>
   <p class="hint">Bài có toàn văn mở trên PMC thì sổ tự lấy hình sẵn. Với bài của ACS, Elsevier, Wiley… trình duyệt không được phép đọc trang tạp chí, nên cần một dịch vụ nhỏ của riêng bạn đứng giữa. Tệp <b>worker.js</b> trong sổ là toàn bộ mã của nó: tạo một Cloudflare Worker miễn phí, dán mã vào, rồi dán địa chỉ worker vào ô dưới. Để trống thì sổ không tự lấy ảnh của các tạp chí đó.</p>
   <input id="bog" inputmode="url" maxlength="300" placeholder="https://ten-cua-ban.workers.dev">
-  <p class="row"><a class="big" href="worker.js" download>Tải worker.js</a><button type="button" id="bogt">Thử dịch vụ</button></p><p class="hint" id="bogm" role="status"></p>
+  <p class="row"><a class="big" href="worker.js" download>Tải worker.js</a><button type="button" id="bogt">Thử dịch vụ</button><button type="button" id="bgal">Tìm lại ảnh cho tuần này</button><button type="button" id="bgac">Vì sao chưa có ảnh?</button></p><p class="hint" id="bogm" role="status"></p>
   <div class="row"><button type="button" id="btcm">Khôi phục danh sách mặc định</button><button class="main" type="button" id="btcs">Lưu cài đặt</button></div><p class="hint" id="bsm" role="status"></p></details>
 </main>
 <main class="board" id="cn" hidden>
@@ -282,6 +282,10 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
  <p class="hint">Chạm vào vòng tròn lớn để xem mô tả, ưu nhược điểm và mức ứng dụng của nhóm; chạm vòng nhỏ để xem và sửa từng công nghệ. Nội dung khởi đầu do Claude soạn theo hiểu biết đến năm 2026, có thể thiếu hoặc đã cũ, bạn nên tự kiểm trước khi dùng cho báo cáo.</p>
  <div id="cwrap"><div class="zoom"><button id="cz1" aria-label="Phóng to">+</button><button id="cz2" aria-label="Thu nhỏ">−</button><button id="cz0">Vừa màn hình</button></div><svg id="csvg" role="img" aria-label="Sơ đồ mạng các công nghệ drug delivery"></svg></div>
  <div id="cmap"></div></main>
+<dialog id="gadlg" aria-labelledby="gah"><form method="dialog"><h2 id="gah">Vì sao chưa có ảnh?</h2>
+ <p class="hint">Sổ chạy lại cả dây chuyền cho bốn bài đầu và kể từng bước. Chụp màn hình này gửi cho Claude là biết hỏng ở đâu.</p>
+ <pre id="gav" style="white-space:pre-wrap;word-break:break-word;font-size:12px;max-height:50vh;overflow:auto"></pre>
+ <div class="row"><button class="main">Đóng</button></div></form></dialog>
 <dialog id="gdlg" aria-labelledby="gdh"><h2 id="gdh"></h2><p id="gdn" class="hint"></p>
  <div id="gv"></div><form method="dialog" id="gf" hidden><label for="gmo">Mô tả ngắn</label><textarea id="gmo" maxlength="600"></textarea>
  <label for="guu">Ưu điểm (mỗi dòng một ý)</label><textarea id="guu" maxlength="800"></textarea>
@@ -693,37 +697,78 @@ function drawBao(){if(page!=='bao')return;if(document.activeElement!==$('btc'))$
   <label class="chk"><input type="checkbox" data-bc="${esc(x.id)}">Chọn để hỏi chung</label></div></article>`}).join('')
   ||(baoKho[baoTuan]?`<p>Chưa có bài nào để hiện. <a href="https://europepmc.org/search?query=${encodeURIComponent(baoQuery()[0]||'')}" target="_blank" rel="noopener noreferrer">Mở Europe PMC để tự tìm</a></p>`:'<p>Bấm “Cập nhật ngay” để lấy các bài mới nhất.</p>'));hinhCho()}
 // Ảnh của bài, lấy tự động theo ba nấc:
-// 1. Bài có toàn văn mở trên Europe PMC: lấy hình trong toàn văn.
-// 2. Có dịch vụ lấy ảnh riêng (Cloudflare Worker, xem worker.js): hỏi dịch vụ đó lấy ảnh
-//    giới thiệu của trang tạp chí, thường chính là visual abstract.
+// 1. Bài có toàn văn mở trên Europe PMC: lấy hình trong toàn văn, thử lần lượt
+//    bốn địa chỉ ảnh vì mỗi kho để ảnh một kiểu.
+// 2. Có dịch vụ lấy ảnh riêng (Cloudflare Worker, xem worker.js): hỏi dịch vụ đó
+//    lấy ảnh giới thiệu của trang tạp chí, thường chính là visual abstract.
 // 3. Không được thì để trống, bạn tự dán ảnh vào phần tóm tắt.
+// Mọi bước đều ghi lại lý do hỏng, xem ở nút “Vì sao chưa có ảnh?”.
 let gaKho={};try{gaKho=JSON.parse(localStorage.getItem('so2027-ga')||'{}')}catch{}
 const gaLuu=()=>{try{localStorage.setItem('so2027-ga',JSON.stringify(gaKho))}catch{}};
 const PMCFIG=p=>'https://www.ncbi.nlm.nih.gov/pmc/articles/'+p+'/#figures';
 const gkey=x=>x.pmcid||x.doi||x.id;
 const ogURL=()=>String(BAO.og||'').trim().replace(/\/+$/,'');
+// Ảnh tải được hay không: thử tải thật, vì <img> không bị chặn bởi CORS.
+const anhThu=u=>new Promise(r=>{const i=new Image();let xong=false;const t=setTimeout(()=>{if(!xong){xong=true;r(false)}},9000);
+ i.onload=()=>{if(!xong){xong=true;clearTimeout(t);r(i.naturalWidth>40&&i.naturalHeight>40)}};
+ i.onerror=()=>{if(!xong){xong=true;clearTimeout(t);r(false)}};i.src=u});
+async function anhDau(L,log){for(const u of L){const ok=await anhThu(u);if(log)log.push((ok?'tải được: ':'không tải được: ')+u);if(ok)return u}return null}
+const pmcUrls=(pmcid,h)=>{const t=h.replace(/\.(jpg|jpeg|png|gif|tif|tiff)$/i,'');return[
+ `https://europepmc.org/articles/${pmcid}/bin/${t}.jpg`,
+ `https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/bin/${t}.jpg`,
+ `https://www.ncbi.nlm.nih.gov/pmc/articles/${pmcid}/bin/${t}.jpg`,
+ `https://europepmc.org/articles/${pmcid}/bin/${h}`]};
 function hinhBai(x){const k=gkey(x),g=gaKho[k],lk=x.pmcid?PMCFIG(x.pmcid):(x.doi?'https://doi.org/'+x.doi:x.tv);
  if(g&&g.u)return `<figure class="ga">${lk?`<a href="${esc(lk)}" target="_blank" rel="noopener noreferrer">`:''}<img src="${esc(g.u)}" alt="${esc(TA('Ảnh của bài','Figure from the paper'))}" loading="lazy" onerror="this.closest('figure').hidden=true">${lk?'</a>':''}<figcaption>${esc(g.c||TA('Ảnh lấy tự động từ bài, hãy tự kiểm','Fetched automatically from the paper, please check'))}</figcaption></figure>`;
  if(g&&g.no)return x.pmcid?`<p class="ga hint"><a href="${esc(PMCFIG(x.pmcid))}" target="_blank" rel="noopener noreferrer">${esc(TA('Xem hình của bài trên PMC','See the figures on PMC'))}</a></p>`:'';
  return `<p class="ga hint" data-ga="${esc(x.id)}"></p>`}
-async function epmcHinh(pmcid){const r=await fetch(`${EPMCB}/${encodeURIComponent(pmcid)}/fullTextXML`);if(!r.ok)return null;
+async function epmcHinh(pmcid,log){
+ let r;try{r=await fetch(`${EPMCB}/${encodeURIComponent(pmcid)}/fullTextXML`)}
+ catch(e){log&&log.push(TA('không gọi được Europe PMC: ','could not reach Europe PMC: ')+(e?.message||e));return null}
+ log&&log.push('Europe PMC fullTextXML: HTTP '+r.status);
+ if(!r.ok)return null;
  const t=await r.text(),figs=[...t.matchAll(/<fig\b[\s\S]*?<\/fig>/g)].map(m=>m[0]);
- const uu=figs.find(f=>/graphical abstract|visual abstract|scheme 1/i.test(f))||figs[0];
+ log&&log.push(TA('số hình trong toàn văn: ','figures in the full text: ')+figs.length);
+ const uu=figs.find(x=>/graphical abstract|visual abstract|scheme 1/i.test(x))||figs[0];
  const h=uu&&uu.match(/xlink:href="([^"]+)"/),cap=uu&&uu.match(/<caption>([\s\S]*?)<\/caption>/);
- if(!h)return null;
- return{u:`https://europepmc.org/articles/${pmcid}/bin/${h[1].replace(/\.(jpg|png|gif|tif)$/i,'')}.jpg`,
-  c:cap?String(cap[1]).replace(/<[^>]+>/g,'').trim().slice(0,160):''}}
-async function ogHinh(doi){const b=ogURL();if(!b||!doi)return null;
- const r=await fetch(b+(b.includes('?')?'&':'?')+'doi='+encodeURIComponent(doi));if(!r.ok)return null;
- const j=await r.json();return j&&j.image?{u:String(j.image),c:TA('Ảnh giới thiệu của bài trên trang tạp chí','The paper’s own preview image from the journal')}:null}
-async function layHinh(x){const k=gkey(x);if(gaKho[k])return;gaKho[k]={no:1};
+ if(!h){log&&log.push(TA('hình không kèm tên tệp','the figure has no file name'));return null}
+ const u=await anhDau(pmcUrls(pmcid,h[1]),log);
+ if(!u)return null;
+ return{u,c:cap?String(cap[1]).replace(/<[^>]+>/g,'').trim().slice(0,160):''}}
+async function ogHinh(doi,log){const b=ogURL();
+ if(!b){log&&log.push(TA('chưa đặt dịch vụ lấy ảnh','no image service set'));return null}
+ if(!doi){log&&log.push(TA('bài không có DOI','the paper has no DOI'));return null}
+ let r;try{r=await fetch(b+(b.includes('?')?'&':'?')+'doi='+encodeURIComponent(doi))}
+ catch(e){log&&log.push(TA('không gọi được dịch vụ: ','could not reach the service: ')+(e?.message||e));return null}
+ log&&log.push(TA('dịch vụ trả HTTP ','the service answered HTTP ')+r.status);
+ if(!r.ok)return null;
+ let j;try{j=await r.json()}catch{log&&log.push(TA('dịch vụ trả về thứ không phải JSON','the service did not answer with JSON'));return null}
+ if(!j||!j.image){log&&log.push(TA('dịch vụ không tìm ra ảnh: ','the service found no image: ')+(j&&j.reason||''));return null}
+ const u=await anhDau([String(j.image)],log);
+ return u?{u,c:TA('Ảnh giới thiệu của bài trên trang tạp chí','The paper’s own preview image from the journal')}:null}
+async function layHinh(x,log){const k=gkey(x);if(gaKho[k]&&!log)return;if(!log)gaKho[k]={no:1};
  let g=null;
- if(x.pmcid){try{g=await epmcHinh(x.pmcid)}catch{}}
- if(!g&&x.doi){try{g=await ogHinh(x.doi)}catch{}}
- if(g)gaKho[k]=g;
- gaLuu();drawBao()}
+ if(x.pmcid)g=await epmcHinh(x.pmcid,log);
+ else log&&log.push(TA('bài không có toàn văn mở trên PMC','no open full text on PMC'));
+ if(!g)g=await ogHinh(x.doi,log);
+ if(g&&!log)gaKho[k]=g;
+ if(!log){gaLuu();drawBao()}
+ return g}
 function hinhCho(){const L=[...document.querySelectorAll('[data-ga]')].slice(0,8),B=baoL();
  for(const e of L){const id=e.dataset.ga;e.removeAttribute('data-ga');const x=B.find(y=>y.id===id);if(x)layHinh(x)}}
+// Chẩn đoán: chạy lại cả dây chuyền cho 4 bài đầu và kể đúng từng bước.
+async function chanDoan(){const B=baoL().slice(0,4),b=ogURL();
+ const L=[TA('Dịch vụ lấy ảnh: ','Image service: ')+(b||TA('chưa đặt','not set'))];
+ if(b){L.push(TA('— thử gọi dịch vụ…','— calling the service…'));
+  try{const r=await fetch(b+(b.includes('?')?'&':'?')+'doi='+encodeURIComponent('10.1038/s41586-020-2649-2'));
+   const tx=(await r.text()).slice(0,200);L.push('HTTP '+r.status+' · '+tx)}
+  catch(e){L.push(TA('không gọi được: ','could not reach it: ')+(e?.message||e))}}
+ for(const x of B){const lg=[];L.push('');L.push('▸ '+String(x.t||x.id).slice(0,70));
+  L.push('PMCID: '+(x.pmcid||'—')+' · DOI: '+(x.doi||'—'));
+  const g=await layHinh(x,lg);
+  for(const l of lg)L.push('   '+l);
+  L.push('   '+(g?TA('=> có ảnh','=> image found'):TA('=> không ra ảnh','=> no image')))}
+ $('gav').textContent=L.join('\n')}
 let baoFil='',baoGon=false,baoHet=false;try{baoGon=localStorage.getItem('so2027-bao-gon')==='1'}catch{}
 $('bkhac').onclick=()=>{baoHet=!baoHet;drawBao()};
 $('bgon').onclick=()=>{baoGon=!baoGon;try{localStorage.setItem('so2027-bao-gon',baoGon?'1':'0')}catch{};drawBao()};
@@ -916,6 +961,8 @@ const hoiTuan=()=>{const B=baoL();if(!B.length)return toast('Tuần này chưa c
 $('btcm').onclick=()=>{$('btc').value=tcText(TC0);$('bsm').textContent='Đã điền lại danh sách mặc định. Bấm Lưu cài đặt để giữ.'};
 $('btcs').onclick=()=>{baoKho={};gaKho={};gaLuu();
  luuBao({tc:tcParse($('btc').value),tcv:3,og:$('bog').value.trim()},TA('Đã lưu cài đặt.','Settings saved.'));layBao(1)};
+$('bgal').onclick=()=>{gaKho={};gaLuu();$('bogm').textContent=TA('Đã xoá trí nhớ ảnh cũ, sổ đang tìm lại.','Cleared the old image memory, looking again.');drawBao();setTimeout(hinhCho,300)};
+$('bgac').onclick=async()=>{$('gav').textContent=TA('Đang thử…','Testing…');$('gadlg').showModal();try{await chanDoan()}catch(e){$('gav').textContent=TA('Chẩn đoán hỏng: ','The check itself failed: ')+(e?.message||e)}};
 $('bogt').onclick=async()=>{const b=$('bog').value.trim().replace(/\/+$/,'');
  if(!b)return $('bogm').textContent=TA('Hãy dán địa chỉ worker của bạn vào ô trên trước.','Paste your worker address above first.');
  $('bogm').textContent=TA('Đang thử…','Testing…');
@@ -1263,7 +1310,7 @@ $('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style=
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
-const BAN='31/12 08:40';
+const BAN='31/12 21:18';
 $('ver').textContent='Bản '+BAN;
 $('lg').onclick=()=>{const en=LANG!=='en';try{localStorage.setItem('so2027-lang',en?'en':'vi')}catch{}
  if(!en)return location.reload();batLang('en');veMood();drawVui();$('lg').textContent='VI';$('lg').title='Switch to Vietnamese';draw();drawBoard?.();drawCN();drawBao()};

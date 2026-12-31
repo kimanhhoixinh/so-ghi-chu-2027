@@ -1,6 +1,8 @@
 // Lớp dịch tiếng Anh. Chữ trong sổ vẫn viết bằng tiếng Việt; khi bật EN thì lớp này
 // đổi chữ ngay trên màn hình, nên dữ liệu bạn đã nhập không hề thay đổi.
 const VI = {
+'Tìm lại ảnh cho tuần này':'Look for the images again','Vì sao chưa có ảnh?':'Why are there no images?',
+'Sổ chạy lại cả dây chuyền cho bốn bài đầu và kể từng bước. Chụp màn hình này gửi cho Claude là biết hỏng ở đâu.':'The notebook runs the whole chain again for the first four papers and reportsevery step. Send Claude a screenshot of this and it will know what broke.',
 'Dịch vụ lấy ảnh tự động':'Automatic image service','Tải worker.js':'Download worker.js','Thử dịch vụ':'Test the service',
 'Visual abstract / ảnh của bài':'Visual abstract / figure','Chọn ảnh từ máy':'Choose an image file','Bỏ ảnh':'Remove image',
 // Đầu sổ và điều hướng
