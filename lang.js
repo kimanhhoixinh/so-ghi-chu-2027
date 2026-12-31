@@ -1,6 +1,8 @@
 // Lớp dịch tiếng Anh. Chữ trong sổ vẫn viết bằng tiếng Việt; khi bật EN thì lớp này
 // đổi chữ ngay trên màn hình, nên dữ liệu bạn đã nhập không hề thay đổi.
 const VI = {
+'Dịch vụ lấy ảnh tự động':'Automatic image service','Tải worker.js':'Download worker.js','Thử dịch vụ':'Test the service',
+'Visual abstract / ảnh của bài':'Visual abstract / figure','Chọn ảnh từ máy':'Choose an image file','Bỏ ảnh':'Remove image',
 // Đầu sổ và điều hướng
 'Sổ ghi chú 2027':'2027 Notebook','Vision board':'Vision board','Báo khoa học':'Papers','Công nghệ':'Technologies',
 'Hỏi Claude':'Ask Claude','Dữ liệu':'Data','← Về sổ ngày':'← Back to the day','Bấm lần nữa để về sổ ngày':'Press again to go back to the day',
