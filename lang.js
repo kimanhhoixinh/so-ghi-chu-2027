@@ -1,6 +1,8 @@
 // Lớp dịch tiếng Anh. Chữ trong sổ vẫn viết bằng tiếng Việt; khi bật EN thì lớp này
 // đổi chữ ngay trên màn hình, nên dữ liệu bạn đã nhập không hề thay đổi.
 const VI = {
+'(chỉ bạn thấy, không đẩy sang Google Calendar)':'(only you see it; not sent to Google Calendar)',
+'Làm đến đâu, cần chuẩn bị gì, số liệu, liên kết…':'Where you got to, what to prepare, numbers, links…',
 'Hình của bài':'Figures from the paper','xem ở nguồn':'see at the source',
 'Tìm lại ảnh cho tuần này':'Look for the images again','Vì sao chưa có ảnh?':'Why are there no images?',
 'Sổ chạy lại cả dây chuyền cho bốn bài đầu và kể từng bước. Chụp màn hình này gửi cho Claude là biết hỏng ở đâu.':'The notebook runs the whole chain again for the first four papers and reports every step. Send Claude a screenshot of this and it will know what broke.',
