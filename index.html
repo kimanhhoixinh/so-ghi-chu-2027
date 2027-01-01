@@ -168,7 +168,13 @@ em{font-style:normal}
 .tg6 .cn{border-left-color:#5b45c8}.tg6 .moi{border-left-color:#1d9a6c}.tg6 .uu{border-left-color:#2d7ad6}
 .tg6 .nhuoc{border-left-color:#c7442f}.tg6 .kq{border-left-color:#c58a00}.tg6 .de{border-left-color:#8a3fb0}.tg6 .ghi{border-left-color:#777}
 .tg6 .o6.rong{opacity:.55}
-.ga{margin:8px 0}.ga img{max-width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.ga{margin:8px 0}.gdai{display:flex;gap:6px;overflow-x:auto;padding:6px 0;scrollbar-width:thin}
+.gth{flex:0 0 auto;width:74px;height:56px;padding:0;border:1px solid var(--vien,#d8d4ee);border-radius:8px;overflow:hidden;background:#fff}
+.gth img{width:100%;height:100%;object-fit:cover;display:block}
+.gbig{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.gbig img{max-height:300px;width:100%;object-fit:contain}
+.hgf img{max-width:100%;max-height:70vh;display:block;margin:0 auto;object-fit:contain}
+.ga img{max-width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fff}
 .ga figcaption{font-size:13px;color:var(--soft);margin-top:3px}
 .abd summary{font-weight:600;cursor:pointer}
 #tmo label{display:block;font-weight:600;margin:9px 0 3px;font-size:15px}
@@ -282,6 +288,9 @@ ol.ngl{font-size:13px;line-height:1.5;padding-left:20px;margin:4px 0}ol.ngl li{m
  <p class="hint">Chạm vào vòng tròn lớn để xem mô tả, ưu nhược điểm và mức ứng dụng của nhóm; chạm vòng nhỏ để xem và sửa từng công nghệ. Nội dung khởi đầu do Claude soạn theo hiểu biết đến năm 2026, có thể thiếu hoặc đã cũ, bạn nên tự kiểm trước khi dùng cho báo cáo.</p>
  <div id="cwrap"><div class="zoom"><button id="cz1" aria-label="Phóng to">+</button><button id="cz2" aria-label="Thu nhỏ">−</button><button id="cz0">Vừa màn hình</button></div><svg id="csvg" role="img" aria-label="Sơ đồ mạng các công nghệ drug delivery"></svg></div>
  <div id="cmap"></div></main>
+<dialog id="hgal" aria-label="Hình của bài"><form method="dialog" class="hgf">
+ <p class="row"><button id="hgp" type="button">‹</button><span id="hgn" class="hint"></span><button id="hgt" type="button">›</button><button class="main" style="margin-left:auto">Đóng</button></p>
+ <img id="hgi" alt=""><p id="hgc" class="hint"></p></form></dialog>
 <dialog id="gadlg" aria-labelledby="gah"><form method="dialog"><h2 id="gah">Vì sao chưa có ảnh?</h2>
  <p class="hint">Sổ chạy lại cả dây chuyền cho bốn bài đầu và kể từng bước. Chụp màn hình này gửi cho Claude là biết hỏng ở đâu.</p>
  <pre id="gav" style="white-space:pre-wrap;word-break:break-word;font-size:12px;max-height:50vh;overflow:auto"></pre>
@@ -719,7 +728,9 @@ const pmcUrls=(pmcid,h)=>{const t=h.replace(/\.(jpg|jpeg|png|gif|tif|tiff)$/i,''
  `https://www.ncbi.nlm.nih.gov/pmc/articles/${pmcid}/bin/${t}.jpg`,
  `https://europepmc.org/articles/${pmcid}/bin/${h}`]};
 function hinhBai(x){const k=gkey(x),g=gaKho[k],lk=x.pmcid?PMCFIG(x.pmcid):(x.doi?'https://doi.org/'+x.doi:x.tv);
- if(g&&g.u)return `<figure class="ga">${lk?`<a href="${esc(lk)}" target="_blank" rel="noopener noreferrer">`:''}<img src="${esc(g.u)}" alt="${esc(TA('Ảnh của bài','Figure from the paper'))}" loading="lazy" onerror="this.closest('figure').hidden=true">${lk?'</a>':''}<figcaption>${esc(g.c||TA('Ảnh lấy tự động từ bài, hãy tự kiểm','Fetched automatically from the paper, please check'))}</figcaption></figure>`;
+ if(g&&g.u){const L=g.L&&g.L.length?g.L:[{u:g.u,c:g.c}],kk=esc(k);
+  const dai=L.length>1?`<div class="gdai">${L.map((z,n)=>`<button type="button" class="gth" data-gi="${kk}" data-gn="${n}" title="${esc(z.c||'')}"><img src="${esc(z.u)}" alt="" loading="lazy" onerror="this.closest('button').hidden=true"></button>`).join('')}</div>`:'';
+  return `<figure class="ga"><button type="button" class="gbig" data-gi="${kk}" data-gn="0"><img src="${esc(g.u)}" alt="${esc(TA('Ảnh của bài','Figure from the paper'))}" loading="lazy" onerror="this.closest('figure').hidden=true"></button>${dai}<figcaption>${esc(g.c||'')}${g.c?' · ':''}<span class="hint">${esc(L.length>1?TA(L.length+' hình, chạm để xem to',L.length+' figures, tap to enlarge'):TA('Ảnh lấy tự động từ bài, hãy tự kiểm','Fetched automatically, please check'))}</span>${lk?` · <a href="${esc(lk)}" target="_blank" rel="noopener noreferrer">${esc(TA('xem ở nguồn','see at the source'))}</a>`:''}</figcaption></figure>`}
  if(g&&g.no)return x.pmcid?`<p class="ga hint"><a href="${esc(PMCFIG(x.pmcid))}" target="_blank" rel="noopener noreferrer">${esc(TA('Xem hình của bài trên PMC','See the figures on PMC'))}</a></p>`:'';
  return `<p class="ga hint" data-ga="${esc(x.id)}"></p>`}
 async function epmcHinh(pmcid,log){
@@ -729,12 +740,25 @@ async function epmcHinh(pmcid,log){
  if(!r.ok)return null;
  const t=await r.text(),figs=[...t.matchAll(/<fig\b[\s\S]*?<\/fig>/g)].map(m=>m[0]);
  log&&log.push(TA('số hình trong toàn văn: ','figures in the full text: ')+figs.length);
- const uu=figs.find(x=>/graphical abstract|visual abstract|scheme 1/i.test(x))||figs[0];
- const h=uu&&uu.match(/xlink:href="([^"]+)"/),cap=uu&&uu.match(/<caption>([\s\S]*?)<\/caption>/);
- if(!h){log&&log.push(TA('hình không kèm tên tệp','the figure has no file name'));return null}
- const u=await anhDau(pmcUrls(pmcid,h[1]),log);
- if(!u)return null;
- return{u,c:cap?String(cap[1]).replace(/<[^>]+>/g,'').trim().slice(0,160):''}}
+ // hình tóm tắt bằng hình lên trước, còn lại giữ nguyên thứ tự trong bài
+ const uu=f=>/graphical abstract|visual abstract|scheme 1/i.test(f);
+ const xep=[...figs.filter(uu),...figs.filter(f=>!uu(f))].slice(0,12);
+ const mo=f=>{const h=f.match(/xlink:href="([^"]+)"/),c=f.match(/<caption>([\s\S]*?)<\/caption>/);
+  return h?{h:h[1],c:c?String(c[1]).replace(/<[^>]+>/g,'').trim().slice(0,200):''}:null};
+ const D=xep.map(mo).filter(Boolean);
+ if(!D.length){log&&log.push(TA('hình không kèm tên tệp','the figures have no file name'));return null}
+ // tìm kho ảnh nào dùng được, bằng hình đầu tiên, rồi áp cho các hình còn lại
+ let k=-1,dau=null;
+ for(const d of D){const C=pmcUrls(pmcid,d.h);
+  for(let n=0;n<C.length;n++){if(await anhThu(C[n])){k=n;dau={u:C[n],c:d.c};break}}
+  if(log)log.push((k<0?TA('không tải được hình: ','could not load the figure: '):TA('tải được hình: ','figure loaded: '))+pmcUrls(pmcid,d.h)[Math.max(k,0)]);
+  if(k>=0)break}
+ if(k<0)return null;
+ const con=D.filter(d=>pmcUrls(pmcid,d.h)[k]!==dau.u);
+ const ok=await Promise.all(con.map(async d=>{const u=pmcUrls(pmcid,d.h)[k];return await anhThu(u)?{u,c:d.c}:null}));
+ const L=[dau,...ok.filter(Boolean)];
+ log&&log.push(TA('số hình tải được: ','figures that loaded: ')+L.length);
+ return{u:L[0].u,c:L[0].c,L}}
 async function ogHinh(doi,log){const b=ogURL(),dbg=log?'&debug=1':'';
  if(!b){log&&log.push(TA('chưa đặt dịch vụ lấy ảnh','no image service set'));return null}
  if(!doi){log&&log.push(TA('bài không có DOI','the paper has no DOI'));return null}
@@ -746,8 +770,11 @@ async function ogHinh(doi,log){const b=ogURL(),dbg=log?'&debug=1':'';
  if(!j||!j.image){log&&log.push(TA('dịch vụ không tìm ra ảnh: ','the service found no image: ')+(j&&j.reason||''));
   if(log&&j&&Array.isArray(j.tried))for(const z of j.tried)log.push('· '+z);
   return null}
- const u=await anhDau([String(j.image)],log);
- return u?{u,c:TA('Ảnh giới thiệu của bài trên trang tạp chí','The paper’s own preview image from the journal')}:null}
+ const nh=Array.isArray(j.images)&&j.images.length?j.images.slice(0,12):[{u:String(j.image),c:''}];
+ const ok=(await Promise.all(nh.map(async z=>{const u=String(z.u||z);return await anhThu(u)?{u,c:String(z.c||'')}:null}))).filter(Boolean);
+ if(!ok.length){log&&log.push(TA('có địa chỉ ảnh nhưng không tải được','got an image address but it would not load'));return null}
+ log&&log.push(TA('số hình tải được: ','figures that loaded: ')+ok.length);
+ return{u:ok[0].u,c:ok[0].c||TA('Ảnh giới thiệu của bài trên trang tạp chí','The paper’s own preview image from the journal'),L:ok}}
 async function layHinh(x,log){const k=gkey(x);if(gaKho[k]&&!log)return;if(!log)gaKho[k]={no:1};
  let g=null;
  if(x.pmcid)g=await epmcHinh(x.pmcid,log);
@@ -756,6 +783,11 @@ async function layHinh(x,log){const k=gkey(x);if(gaKho[k]&&!log)return;if(!log)g
  if(g&&!log)gaKho[k]=g;
  if(!log){gaLuu();drawBao()}
  return g}
+// Xem to từng hình
+let hgL=[],hgi=0;
+function hgVe(){const z=hgL[hgi]||{};$('hgi').src=z.u||'';$('hgc').textContent=z.c||'';
+ $('hgn').textContent=(hgi+1)+'/'+hgL.length;$('hgp').disabled=hgi<=0;$('hgt').disabled=hgi>=hgL.length-1}
+function moHinh(key,n){const g=gaKho[key];if(!g)return;hgL=g.L&&g.L.length?g.L:[{u:g.u,c:g.c}];hgi=Math.min(Math.max(n|0,0),hgL.length-1);hgVe();$('hgal').showModal()}
 function hinhCho(){const L=[...document.querySelectorAll('[data-ga]')].slice(0,8),B=baoL();
  for(const e of L){const id=e.dataset.ga;e.removeAttribute('data-ga');const x=B.find(y=>y.id===id);if(x)layHinh(x)}}
 // Chẩn đoán: chạy lại cả dây chuyền cho 4 bài đầu và kể đúng từng bước.
@@ -963,6 +995,8 @@ const hoiTuan=()=>{const B=baoL();if(!B.length)return toast('Tuần này chưa c
 $('btcm').onclick=()=>{$('btc').value=tcText(TC0);$('bsm').textContent='Đã điền lại danh sách mặc định. Bấm Lưu cài đặt để giữ.'};
 $('btcs').onclick=()=>{baoKho={};gaKho={};gaLuu();
  luuBao({tc:tcParse($('btc').value),tcv:3,og:$('bog').value.trim()},TA('Đã lưu cài đặt.','Settings saved.'));layBao(1)};
+$('blist').addEventListener('click',e=>{const b=e.target.closest('[data-gi]');if(!b)return;e.preventDefault();moHinh(b.dataset.gi,+b.dataset.gn||0)});
+$('hgp').onclick=()=>{if(hgi>0){hgi--;hgVe()}};$('hgt').onclick=()=>{if(hgi<hgL.length-1){hgi++;hgVe()}};
 $('bgal').onclick=()=>{gaKho={};gaLuu();$('bogm').textContent=TA('Đã xoá trí nhớ ảnh cũ, sổ đang tìm lại.','Cleared the old image memory, looking again.');drawBao();setTimeout(hinhCho,300)};
 $('bgac').onclick=async()=>{$('gav').textContent=TA('Đang thử…','Testing…');$('gadlg').showModal();try{await chanDoan()}catch(e){$('gav').textContent=TA('Chẩn đoán hỏng: ','The check itself failed: ')+(e?.message||e)}};
 $('bogt').onclick=async()=>{const b=$('bog').value.trim().replace(/\/+$/,'');
@@ -1312,7 +1346,7 @@ $('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style=
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
-const BAN='01/01 09:32';
+const BAN='01/01 10:02';
 $('ver').textContent='Bản '+BAN;
 $('lg').onclick=()=>{const en=LANG!=='en';try{localStorage.setItem('so2027-lang',en?'en':'vi')}catch{}
  if(!en)return location.reload();batLang('en');veMood();drawVui();$('lg').textContent='VI';$('lg').title='Switch to Vietnamese';draw();drawBoard?.();drawCN();drawBao()};

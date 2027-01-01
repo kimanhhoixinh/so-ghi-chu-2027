@@ -106,15 +106,22 @@ async function epmc(doi, tried) {
     if (!f.ok) { tried.push('Europe PMC toàn văn: HTTP ' + f.status); return null }
     const xml = await f.text();
     const figs = [...xml.matchAll(/<fig\b[\s\S]*?<\/fig>/g)].map(m => m[0]);
-    const fig = figs.find(x => /graphical abstract|visual abstract|scheme 1/i.test(x)) || figs[0];
-    const h = fig && fig.match(/xlink:href="([^"]+)"/);
-    if (!h) { tried.push('Europe PMC: toàn văn không có hình'); return null }
-    tried.push('Europe PMC: ra hình');
-    return {
-      image: 'https://europepmc.org/articles/' + pmcid + '/bin/' +
-        h[1].replace(/\.(jpg|jpeg|png|gif|tif|tiff)$/i, '') + '.jpg',
-      title: null, page: 'https://europepmc.org/article/PMC/' + pmcid
-    };
+    const uu = x => /graphical abstract|visual abstract|scheme 1/i.test(x);
+    const xep = [...figs.filter(uu), ...figs.filter(x => !uu(x))].slice(0, 12);
+    const L = [];
+    for (const f of xep) {
+      const h = f.match(/xlink:href="([^"]+)"/);
+      if (!h) continue;
+      const c = f.match(/<caption>([\s\S]*?)<\/caption>/);
+      L.push({
+        u: 'https://europepmc.org/articles/' + pmcid + '/bin/' +
+          h[1].replace(/\.(jpg|jpeg|png|gif|tif|tiff)$/i, '') + '.jpg',
+        c: c ? String(c[1]).replace(/<[^>]+>/g, '').trim().slice(0, 200) : ''
+      });
+    }
+    if (!L.length) { tried.push('Europe PMC: toàn văn không có hình'); return null }
+    tried.push('Europe PMC: ra ' + L.length + ' hình');
+    return { image: L[0].u, images: L, title: null, page: 'https://europepmc.org/article/PMC/' + pmcid };
   } catch (e) { tried.push('Europe PMC: hỏng (' + (e && e.message) + ')'); return null }
 }
 
@@ -143,7 +150,7 @@ export default {
     if (!got) got = await epmc(doi, tried);
 
     const out = got
-      ? { image: got.image, title: got.title || null, source: got.page, ...(dbg ? { tried } : {}) }
+      ? { image: got.image, ...(got.images ? { images: got.images } : {}), title: got.title || null, source: got.page, ...(dbg ? { tried } : {}) }
       : { image: null, reason: 'Không đường nào ra ảnh', tried };
 
     const res = json(out);
