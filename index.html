@@ -735,15 +735,17 @@ async function epmcHinh(pmcid,log){
  const u=await anhDau(pmcUrls(pmcid,h[1]),log);
  if(!u)return null;
  return{u,c:cap?String(cap[1]).replace(/<[^>]+>/g,'').trim().slice(0,160):''}}
-async function ogHinh(doi,log){const b=ogURL();
+async function ogHinh(doi,log){const b=ogURL(),dbg=log?'&debug=1':'';
  if(!b){log&&log.push(TA('chưa đặt dịch vụ lấy ảnh','no image service set'));return null}
  if(!doi){log&&log.push(TA('bài không có DOI','the paper has no DOI'));return null}
- let r;try{r=await fetch(b+(b.includes('?')?'&':'?')+'doi='+encodeURIComponent(doi))}
+ let r;try{r=await fetch(b+(b.includes('?')?'&':'?')+'doi='+encodeURIComponent(doi)+dbg)}
  catch(e){log&&log.push(TA('không gọi được dịch vụ: ','could not reach the service: ')+(e?.message||e));return null}
  log&&log.push(TA('dịch vụ trả HTTP ','the service answered HTTP ')+r.status);
  if(!r.ok)return null;
  let j;try{j=await r.json()}catch{log&&log.push(TA('dịch vụ trả về thứ không phải JSON','the service did not answer with JSON'));return null}
- if(!j||!j.image){log&&log.push(TA('dịch vụ không tìm ra ảnh: ','the service found no image: ')+(j&&j.reason||''));return null}
+ if(!j||!j.image){log&&log.push(TA('dịch vụ không tìm ra ảnh: ','the service found no image: ')+(j&&j.reason||''));
+  if(log&&j&&Array.isArray(j.tried))for(const z of j.tried)log.push('· '+z);
+  return null}
  const u=await anhDau([String(j.image)],log);
  return u?{u,c:TA('Ảnh giới thiệu của bài trên trang tạp chí','The paper’s own preview image from the journal')}:null}
 async function layHinh(x,log){const k=gkey(x);if(gaKho[k]&&!log)return;if(!log)gaKho[k]={no:1};
@@ -760,7 +762,7 @@ function hinhCho(){const L=[...document.querySelectorAll('[data-ga]')].slice(0,8
 async function chanDoan(){const B=baoL().slice(0,4),b=ogURL();
  const L=[TA('Dịch vụ lấy ảnh: ','Image service: ')+(b||TA('chưa đặt','not set'))];
  if(b){L.push(TA('— thử gọi dịch vụ…','— calling the service…'));
-  try{const r=await fetch(b+(b.includes('?')?'&':'?')+'doi='+encodeURIComponent('10.1038/s41586-020-2649-2'));
+  try{const r=await fetch(b+(b.includes('?')?'&':'?')+'doi=10.1038%2Fs41586-020-2649-2&debug=1');
    const tx=(await r.text()).slice(0,200);L.push('HTTP '+r.status+' · '+tx)}
   catch(e){L.push(TA('không gọi được: ','could not reach it: ')+(e?.message||e))}}
  for(const x of B){const lg=[];L.push('');L.push('▸ '+String(x.t||x.id).slice(0,70));
@@ -1310,7 +1312,7 @@ $('bmau').innerHTML=MAU.map((c,i)=>`<button type="button" data-mau="${i}" style=
 
 // Sao lưu và chuyển dữ liệu
 const dsay=t=>$('dm').textContent=t;
-const BAN='31/12 21:18';
+const BAN='01/01 09:29';
 $('ver').textContent='Bản '+BAN;
 $('lg').onclick=()=>{const en=LANG!=='en';try{localStorage.setItem('so2027-lang',en?'en':'vi')}catch{}
  if(!en)return location.reload();batLang('en');veMood();drawVui();$('lg').textContent='VI';$('lg').title='Switch to Vietnamese';draw();drawBoard?.();drawCN();drawBao()};
